@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Button, Notice } from "@/components/ui";
 import { buttonStyles } from "@/components/ui/button-styles";
+import { api } from "@/lib/api";
 import type { Goals } from "@/lib/contracts";
 import type { BasicsDto, FactDto, ProofDto } from "@/lib/intake/schemas";
 import { cn } from "@/lib/utils";
@@ -22,6 +23,28 @@ const STEPS = [
 ] as const;
 type StepId = (typeof STEPS)[number]["id"];
 const isStep = (s: string | null): s is StepId => STEPS.some((x) => x.id === s);
+
+/** The sample stays in this browser until it is replaced, so the way out is right here. */
+function SampleNotice() {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string>();
+  async function startEmpty() {
+    setBusy(true);
+    setError(undefined);
+    try {
+      await api("/api/session", { method: "POST", body: { from: "blank" } });
+      router.replace("/onboarding");
+      router.refresh();
+    } catch (e) { setError((e as Error).message); setBusy(false); }
+  }
+  return (
+    <Notice tone="caution" className="flex flex-wrap items-center justify-between gap-3">
+      <span>You are looking at a sample profile, not your own.{error && ` ${error}`}</span>
+      <Button size="sm" variant="secondary" disabled={busy} onClick={startEmpty}>{busy ? "Setting up…" : "Start an empty profile"}</Button>
+    </Notice>
+  );
+}
 
 export function Onboarding(props: {
   isSample: boolean; sendsToGroq: boolean; initialFacts: FactDto[]; initialProof: ProofDto[]; initialBasics: BasicsDto; initialGoals: Goals; storyLine: string; voiceSample: string;
@@ -59,7 +82,7 @@ export function Onboarding(props: {
 
   return (
     <div className="grid gap-6">
-      {props.isSample && <Notice tone="caution">This is a sample profile with invented details. Start a blank profile from the home page to use your own.</Notice>}
+      {props.isSample && <SampleNotice />}
       <div className="grid gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:items-start lg:gap-12">
         <nav aria-label="Profile sections" className="lg:sticky lg:top-4">
           <ol className="grid grid-cols-4 divide-x rounded-md border bg-card lg:grid-cols-1 lg:divide-x-0 lg:divide-y">
