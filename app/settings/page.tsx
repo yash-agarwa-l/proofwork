@@ -29,9 +29,9 @@ export default async function SettingsPage() {
             {rows.map(([k, v]) => <div key={k} className="grid gap-1 sm:grid-cols-[10rem_1fr]"><dt className="text-muted">{k}</dt><dd>{v}</dd></div>)}
           </dl>
         </Card>
-        <Card className="grid gap-4"><h2 className="font-semibold">Owner access</h2><OwnerSignIn owner={owner} /></Card>
-        {owner && <Card className="grid gap-4"><h2 className="font-semibold">Do not contact</h2><SuppressionList items={suppressed.map((s) => ({ value: s.value, reason: s.reason }))} /></Card>}
-        {candidate && <Card className="grid gap-4"><h2 className="font-semibold">Your data</h2><DeleteMyData /></Card>}
+        <Card className="grid gap-4"><h2 className="font-display text-3xl">Owner access</h2><OwnerSignIn owner={owner} /></Card>
+        {owner && <Card className="grid gap-4"><h2 className="font-display text-3xl">Do not contact</h2><SuppressionList items={suppressed.map((s) => ({ value: s.value, reason: s.reason }))} /></Card>}
+        {candidate && <Card className="grid gap-4"><h2 className="font-display text-3xl">Your data</h2><DeleteMyData /></Card>}
       </div>
     </>
   );

@@ -33,7 +33,7 @@ export function FollowUpEditor({ first, outreachId, line, canCreate, canWrite, d
       {note && <Notice tone="caution">{note}</Notice>}
       {canCreate && <div><Button disabled={busy} onClick={() => void run(() => call("", "POST", {}))}>Write the follow-up</Button></div>}
       {first.body && (
-        <details className="rounded-lg border bg-card p-4">
+        <details className="rounded-sm border border-ink/10 bg-card p-4 shadow-sm">
           <summary className="flex min-h-10 items-center font-medium">Your first email: {first.subject}</summary>
           <p className="mt-2 whitespace-pre-wrap text-[15px] leading-relaxed text-muted">{first.body}</p>
         </details>
@@ -43,7 +43,7 @@ export function FollowUpEditor({ first, outreachId, line, canCreate, canWrite, d
         return (
           <Card key={d.number} className="grid gap-4 sm:p-6">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-display text-2xl">Follow-up {d.number}</h2>
+              <h2 className="font-display text-3xl">Follow-up {d.number}</h2>
               <Badge tone={d.status === "sent" ? "verified" : "neutral"}>{d.status === "sent" ? "Sent" : d.status === "sending" ? "Sending" : "Draft"}</Badge>
             </div>
             <p className="font-mono text-[13px] text-muted">{d.reason}. Subject: {d.subject}</p>

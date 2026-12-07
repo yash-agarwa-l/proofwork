@@ -16,9 +16,9 @@ export default async function CostsPage() {
       <PageHeader title="Costs" description="What this session used, and what finding founder emails costs compared with paid tools." />
       <div className="grid gap-10">
         <section className="grid gap-4">
-          <h2 className="text-xl font-semibold">Writing emails</h2>
+          <h2 className="font-display text-3xl">Writing emails</h2>
           {u ? (
-            <dl className="grid gap-px overflow-hidden rounded-lg border bg-line sm:grid-cols-2 lg:grid-cols-4">
+            <dl className="grid gap-px overflow-hidden rounded-sm border bg-line sm:grid-cols-2 lg:grid-cols-4">
               {[
                 ["Tokens used", (u.inputTokens + u.outputTokens).toLocaleString("en-IN")],
                 ["Drafts", String(u.emails)],
@@ -39,13 +39,13 @@ export default async function CostsPage() {
           </p>
         </section>
         <section className="grid gap-4">
-          <h2 className="text-xl font-semibold">Finding founder emails</h2>
+          <h2 className="font-display text-3xl">Finding founder emails</h2>
           <div className="grid items-start gap-6 lg:grid-cols-2">
             <FinderCalculator defaultVpsInr={Math.round((pricing.vps[0]?.priceUsdPerMonth ?? 0) * USD_INR)} />
             <Card>
               <h3 className="font-semibold">Paid tools, per 1,000 credits</h3>
               <table className="mt-3 w-full text-sm">
-                <thead className="text-left text-muted"><tr><th className="py-2 font-medium">Tool</th><th className="py-2 text-right font-medium">Price</th></tr></thead>
+                <thead className="text-left text-muted"><tr><th className="micro py-2 font-normal">Tool</th><th className="micro py-2 text-right font-normal">Price</th></tr></thead>
                 <tbody>
                   {tools.map((t) => (
                     <tr key={t.name + t.plan} className="border-t">

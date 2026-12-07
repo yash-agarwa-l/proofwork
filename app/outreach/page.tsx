@@ -69,7 +69,7 @@ export default async function OutreachPage() {
                     {col.title} <span className="font-mono text-[13px] font-normal text-muted">{inCol.length}</span>
                   </h2>
                   {inCol.length === 0 ? (
-                    <p className="rounded-md border border-dashed px-3 py-4 text-sm text-muted">{col.empty}</p>
+                    <p className="rounded-sm border border-dashed px-3 py-4 text-sm text-muted">{col.empty}</p>
                   ) : (
                     <ul className="grid gap-4">
                       {inCol.map((c) => <li key={c.id}><OutreachCard card={c} showStatus={col.statuses.length > 1} /></li>)}

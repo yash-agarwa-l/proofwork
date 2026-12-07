@@ -42,7 +42,7 @@ function Fact({ f }: { f: FactRef }) {
 const list = "divide-y border-y";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return <section className="break-inside-avoid"><h2 className="mb-2 font-display text-2xl">{title}</h2>{children}</section>;
+  return <section className="break-inside-avoid"><h2 className="mb-2 font-display text-3xl">{title}</h2>{children}</section>;
 }
 
 export default async function PrepPage({ params }: { params: Promise<{ id: string }> }) {

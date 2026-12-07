@@ -32,7 +32,7 @@ export default async function DataPage({ searchParams }: { searchParams: Promise
   return (
     <div>
       <PageHeader title="Startups" description="Every fact on this page links to the page it came from. Rows not checked in 30 days are marked stale." />
-      <form method="get" className="mb-8 grid gap-4 rounded-lg border bg-card p-4 sm:grid-cols-[repeat(3,1fr)_auto] sm:items-end">
+      <form method="get" className="mb-8 grid gap-4 rounded-sm border border-ink/10 bg-card p-4 sm:grid-cols-[repeat(3,1fr)_auto] sm:items-end">
         <Field id="sector" label="Sector">
           <Select id="sector" name="sector" defaultValue={filters.sector ?? ""}>
             <option value="">All sectors</option>

@@ -33,11 +33,11 @@ export default async function EmailsPage() {
               </Card>
             ))}
           </dl>
-          <div className="overflow-x-auto rounded-lg border bg-card">
+          <div className="overflow-x-auto rounded-sm border bg-card">
             <table className="w-full min-w-[40rem] text-left text-sm">
               <caption className="sr-only">One row per founder</caption>
               <thead className="border-b bg-paper">
-                <tr>{["Founder", "Startup", "Address", "Class", "Evidence"].map((h) => <th key={h} scope="col" className="px-3 py-2 font-medium">{h}</th>)}</tr>
+                <tr>{["Founder", "Startup", "Address", "Class", "Evidence"].map((h) => <th key={h} scope="col" className="micro px-3 py-2 font-normal text-muted">{h}</th>)}</tr>
               </thead>
               <tbody>
                 {rows.map((r) => (
