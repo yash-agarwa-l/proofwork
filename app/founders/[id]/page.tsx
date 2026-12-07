@@ -23,7 +23,7 @@ function FactList({ facts, shared }: { facts: FactRef[]; shared: Set<string> }) 
   return (
     <ul className="grid gap-2">
       {facts.map((f) => (
-        <li key={f.id} className={shared.has(f.id) ? "rounded-md bg-proof-soft px-3 py-2" : "px-3 py-2"}>
+        <li key={f.id} className={shared.has(f.id) ? "rounded-md bg-verified-soft px-3 py-2" : "px-3 py-2"}>
           {shared.has(f.id) && <Badge tone="proof" className="mr-2">In common</Badge>}
           {f.text} <SourceLink url={f.sourceUrl} />
         </li>
@@ -51,7 +51,7 @@ export default async function FounderPage({ params }: { params: Promise<{ id: st
         <p className="mt-1 text-muted">{[p.founder.role, p.startup.name].filter(Boolean).join(" at ")}</p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <EmailBadge cls={p.email?.class ?? null} confidence={p.email?.confidence ?? null} />
-          {links.map(([label, href]) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="text-sm text-proof underline underline-offset-2">{label}</a>)}
+          {links.map(([label, href]) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="text-sm text-verified underline underline-offset-2">{label}</a>)}
         </div>
       </div>
 
@@ -80,7 +80,7 @@ export default async function FounderPage({ params }: { params: Promise<{ id: st
           <p className="flex flex-wrap gap-2 px-3 text-sm">
             {p.startup.stage && <Badge>{STAGE_LABEL[p.startup.stage as keyof typeof STAGE_LABEL] ?? p.startup.stage}</Badge>}
             {p.startup.city && <Badge>{p.startup.city}</Badge>}
-            {careers && <a href={careers} target="_blank" rel="noopener noreferrer" className="text-proof underline underline-offset-2">Careers{p.startup.careersLive === false ? " (page may be dead)" : ""}</a>}
+            {careers && <a href={careers} target="_blank" rel="noopener noreferrer" className="text-verified underline underline-offset-2">Careers{p.startup.careersLive === false ? " (page may be dead)" : ""}</a>}
           </p>
           <FactList facts={p.startupFacts} shared={shared} />
         </section>
@@ -90,7 +90,7 @@ export default async function FounderPage({ params }: { params: Promise<{ id: st
         <section aria-labelledby="y-h" className="grid gap-3">
           <h2 id="y-h" className="font-semibold">What you bring that overlaps</h2>
           <ul className="grid gap-2">
-            {p.yourFacts.map((f) => <li key={f.id} className="rounded-md bg-proof-soft px-3 py-2">{f.text} <SourceLink url={f.sourceUrl} /></li>)}
+            {p.yourFacts.map((f) => <li key={f.id} className="rounded-md bg-verified-soft px-3 py-2">{f.text} <SourceLink url={f.sourceUrl} /></li>)}
           </ul>
         </section>
       )}

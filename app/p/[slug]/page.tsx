@@ -49,7 +49,7 @@ export default async function ProofPage({ params, searchParams }: Props) {
           <h2 id="proof" className="text-lg font-semibold">Work that is relevant to {data.startupName}</h2>
           <ul className="mt-4 grid gap-4">
             {data.items.map((item) => (
-              <li key={item.id} className="rounded-lg border bg-surface p-4">
+              <li key={item.id} className="rounded-lg border bg-card p-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge tone="proof">{PROOF_KIND_LABEL[item.kind]}</Badge>
                   {item.metric && <span className="text-sm font-medium">{item.metric}</span>}
@@ -84,7 +84,7 @@ export default async function ProofPage({ params, searchParams }: Props) {
         <section aria-labelledby="contact" className="mt-10 border-t pt-6">
           <h2 id="contact" className="text-lg font-semibold">Get in touch</h2>
           <p className="mt-3">
-            <a href={`mailto:${candidate.email}`} className="inline-flex h-12 items-center rounded-md bg-proof px-5 font-medium text-white">Email {candidate.name.split(" ")[0] || "me"}</a>
+            <a href={`mailto:${candidate.email}`} className="inline-flex h-12 items-center rounded-md bg-verified px-5 font-medium text-white">Email {candidate.name.split(" ")[0] || "me"}</a>
           </p>
         </section>
       )}

@@ -25,7 +25,7 @@ function Story({ initial }: { initial: string }) {
         <Button variant="secondary" disabled={state.kind === "busy"} onClick={() => run(async () => setText((await api<{ text: string; usedFallback: boolean }>("/api/profile/story", { method: "POST" })).text), "Draft ready. Edit it, then save.")}>Draft one for me</Button>
         <Button disabled={state.kind === "busy"} onClick={() => run(() => api("/api/profile/story", { method: "PUT", body: { text } }))}>Save story line</Button>
       </div>
-      {state.kind === "saved" && <p role="status" className="text-sm text-proof">{state.message}</p>}
+      {state.kind === "saved" && <p role="status" className="text-sm text-verified">{state.message}</p>}
       {state.kind === "error" && <Notice tone="flag">{state.message}</Notice>}
     </div>
   );
@@ -40,7 +40,7 @@ function Voice({ initial }: { initial: string }) {
         <Textarea id="voice" value={text} onChange={(e) => setText(e.target.value)} maxLength={1500} />
       </Field>
       <div><Button disabled={state.kind === "busy"} onClick={() => run(() => api("/api/profile/voice", { method: "PUT", body: { text } }))}>Save voice sample</Button></div>
-      {state.kind === "saved" && <p role="status" className="text-sm text-proof">Saved</p>}
+      {state.kind === "saved" && <p role="status" className="text-sm text-verified">Saved</p>}
       {state.kind === "error" && <Notice tone="flag">{state.message}</Notice>}
     </div>
   );
@@ -48,7 +48,7 @@ function Voice({ initial }: { initial: string }) {
 
 export function OptionalSection({ storyLine, voiceSample }: { storyLine: string; voiceSample: string }) {
   return (
-    <details className="rounded-lg border bg-surface p-4">
+    <details className="rounded-lg border bg-card p-4">
       <summary className="cursor-pointer text-sm font-medium">Optional: story line and voice sample</summary>
       <div className="mt-4 grid gap-8">
         <Story initial={storyLine} />

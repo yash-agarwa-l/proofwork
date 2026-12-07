@@ -14,7 +14,7 @@ export function EmailBadge({ cls, confidence }: { cls: EmailClass | null; confid
 export function SourceLink({ url }: { url?: string }) {
   const href = safeUrl(url);
   if (!href) return null;
-  return <a href={href} target="_blank" rel="noopener noreferrer" className="text-proof underline underline-offset-2">Source</a>;
+  return <a href={href} target="_blank" rel="noopener noreferrer" className="text-verified underline underline-offset-2">Source</a>;
 }
 
 /** Each reason opens to the facts it came from. */
@@ -27,7 +27,7 @@ export function ReasonList({ reasons, refs }: { reasons: MatchReason[]; refs: Re
           <li key={r.signal}>
             <details className="group">
               <summary className="flex cursor-pointer items-baseline gap-2 text-sm">
-                <span aria-hidden className="text-proof">+</span>
+                <span aria-hidden className="text-verified">+</span>
                 <span>{r.text}</span>
               </summary>
               <ul className="mt-1 mb-2 ml-5 grid gap-1 border-l pl-3 text-sm text-muted">
@@ -52,7 +52,7 @@ export function Breakdown({ rows, excludedBy }: { rows: SignalBreakdown[]; exclu
   return (
     <details className="text-sm">
       <summary className="cursor-pointer text-muted underline underline-offset-2">Why this score</summary>
-      {excludedBy && <p className="mt-2 text-flag">Filtered out: {excludedBy}.</p>}
+      {excludedBy && <p className="mt-2 text-danger">Filtered out: {excludedBy}.</p>}
       <div className="mt-2 overflow-x-auto">
         <table className="w-full min-w-80 text-left">
           <caption className="sr-only">Contribution of each signal to the score</caption>

@@ -7,7 +7,9 @@ import { mkdirSync } from "node:fs";
 import { chromium, type Browser } from "@playwright/test";
 
 const BASE = process.env.BASE ?? "http://localhost:3000";
-const out = `screenshots/${process.argv[2] ?? "after"}`;
+const out = process.env.OUT ?? `screenshots/${process.argv[2] ?? "after"}`;
+/** Optional second argument: page names to take, such as "review,review-flagged". */
+const only = process.argv[3]?.split(",");
 const WIDTHS = [390, 1440];
 
 async function prepare(browser: Browser) {
@@ -46,7 +48,7 @@ async function main() {
   for (const width of WIDTHS) {
     const ctx = await browser.newContext({ baseURL: BASE, storageState: p.state, viewport: { width, height: 900 }, reducedMotion: "reduce" });
     const page = await ctx.newPage();
-    for (const [name, path] of pages) {
+    for (const [name, path] of pages.filter(([n]) => !only || only.includes(n))) {
       const res = await page.goto(path, { waitUntil: "networkidle" });
       const [scroll, client] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
       await page.addStyleTag({ content: "nextjs-portal{display:none}" });

@@ -61,7 +61,7 @@ export function MatchesClient({ today, weights: initial, candidate, founders, ca
 
   return (
     <div className="grid gap-6">
-      <details className="rounded-lg border bg-surface">
+      <details className="rounded-lg border bg-card">
         <summary className="cursor-pointer px-4 py-3 text-sm font-medium">
           Adjust what matters <span className="font-normal text-muted">(seven weights, the list re-ranks as you move them)</span>
         </summary>
@@ -70,14 +70,14 @@ export function MatchesClient({ today, weights: initial, candidate, founders, ca
             {SIGNALS.map((s: Signal) => (
               <div key={s} className="grid gap-1">
                 <label htmlFor={`w-${s}`} className="flex justify-between text-sm"><span>{SIGNAL_LABEL[s]}</span><span className="tabular-nums text-muted">{Math.round(weights[s] * 100)}%</span></label>
-                <input id={`w-${s}`} type="range" min={0} max={1} step={0.05} value={weights[s]} onChange={(e) => change({ ...weights, [s]: Number(e.target.value) })} className="w-full accent-proof" />
+                <input id={`w-${s}`} type="range" min={0} max={1} step={0.05} value={weights[s]} onChange={(e) => change({ ...weights, [s]: Number(e.target.value) })} className="w-full accent-verified" />
               </div>
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="secondary" size="sm" onClick={() => change({ ...DEFAULT_WEIGHTS })}>Reset to default</Button>
             <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={deadCareers} onChange={(e) => setDeadCareers(e.target.checked)} /> Hide startups with a dead careers page</label>
-            <span role="status" className={save === "error" ? "text-sm text-flag" : "text-sm text-muted"}>
+            <span role="status" className={save === "error" ? "text-sm text-danger" : "text-sm text-muted"}>
               {save === "saving" ? "Saving…" : save === "saved" ? "Saved" : save === "error" ? "Could not save. Your changes still apply here." : ""}
             </span>
           </div>
@@ -106,7 +106,7 @@ export function MatchesClient({ today, weights: initial, candidate, founders, ca
       )}
 
       {downed.length > 0 && (
-        <details className="rounded-lg border bg-surface">
+        <details className="rounded-lg border bg-card">
           <summary className="cursor-pointer px-4 py-3 text-sm font-medium">Hidden ({downed.length})</summary>
           <ul className="grid gap-3 border-t p-4">
             {downed.map((m) => (
@@ -120,7 +120,7 @@ export function MatchesClient({ today, weights: initial, candidate, founders, ca
       )}
 
       {excluded.length > 0 && (
-        <details className="rounded-lg border bg-surface">
+        <details className="rounded-lg border bg-card">
           <summary className="cursor-pointer px-4 py-3 text-sm font-medium">Filtered out ({excluded.length})</summary>
           <ul className="grid gap-3 border-t p-4">
             {excluded.map((m) => {
@@ -128,7 +128,7 @@ export function MatchesClient({ today, weights: initial, candidate, founders, ca
               return (
                 <li key={m.founderId} className="grid gap-1 text-sm">
                   <span><Link href={`/founders/${m.founderId}`} className="font-medium underline underline-offset-2">{c?.fullName}</Link>, {c?.startupName}</span>
-                  <span className="text-flag">{m.excludedBy}</span>
+                  <span className="text-danger">{m.excludedBy}</span>
                   <Breakdown rows={m.breakdown} />
                 </li>
               );
@@ -170,7 +170,7 @@ function MatchCard({ rank, m, card, refs, vote, onVote, path, candidateName }: {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Breakdown rows={m.breakdown} />
         <div className="flex gap-2">
-          <Button variant="secondary" size="sm" aria-pressed={vote === "up"} onClick={() => onVote(card.id, "up")} className={vote === "up" ? "border-proof bg-proof-soft" : ""}>Good fit</Button>
+          <Button variant="secondary" size="sm" aria-pressed={vote === "up"} onClick={() => onVote(card.id, "up")} className={vote === "up" ? "border-verified bg-verified-soft" : ""}>Good fit</Button>
           <Button variant="secondary" size="sm" aria-pressed={vote === "down"} onClick={() => onVote(card.id, "down")}>Not for me</Button>
         </div>
       </div>
@@ -181,7 +181,7 @@ function MatchCard({ rank, m, card, refs, vote, onVote, path, candidateName }: {
 export function NoFacts() {
   return (
     <Empty title="Add your work first">
-      Matches need at least one skill, college, company or community from you. <Link href="/onboarding" className="text-proof underline underline-offset-2">Go to your profile</Link>.
+      Matches need at least one skill, college, company or community from you. <Link href="/onboarding" className="text-verified underline underline-offset-2">Go to your profile</Link>.
     </Empty>
   );
 }

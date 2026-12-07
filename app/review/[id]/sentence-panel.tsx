@@ -53,7 +53,7 @@ export function SentencePanel(p: PanelProps) {
                 <li key={f.id} className="rounded-md border p-3 text-sm">
                   <Badge tone="proof" className="mb-1">{OWNER_LABEL[f.owner]}</Badge>
                   <p>{f.text}</p>
-                  {href ? <a href={href} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block break-all text-proof underline">Open the source</a>
+                  {href ? <a href={href} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block break-all text-verified underline">Open the source</a>
                     : <p className="mt-1 text-muted">No public source link.</p>}
                 </li>
               );

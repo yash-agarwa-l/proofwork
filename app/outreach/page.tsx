@@ -50,7 +50,7 @@ export default async function OutreachPage() {
           <FunnelPanel funnel={funnel} />
           <dl className="mb-8 grid max-w-md grid-cols-3 gap-3">
             {([["Sent", counts.sent], ["Viewed", counts.viewed], ["Replied", counts.replied]] as const).map(([label, n]) => (
-              <div key={label} className="rounded-lg border bg-surface p-4">
+              <div key={label} className="rounded-lg border bg-card p-4">
                 <dt className="text-sm text-muted">{label}</dt>
                 <dd className="text-2xl font-semibold">{n}</dd>
               </div>

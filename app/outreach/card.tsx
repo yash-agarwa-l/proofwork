@@ -106,7 +106,7 @@ export function OutreachCard({ card }: { card: CardData }) {
           </>
         )}
       </div>
-      {page?.revoked && <p className="text-sm text-caution">The link is off. Anyone who opens it sees that the page is no longer available.</p>}
+      {page?.revoked && <p className="text-sm text-ink">The link is off. Anyone who opens it sees that the page is no longer available.</p>}
       {message && <Notice tone={message.tone}>{message.text}</Notice>}
     </Card>
   );

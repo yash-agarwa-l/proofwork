@@ -28,7 +28,7 @@ export function VariantCard({ draft, channel, proofUrl, profile }: { draft: Outr
             <Button size="sm" onClick={() => { void navigator.clipboard.writeText(v.text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); }); }}>
               {copied ? "Copied" : "Copy"}
             </Button>
-            {href && <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center rounded-md border bg-surface px-3 text-sm font-medium hover:bg-paper">Open profile</a>}
+            {href && <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center rounded-md border bg-card px-3 text-sm font-medium hover:bg-paper">Open profile</a>}
           </div>
           {!href && <p className="text-sm text-muted">No profile link is known for this founder.</p>}
         </div>
@@ -72,7 +72,7 @@ export function NotesCard({ founderId, facts, onChanged }: { founderId: string; 
             <li key={n.id} className="rounded-md border p-2 text-sm">
               <p className="break-words">{n.text}</p>
               <div className="mt-1 flex items-center justify-between gap-2">
-                {safeHref(n.sourceUrl) && <a href={safeHref(n.sourceUrl)!} target="_blank" rel="noopener noreferrer" className="truncate text-proof underline">Source</a>}
+                {safeHref(n.sourceUrl) && <a href={safeHref(n.sourceUrl)!} target="_blank" rel="noopener noreferrer" className="truncate text-verified underline">Source</a>}
                 <Button size="sm" variant="ghost" disabled={busy} onClick={() => void remove(n.id)}>Remove</Button>
               </div>
             </li>
@@ -85,7 +85,7 @@ export function NotesCard({ founderId, facts, onChanged }: { founderId: string; 
         <p className="text-sm text-muted">{text.length} of 600 characters</p>
         <label htmlFor="note-url" className="text-sm font-medium">Link to it</label>
         <Input id="note-url" type="url" inputMode="url" placeholder="https://" value={url} onChange={(e) => setUrl(e.target.value)} required />
-        {error && <p role="alert" className="text-sm text-flag">{error}</p>}
+        {error && <p role="alert" className="text-sm text-danger">{error}</p>}
         <Button type="submit" size="sm" disabled={busy || !text.trim() || !url.trim()}>Add</Button>
       </form>
     </Card>

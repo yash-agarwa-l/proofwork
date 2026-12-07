@@ -38,7 +38,7 @@ function Chip({ fact, onChange, onRemove, onError }: { fact: FactDto; onChange: 
 
   if (editing) {
     return (
-      <li className="flex flex-wrap items-center gap-2 rounded-md border bg-surface p-2">
+      <li className="flex flex-wrap items-center gap-2 rounded-md border bg-card p-2">
         <Input aria-label={`Edit ${fact.value}`} value={draft} onChange={(e) => setDraft(e.target.value)} className="h-8 w-56" maxLength={200}
           onKeyDown={(e) => { if (e.key === "Enter" && draft.trim()) void save(); if (e.key === "Escape") setEditing(false); }} />
         <Button size="sm" onClick={save} disabled={busy || !draft.trim()}>Save</Button>
@@ -47,7 +47,7 @@ function Chip({ fact, onChange, onRemove, onError }: { fact: FactDto; onChange: 
     );
   }
   return (
-    <li className={cn("rounded-md border bg-surface", fact.confirmed ? "border-proof/40" : "border-caution/40")}>
+    <li className={cn("rounded-md border bg-card", fact.confirmed ? "border-verified/40" : "border-highlight/40")}>
       <div className="flex flex-wrap items-center gap-1 p-1">
         <button type="button" aria-expanded={open} title={source} onClick={() => setOpen((o) => !o)} className="rounded px-2 py-1 text-left text-sm font-medium hover:bg-ink/5">
           {shown}

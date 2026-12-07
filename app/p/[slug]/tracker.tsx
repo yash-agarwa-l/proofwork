@@ -36,7 +36,7 @@ export function ViewTimer({ slug, token }: { slug: string; token: string }) {
 /** An external link that reports the click. In preview there is nothing to report. */
 export function ProofLink({ slug, token, itemId, href, preview, children }: { slug: string; token: string; itemId: string; href: string; preview: boolean; children: ReactNode }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer nofollow" className="font-medium text-proof underline underline-offset-4"
+    <a href={href} target="_blank" rel="noopener noreferrer nofollow" className="font-medium text-verified underline underline-offset-4"
       onClick={() => { if (!preview) send({ slug, token, clickedProofId: itemId }); }}>
       {children}
     </a>

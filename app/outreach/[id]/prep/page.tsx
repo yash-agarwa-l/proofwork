@@ -16,7 +16,7 @@ const href = (u?: string) => (u && /^https?:\/\//i.test(u) ? u : undefined);
 
 function Fact({ f }: { f: FactRef }) {
   const url = href(f.sourceUrl);
-  return <li>{f.text}{url && <> <a href={url} target="_blank" rel="noopener noreferrer" className="text-sm text-proof underline underline-offset-4">source</a></>}</li>;
+  return <li>{f.text}{url && <> <a href={url} target="_blank" rel="noopener noreferrer" className="text-sm text-verified underline underline-offset-4">source</a></>}</li>;
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -55,7 +55,7 @@ export default async function PrepPage({ params }: { params: Promise<{ id: strin
         <Section title="What you have in common">
           {b.inCommon.length === 0 ? <p className="text-muted">No overlaps found.</p> : (
             <ul className="grid list-disc gap-1 pl-5">{b.inCommon.map((r) => (
-              <li key={r.text}>{r.text}{r.sources.map((s, i) => <span key={s.id}> <a href={href(s.sourceUrl)} target="_blank" rel="noopener noreferrer" className="text-sm text-proof underline underline-offset-4">source {i + 1}</a></span>)}</li>
+              <li key={r.text}>{r.text}{r.sources.map((s, i) => <span key={s.id}> <a href={href(s.sourceUrl)} target="_blank" rel="noopener noreferrer" className="text-sm text-verified underline underline-offset-4">source {i + 1}</a></span>)}</li>
             ))}</ul>
           )}
         </Section>

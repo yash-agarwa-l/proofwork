@@ -37,7 +37,7 @@ export function Starters({ founderId }: { founderId: string }) {
               <details className="mt-1 text-sm text-muted">
                 <summary>Where this comes from</summary>
                 <ul className="mt-2 grid gap-1">
-                  {s.sources.map((f) => <li key={f.id}>{f.text}{isWeb(f.sourceUrl) && <> <a className="text-proof underline underline-offset-2" href={f.sourceUrl} target="_blank" rel="noopener noreferrer">Source</a></>}</li>)}
+                  {s.sources.map((f) => <li key={f.id}>{f.text}{isWeb(f.sourceUrl) && <> <a className="text-verified underline underline-offset-2" href={f.sourceUrl} target="_blank" rel="noopener noreferrer">Source</a></>}</li>)}
                 </ul>
               </details>
             </li>

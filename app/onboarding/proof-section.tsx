@@ -48,7 +48,7 @@ export function ProofSection({ initial }: { initial: ProofDto[] }) {
 
   return (
     <div className="grid gap-6">
-      <form onSubmit={importGithub} className="grid gap-3 rounded-lg border bg-surface p-4 sm:max-w-xl">
+      <form onSubmit={importGithub} className="grid gap-3 rounded-lg border bg-card p-4 sm:max-w-xl">
         <Field id="gh-user" label="Import from GitHub" help="The quickest way to add proof. Your own repositories and merged pull requests to other projects.">
           <div className="flex gap-2">
             <Input id="gh-user" value={gh.name ?? ""} onChange={(e) => setGh({ name: e.target.value })} placeholder="GitHub username" maxLength={39} autoCapitalize="none" spellCheck={false} />
@@ -62,13 +62,13 @@ export function ProofSection({ initial }: { initial: ProofDto[] }) {
       {items.length === 0 ? <Empty title="No proof yet">Add a link to something you built or shipped. You can finish without it, but emails are stronger with it.</Empty> : (
         <ul className="grid gap-3">
           {items.map((p) => (
-            <li key={p.id} className="grid gap-2 rounded-lg border bg-surface p-4">
+            <li key={p.id} className="grid gap-2 rounded-lg border bg-card p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-medium">{p.title}</span>
                 <Badge>{PROOF_KIND_LABEL[p.kind]}</Badge>
                 {p.verified ? <Badge tone="proof">Link opens</Badge> : <Badge tone="caution">Link did not open</Badge>}
               </div>
-              <a href={p.url} target="_blank" rel="noreferrer noopener" className="text-sm break-all text-proof underline">{p.url}</a>
+              <a href={p.url} target="_blank" rel="noreferrer noopener" className="text-sm break-all text-verified underline">{p.url}</a>
               {p.summary && <p className="text-sm">{p.summary}</p>}
               {p.metric && <p className="text-sm text-muted">Result: {p.metric}</p>}
               {!p.verified && <Notice tone="caution">This link could not be opened{p.warning ? `: ${p.warning}` : "."} It will not be picked for emails until it opens.</Notice>}

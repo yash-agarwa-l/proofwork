@@ -18,13 +18,13 @@ function Copy({ text, label }: { text: string; label: string }) {
 export function IntroRequest({ path, candidateName, founderName, startupName }: { path: WarmPath; candidateName: string; founderName: string; startupName: string }) {
   const { message, blurb } = buildIntro({ candidateName, founderName, startupName, path });
   return (
-    <details className="rounded-md border border-proof bg-proof-soft px-3 py-2 text-sm">
+    <details className="rounded-md border border-verified bg-verified-soft px-3 py-2 text-sm">
       <summary className="cursor-pointer font-medium">Ask {path.contactName} for an intro</summary>
       <p className="mt-2">{path.reason}. This is only a possible link: we do not know whether {path.contactName} knows {founderName}.</p>
       <label htmlFor={`intro-${path.contactId}-${founderName}`} className="mt-3 block font-medium">Message to {path.contactName}</label>
-      <textarea id={`intro-${path.contactId}-${founderName}`} readOnly value={message} rows={9} className="mt-1 w-full rounded-md border bg-surface p-2" />
+      <textarea id={`intro-${path.contactId}-${founderName}`} readOnly value={message} rows={9} className="mt-1 w-full rounded-md border bg-card p-2" />
       <p className="mt-2 font-medium">One line they can forward</p>
-      <p className="mt-1 rounded-md bg-surface p-2">{blurb}</p>
+      <p className="mt-1 rounded-md bg-card p-2">{blurb}</p>
       <div className="mt-2 flex flex-wrap gap-2"><Copy text={message} label="Copy message" /><Copy text={blurb} label="Copy forwardable line" /></div>
     </details>
   );

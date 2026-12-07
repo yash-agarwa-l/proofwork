@@ -56,7 +56,7 @@ export function GoalsForm({ initial }: { initial: Goals }) {
       <Field id="learn" label="What do you want to learn?"><Textarea id="learn" value={learn} onChange={(e) => setLearn(e.target.value)} maxLength={500} /></Field>
       <div className="flex items-center gap-3">
         <Button type="submit" disabled={state.kind === "saving"}>{state.kind === "saving" ? "Saving" : "Save goals"}</Button>
-        {state.kind === "saved" && <span role="status" className="text-sm text-proof">Saved</span>}
+        {state.kind === "saved" && <span role="status" className="text-sm text-verified">Saved</span>}
       </div>
       {state.kind === "error" && <Notice tone="flag">{state.message}</Notice>}
     </form>

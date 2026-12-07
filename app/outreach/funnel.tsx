@@ -6,14 +6,14 @@ function Bar({ label, n, of, rate }: { label: string; n: number; of: number; rat
   return (
     <div className="grid gap-1">
       <div className="flex justify-between gap-2 text-sm"><span>{label}</span><span className="font-medium">{n}{rate !== null && <span className="font-normal text-muted"> ({rate}%)</span>}</span></div>
-      <div className="h-2 rounded bg-ink/5" role="img" aria-label={`${label}: ${n} of ${of}`}><div className="h-2 rounded bg-proof" style={{ width: `${width}%` }} /></div>
+      <div className="h-2 rounded bg-ink/5" role="img" aria-label={`${label}: ${n} of ${of}`}><div className="h-2 rounded bg-verified" style={{ width: `${width}%` }} /></div>
     </div>
   );
 }
 
 export function FunnelPanel({ funnel }: { funnel: Funnel }) {
   return (
-    <section aria-labelledby="funnel" className="mb-10 max-w-xl rounded-lg border bg-surface p-4">
+    <section aria-labelledby="funnel" className="mb-10 max-w-xl rounded-lg border bg-card p-4">
       <h2 id="funnel" className="text-lg font-semibold">How it is going</h2>
       <div className="mt-3 grid gap-3">
         <Bar label="Sent" n={funnel.sent} of={funnel.sent} rate={null} />

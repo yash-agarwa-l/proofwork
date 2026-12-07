@@ -209,10 +209,10 @@ export function ReviewClient({ initial, mode, owner, proofLink, profiles }: { in
           className={cn(
             "rounded-sm text-left align-baseline hover:bg-ink/5",
             st.type === "sourced" && "sourced", st.type === "flagged" && "unsourced", st.type === "opinion" && "text-muted",
-            isSel && "bg-proof-soft",
+            isSel && "bg-verified-soft",
           )}
         >{text}</button>
-        {tag && <span aria-hidden className={cn("mx-1 text-xs", st.type === "flagged" ? "text-flag" : "text-muted")}>[{tag}]</span>}{" "}
+        {tag && <span aria-hidden className={cn("mx-1 text-xs", st.type === "flagged" ? "text-danger" : "text-muted")}>[{tag}]</span>}{" "}
       </span>
     );
   };
@@ -266,7 +266,7 @@ export function ReviewClient({ initial, mode, owner, proofLink, profiles }: { in
             {([["email", "Email"], ["linkedin", "LinkedIn"], ["x", "X"]] as const).map(([k, l]) => (
               <button key={k} type="button" role="tab" id={`tab-${k}`} aria-selected={tab === k} aria-controls="channel-panel"
                 onClick={() => { setTab(k); setSelected(null); }}
-                className={cn("-mb-px border-b-2 px-4 py-2 text-sm font-medium", tab === k ? "border-proof text-proof" : "border-transparent text-muted hover:text-ink")}>{l}</button>
+                className={cn("-mb-px border-b-2 px-4 py-2 text-sm font-medium", tab === k ? "border-verified text-verified" : "border-transparent text-muted hover:text-ink")}>{l}</button>
             ))}
           </div>
           <div role="tabpanel" id="channel-panel" aria-labelledby={`tab-${tab}`} className="grid gap-6">
@@ -303,13 +303,13 @@ export function ReviewClient({ initial, mode, owner, proofLink, profiles }: { in
               {lintErrors.length === 0 && lintWarnings.length === 0 && <p className="text-sm text-muted">No problems found.</p>}
               {lintErrors.length > 0 && (
                 <div className="mb-3">
-                  <h3 className="text-sm font-semibold text-flag">Fix before sending</h3>
+                  <h3 className="text-sm font-semibold text-danger">Fix before sending</h3>
                   <ul className="mt-1 list-disc pl-5 text-sm">{lintErrors.map((e, i) => <li key={i}>{e.message}</li>)}</ul>
                 </div>
               )}
               {lintWarnings.length > 0 && (
                 <div>
-                  <h3 className="text-sm font-semibold text-caution">Worth a look</h3>
+                  <h3 className="text-sm font-semibold text-ink">Worth a look</h3>
                   <ul className="mt-1 list-disc pl-5 text-sm">{lintWarnings.map((e, i) => <li key={i}>{e.message}</li>)}</ul>
                 </div>
               )}
@@ -342,11 +342,11 @@ export function ReviewClient({ initial, mode, owner, proofLink, profiles }: { in
               </Button>
               {problems.length > 0 && (
                 <div className="mt-3 text-sm" id="send-blockers">
-                  <p className="font-medium text-flag">Sending is off until these are fixed:</p>
+                  <p className="font-medium text-danger">Sending is off until these are fixed:</p>
                   <ul className="mt-1 list-disc pl-5">{problems.map((p, i) => <li key={i}>{p}</li>)}</ul>
                 </div>
               )}
-              {draft.emailClass === "invalid" && <p className="mt-3 text-sm text-flag">This address does not work, so sending is off.</p>}
+              {draft.emailClass === "invalid" && <p className="mt-3 text-sm text-danger">This address does not work, so sending is off.</p>}
               {draft.status === "scheduled" && draft.scheduledFor ? (
                 <div className="mt-3 rounded-md border p-3 text-sm">
                   <p>Scheduled for {fmtIst(draft.scheduledFor)}.</p>

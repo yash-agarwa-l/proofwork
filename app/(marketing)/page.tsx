@@ -18,7 +18,7 @@ export default async function Home() {
           <StartButtons hasProfile={Boolean(candidate)} />
           <p className="text-sm text-muted">This is a demo. It never emails real founders.</p>
         </div>
-        <figure className="rounded-lg border bg-surface p-6 sm:p-8">
+        <figure className="rounded-lg border bg-card p-6 sm:p-8">
           <blockquote className="grid gap-4 leading-loose">
             <p>Hi Asha,</p>
             <p>
@@ -28,8 +28,8 @@ export default async function Home() {
             </p>
           </blockquote>
           <figcaption className="mt-6 grid gap-1 border-t pt-4 text-sm">
-            <span className="text-proof">Two sentences are tied to facts.</span>
-            <span className="text-flag">One has no source, so this email cannot be sent yet.</span>
+            <span className="text-verified">Two sentences are tied to facts.</span>
+            <span className="text-danger">One has no source, so this email cannot be sent yet.</span>
           </figcaption>
         </figure>
       </section>

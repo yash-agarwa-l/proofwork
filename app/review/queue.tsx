@@ -46,7 +46,7 @@ export function Queue({ rows }: { rows: QueueRow[] }) {
       <ul className="grid gap-3" aria-label="Drafts">
         {shown.map((r) => (
           <li key={r.id}>
-            <Card aria-current={r === current ? "true" : undefined} className={cn("flex items-center justify-between gap-4", r === current && "border-proof ring-2 ring-proof/30")}>
+            <Card aria-current={r === current ? "true" : undefined} className={cn("flex items-center justify-between gap-4", r === current && "border-verified ring-2 ring-verified/30")}>
               <span><span className="font-medium">{r.founder}</span> <span className="text-muted">at {r.startup}</span>{r.status === "scheduled" && <Badge className="ml-2">Scheduled</Badge>}</span>
               <Link href={`/review/${r.id}`} className="underline">Review</Link>
             </Card>
