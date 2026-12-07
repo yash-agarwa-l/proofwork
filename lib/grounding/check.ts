@@ -93,8 +93,8 @@ export function checkGrounding({ sentences, facts, knownEntities, context }: Gro
       || (s.kind === "signoff" && !ctx.candidateName && !known);
     for (const n of names) {
       if (supportedName(n.key, n.known)) continue;
-      // "Kotlin & Java" is two names. Each part has to be supported, and only the parts that are not are reported.
-      const parts = n.display.split(/\s+&\s+/).filter(Boolean);
+      // "Kotlin & Java" and "Go-Python" are two names. Each part has to be supported, and only the parts that are not are reported.
+      const parts = n.display.split(/\s+&\s+|[-/]/).filter(Boolean);
       if (parts.length > 1) unknownEntities.push(...parts.filter((p) => !supportedName(key(p), false)));
       else unknownEntities.push(n.display);
     }

@@ -27,3 +27,10 @@ it("lets an ask count its own questions, and nothing else", () => {
   expect(flagged("Could I ask 40 questions?", "ask", [])).toEqual(["40"]);
   expect(flagged("I was your first customer.", "body")).toEqual(["first"]);
 });
+
+it("checks each part of a joined name", () => {
+  const stack = [{ id: "s", owner: "candidate" as const, text: "Works with Go, Python" }];
+  const names = (text: string) => checkGrounding({ sentences: [{ text, kind: "body", factIds: ["s"] }], facts: stack, knownEntities: ["Go", "Python", "Rust"] }).flatMap((r) => r.unknownEntities);
+  expect(names("I did a Go-Python rewrite.")).toEqual([]);
+  expect(names("I did a Go-Rust rewrite.")).not.toEqual([]);
+});
