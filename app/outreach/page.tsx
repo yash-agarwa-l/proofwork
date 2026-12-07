@@ -1,0 +1,60 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { buttonStyles, Empty, PageHeader } from "@/components/ui";
+import { cn } from "@/lib/utils";
+import { requireCandidatePage } from "@/lib/session";
+import { formatIst, GROUPS, groupOf, lastEvent, loadBoardRows, nextStep, summarize } from "@/lib/tracking/board";
+import { allowedTransitions } from "@/lib/tracking/status";
+import { OutreachCard, type CardData } from "./card";
+
+export const metadata: Metadata = { title: "Outreach" };
+export const dynamic = "force-dynamic";
+
+export default async function OutreachPage() {
+  const candidate = await requireCandidatePage();
+  const rows = await loadBoardRows(candidate.id);
+  const counts = summarize(rows);
+  const cards: Array<CardData & { group: string }> = rows.map((r) => ({
+    group: groupOf(r.status),
+    id: r.id, status: r.status, founderName: r.founderName, startupName: r.startupName,
+    sentAt: r.sentAt ? formatIst(r.sentAt) : null, simulated: r.sentVia === "simulated",
+    lastEvent: lastEvent(r), realViews: r.realViews, nextStep: nextStep(r.status, r.realViews),
+    notes: r.notes ?? "", options: allowedTransitions(r.status), proof: r.proof,
+  }));
+  return (
+    <div>
+      <PageHeader title="Outreach" description="Every email you have started, grouped by where it stands."
+        actions={rows.length > 0 ? <a href="/api/outreach/export" className={cn(buttonStyles({ variant: "secondary" }))}>Download CSV</a> : undefined} />
+      {rows.length === 0 ? (
+        <Empty title="No emails yet">
+          Pick a founder on <Link href="/matches" className="underline">Matches</Link> and write the first one.
+        </Empty>
+      ) : (
+        <>
+          <dl className="mb-8 grid max-w-md grid-cols-3 gap-3">
+            {([["Sent", counts.sent], ["Viewed", counts.viewed], ["Replied", counts.replied]] as const).map(([label, n]) => (
+              <div key={label} className="rounded-lg border bg-surface p-4">
+                <dt className="text-sm text-muted">{label}</dt>
+                <dd className="text-2xl font-semibold">{n}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="grid gap-10">
+            {GROUPS.map((g) => {
+              const inGroup = cards.filter((c) => c.group === g.id);
+              if (inGroup.length === 0) return null;
+              return (
+                <section key={g.id} aria-labelledby={`g-${g.id}`}>
+                  <h2 id={`g-${g.id}`} className="mb-3 text-lg font-semibold">{g.title} <span className="font-normal text-muted">({inGroup.length})</span></h2>
+                  <ul className="grid gap-4 lg:grid-cols-2">
+                    {inGroup.map((c) => <li key={c.id}><OutreachCard card={c} /></li>)}
+                  </ul>
+                </section>
+              );
+            })}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
