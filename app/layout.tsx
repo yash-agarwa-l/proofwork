@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Instrument_Serif } from "next/font/google";
 import { Suspense, type ReactNode } from "react";
+import { AppShell } from "@/components/app-shell";
 import { CostMeter } from "@/components/cost-meter";
-import { Footer } from "@/components/footer";
-import { Nav } from "@/components/nav";
 import "./globals.css";
 
-const body = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-body" });
+const display = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-instrument" });
+const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-sans" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono" });
 
 export const metadata: Metadata = {
   title: { default: "Proofwork", template: "%s · Proofwork" },
@@ -15,11 +16,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-IN" className={body.variable}>
+    <html lang="en-IN" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body className="flex min-h-dvh flex-col font-sans antialiased">
-        <Nav />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">{children}</main>
-        <Footer><Suspense><CostMeter /></Suspense></Footer>
+        <AppShell meter={<Suspense><CostMeter /></Suspense>}>{children}</AppShell>
       </body>
     </html>
   );
