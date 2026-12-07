@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { eq } from "drizzle-orm";
+import { getDb, schema } from "@/db/client";
+import { proofUrl } from "@/lib/tracking/proof-page";
+import { linkedin, x } from "@/lib/variants";
 import { loadDraft } from "@/lib/compose/service";
 import { getEnv } from "@/lib/env";
 import { HttpError } from "@/lib/http";
@@ -25,5 +29,9 @@ export default async function ReviewPage({ params }: { params: Promise<{ id: str
     if (e instanceof HttpError && e.status === 404) notFound();
     throw e;
   });
-  return <ReviewClient initial={draft} mode={sendMode()} owner={await isOwner()} />;
+  const db = await getDb();
+  const [f] = await db.select({ linkedinUrl: schema.founder.linkedinUrl, xHandle: schema.founder.xHandle }).from(schema.founder).where(eq(schema.founder.id, draft.founderId));
+  let link: string | null = null;
+  try { link = draft.proofSlug ? proofUrl(draft.proofSlug) : null; } catch { link = null; }
+  return <ReviewClient initial={draft} mode={sendMode()} owner={await isOwner()} proofLink={link} profiles={{ linkedin: linkedin(f?.linkedinUrl), x: x(f?.xHandle) }} />;
 }

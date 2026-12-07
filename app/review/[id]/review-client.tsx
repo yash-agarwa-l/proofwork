@@ -12,6 +12,7 @@ import {
   type SendMode,
 } from "./logic";
 import { SentencePanel } from "./sentence-panel";
+import { NotesCard, VariantCard, type Profiles } from "./side-cards";
 
 export type { SendMode };
 type SaveState = "saved" | "saving" | "error";
@@ -43,7 +44,11 @@ function layout(d: OutreachDraft) {
   return { groups: [greeting, middle, ask] as Line[][], before, signoff, after };
 }
 
-export function ReviewClient({ initial, mode, owner }: { initial: OutreachDraft; mode: SendMode; owner: boolean }) {
+const fmtIst = (iso: string) => new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }).format(new Date(iso)) + " India time";
+
+export function ReviewClient({ initial, mode, owner, proofLink, profiles }: { initial: OutreachDraft; mode: SendMode; owner: boolean; proofLink: string | null; profiles: Profiles }) {
+  const [tab, setTab] = useState<"email" | "linkedin" | "x">("email");
+  const [confirmFor, setConfirmFor] = useState<"send" | "schedule">("send");
   const [draft, setDraft] = useState(initial);
   const draftRef = useRef(initial);
   const [selected, setSelected] = useState<number | null>(null);
@@ -133,9 +138,35 @@ export function ReviewClient({ initial, mode, owner }: { initial: OutreachDraft;
     }
   }
 
+  async function doSchedule(confirmRisk: boolean) {
+    if (sendingRef.current) return;
+    sendingRef.current = true; setBusy(true); setError(null); setSendProblems([]); setConfirm(null);
+    try {
+      if (subjectDirty && !(await patch({ subject }))) return;
+      const res = await fetch(`/api/outreach/${draftRef.current.id}/schedule`, {
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ confirmRisk }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        if (data?.code === "needs_confirmation") { setConfirmFor("schedule"); setConfirm(data.error); return; }
+        setSendProblems(Array.isArray(data?.problems) ? data.problems : []);
+        setError(data?.error ?? "The email was not scheduled. Try again.");
+        return;
+      }
+      accept(data as OutreachDraft);
+    } catch { setError("The email was not scheduled. Check your connection and try again."); } finally { sendingRef.current = false; setBusy(false); }
+  }
+  async function cancelSchedule() {
+    setBusy(true); setError(null);
+    try { accept(await api<OutreachDraft>(`/api/outreach/${draftRef.current.id}/schedule`, { method: "DELETE" })); }
+    catch (e) { setError((e as Error).message); } finally { setBusy(false); }
+  }
+  const reloadDraft = async () => { accept(await api<OutreachDraft>(`/api/outreach/${draftRef.current.id}`)); };
+
   const problems = blockingProblems(draft);
   const risk = needsConfirmation(draft);
-  const onSend = () => (risk ? setConfirm(risk) : void doSend(false));
+  const onSend = () => { setConfirmFor("send"); if (risk) setConfirm(risk); else void doSend(false); };
+  const onSchedule = () => { setConfirmFor("schedule"); if (risk) setConfirm(risk); else void doSchedule(false); };
   const label = sendLabel(mode);
   const lintErrors = draft.lint.errors;
   const lintWarnings = draft.lint.warnings;
@@ -231,6 +262,16 @@ export function ReviewClient({ initial, mode, owner }: { initial: OutreachDraft;
             ) : <p>{draft.subject}</p>}
           </Card>
 
+          <div role="tablist" aria-label="Channel" className="flex gap-1 border-b">
+            {([["email", "Email"], ["linkedin", "LinkedIn"], ["x", "X"]] as const).map(([k, l]) => (
+              <button key={k} type="button" role="tab" id={`tab-${k}`} aria-selected={tab === k} aria-controls="channel-panel"
+                onClick={() => { setTab(k); setSelected(null); }}
+                className={cn("-mb-px border-b-2 px-4 py-2 text-sm font-medium", tab === k ? "border-proof text-proof" : "border-transparent text-muted hover:text-ink")}>{l}</button>
+            ))}
+          </div>
+          <div role="tabpanel" id="channel-panel" aria-labelledby={`tab-${tab}`} className="grid gap-6">
+          {tab !== "email" && <VariantCard draft={draft} channel={tab} proofUrl={proofLink} profile={tab === "x" ? profiles.x : profiles.linkedin} />}
+          {tab === "email" && <>
           <Card>
             <h2 className="mb-1 text-lg font-semibold">Email</h2>
             {editable && <p className="mb-4 text-sm text-muted">Select a sentence to see where it comes from and to change it.</p>}
@@ -252,6 +293,9 @@ export function ReviewClient({ initial, mode, owner }: { initial: OutreachDraft;
               </ul>
             )}
           </Card>
+
+          </>}
+          </div>
 
           {editable && (
             <Card>
@@ -287,6 +331,8 @@ export function ReviewClient({ initial, mode, owner }: { initial: OutreachDraft;
             <p className="mt-3 text-sm text-muted">{writerLabel(draft.provider)}</p>
           </Card>
 
+          {editable && <NotesCard founderId={draft.founderId} facts={draft.facts} onChanged={reloadDraft} />}
+
           {editable && (
             <Card>
               <h2 className="mb-2 text-lg font-semibold">Send</h2>
@@ -301,6 +347,17 @@ export function ReviewClient({ initial, mode, owner }: { initial: OutreachDraft;
                 </div>
               )}
               {draft.emailClass === "invalid" && <p className="mt-3 text-sm text-flag">This address does not work, so sending is off.</p>}
+              {draft.status === "scheduled" && draft.scheduledFor ? (
+                <div className="mt-3 rounded-md border p-3 text-sm">
+                  <p>Scheduled for {fmtIst(draft.scheduledFor)}.</p>
+                  <Button className="mt-2" size="sm" variant="secondary" disabled={busy} onClick={() => void cancelSchedule()}>Cancel schedule</Button>
+                </div>
+              ) : (
+                <div className="mt-3">
+                  <Button className="w-full" variant="secondary" disabled={busy || problems.length > 0 || draft.emailClass === "invalid" || (!mode.demo && !owner)} onClick={onSchedule}>Send at a good time</Button>
+                  <p className="mt-1 text-sm text-muted">Sends on the next weekday between 09:30 and 11:00 India time. You can cancel until then.</p>
+                </div>
+              )}
               <Button className="mt-3 w-full" variant="secondary" disabled={busy} onClick={() => {
                 if (window.confirm("Write the whole email again? Your edits will be replaced.")) { setSelected(null); void run(() => api<OutreachDraft>(`/api/outreach/${draftRef.current.id}/regenerate`, { method: "POST", body: {} })).then((d) => { if (d) setSubject(d.subject); }); }
               }}>Write the whole email again</Button>
@@ -321,7 +378,7 @@ export function ReviewClient({ initial, mode, owner }: { initial: OutreachDraft;
             : "If the address is wrong, the email may bounce and hurt your sender reputation."}
         </p>
         <div className="flex flex-wrap gap-2">
-          <Button disabled={busy} onClick={() => void doSend(true)}>{label} anyway</Button>
+          <Button disabled={busy} onClick={() => void (confirmFor === "schedule" ? doSchedule(true) : doSend(true))}>{confirmFor === "schedule" ? "Schedule anyway" : `${label} anyway`}</Button>
           <Button variant="secondary" onClick={() => setConfirm(null)}>Cancel</Button>
         </div>
       </Dialog>
