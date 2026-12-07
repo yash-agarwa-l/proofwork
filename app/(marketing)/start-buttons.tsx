@@ -23,13 +23,15 @@ export function StartButtons({ hasProfile }: { hasProfile: boolean }) {
   }
 
   return (
-    <div className="grid gap-3">
+    <div className="grid gap-4">
       <div className="flex flex-wrap gap-3">
         {hasProfile && <Button size="lg" onClick={() => router.push("/matches")}>Continue</Button>}
         <Button size="lg" variant={hasProfile ? "secondary" : "primary"} disabled={Boolean(busy)} onClick={() => start("sample")}>
-          {busy === "sample" ? "Setting up…" : "Try the sample profile"}
+          {busy === "sample" ? "Setting up…" : "Try with sample CV"}
         </Button>
-        <Button size="lg" variant="secondary" disabled={Boolean(busy)} onClick={() => start("blank")}>Start with my CV</Button>
+        <Button size="lg" variant="secondary" disabled={Boolean(busy)} onClick={() => start("blank")}>
+          {busy === "blank" ? "Setting up…" : "Start with my CV"}
+        </Button>
       </div>
       {error && <Notice tone="flag">{error}</Notice>}
     </div>
