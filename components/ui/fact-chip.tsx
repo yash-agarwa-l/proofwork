@@ -31,10 +31,10 @@ export function FactChip({ children, source, sourceUrl, tone = "neutral", action
     timer.current = setTimeout(() => setOpen(next), next ? 120 : 200);
   };
   const face = cn("inline-block max-w-full rounded-sm border px-2 py-1 text-left font-mono text-[13px] leading-snug break-words", tones[tone], className);
-  if (!source && !sourceUrl && !actions) return <span className={face}>{children}</span>;
+  if (!source && !sourceUrl && !actions) return <span data-testid="fact-chip" className={face}>{children}</span>;
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
-      <Popover.Trigger className={cn(face, "hover:border-ink/60")} onPointerEnter={hover(true)} onPointerLeave={hover(false)}>{children}</Popover.Trigger>
+      <Popover.Trigger data-testid="fact-chip" className={cn(face, "hover:border-ink/60")} onPointerEnter={hover(true)} onPointerLeave={hover(false)}>{children}</Popover.Trigger>
       <Popover.Portal>
         <Popover.Content sideOffset={4} collisionPadding={16} onOpenAutoFocus={(e) => e.preventDefault()} onPointerEnter={hover(true)} onPointerLeave={hover(false)}
           className="z-50 grid w-72 max-w-[calc(100vw-2rem)] gap-2 rounded-md border border-ink/25 bg-card p-3 text-sm">

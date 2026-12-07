@@ -144,3 +144,34 @@ test("main pages do not scroll sideways at 375 px", async ({ browser }) => {
   for (const path of paths) await noHorizontalScroll(p, path);
   await ctx.close();
 });
+
+test("a new visitor starts with an empty profile", async ({ browser }) => {
+  const ctx = await browser.newContext();
+  const p = await ctx.newPage();
+  const chips = p.getByTestId("fact-chip");
+  await p.goto("/onboarding");
+  await expect(p.getByText("Your profile is empty")).toBeVisible();
+  await expect(p.getByRole("button", { name: "Try with sample CV" })).toBeVisible();
+  await expect(chips).toHaveCount(0);
+
+  // Their own blank profile is empty too.
+  await p.getByRole("button", { name: "Start with my CV" }).click();
+  await expect(p.getByLabel("CV file")).toBeVisible();
+  await expect(chips).toHaveCount(0);
+  for (const step of ["facts", "proof", "goals"]) {
+    await p.goto(`/onboarding?step=${step}`);
+    await expect(p.getByText("Add one fact to see your matches.")).toBeVisible();
+    await expect(chips).toHaveCount(0);
+  }
+
+  // The sample appears only after asking for it, and can be left again.
+  await p.goto("/");
+  await p.getByRole("button", { name: "Try with sample CV" }).click();
+  await expect(p).toHaveURL(/\/matches/);
+  await p.goto("/onboarding?step=facts");
+  await expect(chips.first()).toBeVisible();
+  await p.getByRole("button", { name: "Start an empty profile" }).click();
+  await expect(p.getByText("Add one fact to see your matches.")).toBeVisible();
+  await expect(chips).toHaveCount(0);
+  await ctx.close();
+});
