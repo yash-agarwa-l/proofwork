@@ -46,7 +46,7 @@ const ctx = (id: string) => ({ params: Promise.resolve({ id }) });
 const schedule = (id: string, body: unknown = {}) => POST(new Request("http://x", { method: "POST", body: JSON.stringify(body) }), ctx(id));
 const row = async (id: string) => (await t.db.select().from(outreach).where(eq(outreach.id, id)))[0]!;
 const tick = (secret?: string) => tickApi(new Request("http://x", { method: "POST", headers: secret ? { "x-cron-secret": secret } : {} }));
-const SECRET = "a-long-cron-secret-1234";
+const SECRET = "testxtestxtestxtestxtest";
 const later = new Date("2030-01-01T00:00:00Z");
 
 beforeEach(() => {
