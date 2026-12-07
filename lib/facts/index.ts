@@ -1,6 +1,6 @@
 import type { CandidateFact, Founder, ProofItem, Startup } from "@/db/schema";
-import type { FactRef } from "@/lib/contracts";
-import { STAGE_LABEL } from "@/lib/labels";
+import type { FactRef, Sector } from "@/lib/contracts";
+import { SECTOR_LABEL, STAGE_LABEL } from "@/lib/labels";
 
 export * from "./normalize";
 
@@ -64,7 +64,7 @@ export function startupFactRefs(s: Startup): FactRef[] {
   };
   if (s.oneLiner) add("one_liner", `${s.name}: ${s.oneLiner}`);
   if (s.description) add("description", s.description);
-  if (s.sector) add("sector", `${s.name} works in ${s.sector}`);
+  if (s.sector) add("sector", `${s.name} works in ${SECTOR_LABEL[s.sector as Sector] ?? s.sector}`);
   if (s.stage) add("stage", `${s.name} is at ${STAGE_LABEL[s.stage]} stage`);
   if (s.city) add("city", `${s.name} is based in ${s.city}`);
   if (s.foundedYear) add("founded_year", `${s.name} was founded in ${s.foundedYear}`);
