@@ -1,0 +1,453 @@
+{
+  "JavaScript": [
+    "JS",
+    "ECMAScript",
+    "ES6"
+  ],
+  "TypeScript": [
+    "TS",
+    "Typescript Lang"
+  ],
+  "Python": [
+    "Py",
+    "Python3"
+  ],
+  "Java": [
+    "Core Java"
+  ],
+  "C": [
+    "C Language",
+    "ANSI C"
+  ],
+  "C++": [
+    "CPP",
+    "Cpp"
+  ],
+  "C#": [
+    "C Sharp",
+    "CSharp"
+  ],
+  "Go": [
+    "Golang"
+  ],
+  "Rust": [
+    "Rust Lang"
+  ],
+  "Kotlin": [
+    "Kotlin JVM"
+  ],
+  "Swift": [
+    "Swift Lang"
+  ],
+  "Ruby": [
+    "Ruby Lang"
+  ],
+  "PHP": [
+    "PHP 8"
+  ],
+  "Scala": [
+    "Scala Lang"
+  ],
+  "Dart": [
+    "Dart Lang"
+  ],
+  "R": [
+    "R Language",
+    "R Programming"
+  ],
+  "Solidity": [
+    "Solidity Lang"
+  ],
+  "SQL": [
+    "Structured Query Language"
+  ],
+  "HTML": [
+    "HTML5"
+  ],
+  "CSS": [
+    "CSS3"
+  ],
+  "Sass": [
+    "SCSS"
+  ],
+  "Node.js": [
+    "NodeJS",
+    "Node JS",
+    "Node"
+  ],
+  "React": [
+    "ReactJS",
+    "React.js",
+    "React JS"
+  ],
+  "Next.js": [
+    "NextJS",
+    "Next JS"
+  ],
+  "Vue.js": [
+    "Vue",
+    "VueJS",
+    "Vue JS"
+  ],
+  "Nuxt.js": [
+    "Nuxt",
+    "NuxtJS"
+  ],
+  "Angular": [
+    "AngularJS",
+    "Angular 2+"
+  ],
+  "Svelte": [
+    "Svelte JS"
+  ],
+  "Express.js": [
+    "Express",
+    "ExpressJS"
+  ],
+  "Spring Boot": [
+    "SpringBoot",
+    "Spring Framework"
+  ],
+  "Django": [
+    "Django REST"
+  ],
+  "Flask": [
+    "Flask Python"
+  ],
+  "FastAPI": [
+    "Fast API"
+  ],
+  "Ruby on Rails": [
+    "Rails",
+    "RoR",
+    "RubyOnRails"
+  ],
+  "Laravel": [
+    "Laravel PHP"
+  ],
+  "Tailwind CSS": [
+    "Tailwind",
+    "TailwindCSS"
+  ],
+  "Redux": [
+    "Redux Toolkit",
+    "RTK"
+  ],
+  "React Native": [
+    "RN",
+    "ReactNative"
+  ],
+  "Flutter": [
+    "Flutter SDK"
+  ],
+  "Android Development": [
+    "Android",
+    "Android SDK"
+  ],
+  "iOS Development": [
+    "iOS",
+    "iOS SDK"
+  ],
+  "GraphQL": [
+    "GQL"
+  ],
+  "REST APIs": [
+    "REST",
+    "RESTful",
+    "REST API"
+  ],
+  "gRPC": [
+    "GRPC"
+  ],
+  "WebSockets": [
+    "WebSocket",
+    "Websockets"
+  ],
+  "PostgreSQL": [
+    "Postgres",
+    "psql",
+    "PSQL"
+  ],
+  "MySQL": [
+    "My SQL"
+  ],
+  "MongoDB": [
+    "Mongo"
+  ],
+  "Redis": [
+    "Redis Cache"
+  ],
+  "SQLite": [
+    "SQLite3"
+  ],
+  "Elasticsearch": [
+    "Elastic Search"
+  ],
+  "DynamoDB": [
+    "Dynamo DB"
+  ],
+  "Cassandra": [
+    "Apache Cassandra"
+  ],
+  "Neo4j": [
+    "Neo 4j"
+  ],
+  "Snowflake": [
+    "Snowflake Data Cloud"
+  ],
+  "BigQuery": [
+    "Google BigQuery",
+    "BQ"
+  ],
+  "Amazon Redshift": [
+    "Redshift"
+  ],
+  "Prisma": [
+    "Prisma ORM"
+  ],
+  "Docker": [
+    "Docker Engine"
+  ],
+  "Kubernetes": [
+    "K8s",
+    "k8s"
+  ],
+  "Helm": [
+    "Helm Charts"
+  ],
+  "Terraform": [
+    "HashiCorp Terraform",
+    "IaC Terraform"
+  ],
+  "Ansible": [
+    "Ansible Playbooks"
+  ],
+  "AWS": [
+    "Amazon Web Services",
+    "EC2",
+    "S3"
+  ],
+  "AWS Lambda": [
+    "Lambda",
+    "Lambda functions"
+  ],
+  "Google Cloud Platform": [
+    "GCP",
+    "Google Cloud"
+  ],
+  "Microsoft Azure": [
+    "Azure"
+  ],
+  "Cloud Computing": [
+    "Cloud"
+  ],
+  "Serverless": [
+    "Serverless computing"
+  ],
+  "CI/CD": [
+    "CICD",
+    "Continuous Integration"
+  ],
+  "GitHub Actions": [
+    "GH Actions"
+  ],
+  "Jenkins": [
+    "Jenkins CI"
+  ],
+  "Git": [
+    "Git Version Control"
+  ],
+  "Linux": [
+    "GNU/Linux"
+  ],
+  "Bash": [
+    "Shell scripting",
+    "Bash Scripting"
+  ],
+  "Nginx": [
+    "NGINX"
+  ],
+  "Kafka": [
+    "Apache Kafka"
+  ],
+  "RabbitMQ": [
+    "Rabbit MQ"
+  ],
+  "Celery": [
+    "Celery Tasks"
+  ],
+  "Apache Spark": [
+    "Spark",
+    "PySpark"
+  ],
+  "Hadoop": [
+    "Apache Hadoop"
+  ],
+  "Airflow": [
+    "Apache Airflow"
+  ],
+  "dbt": [
+    "data build tool"
+  ],
+  "Prometheus": [
+    "Prometheus Monitoring"
+  ],
+  "Grafana": [
+    "Grafana Dashboards"
+  ],
+  "OAuth": [
+    "OAuth2",
+    "OAuth 2.0"
+  ],
+  "JWT": [
+    "JSON Web Tokens"
+  ],
+  "Firebase": [
+    "Google Firebase"
+  ],
+  "Supabase": [
+    "Supabase Postgres"
+  ],
+  "Machine Learning": [
+    "ML"
+  ],
+  "Deep Learning": [
+    "DL"
+  ],
+  "Natural Language Processing": [
+    "NLP"
+  ],
+  "Large Language Models": [
+    "LLMs",
+    "LLM"
+  ],
+  "Retrieval-Augmented Generation": [
+    "RAG",
+    "Retrieval Augmented Generation"
+  ],
+  "LangChain": [
+    "Langchain",
+    "LangChain.js"
+  ],
+  "Hugging Face": [
+    "HuggingFace",
+    "HF"
+  ],
+  "PyTorch": [
+    "Torch"
+  ],
+  "TensorFlow": [
+    "TF",
+    "Tensorflow"
+  ],
+  "scikit-learn": [
+    "sklearn",
+    "scikit learn"
+  ],
+  "Pandas": [
+    "Pandas DataFrame"
+  ],
+  "Data Structures and Algorithms": [
+    "DSA",
+    "Data Structures & Algorithms"
+  ],
+  "Object-Oriented Programming": [
+    "OOP",
+    "OOPS"
+  ],
+  "System Design": [
+    "Systems Design"
+  ],
+  "Distributed Systems": [
+    "Distributed Computing"
+  ],
+  "Microservices": [
+    "Micro services",
+    "Microservice architecture"
+  ],
+  "Unit Testing": [
+    "Unit tests"
+  ],
+  "Jest": [
+    "Jest Testing"
+  ],
+  "Vitest": [
+    "Vite Test"
+  ],
+  "Cypress": [
+    "Cypress E2E"
+  ],
+  "Selenium": [
+    "Selenium WebDriver"
+  ],
+  "Playwright": [
+    "Playwright Testing"
+  ],
+  "pytest": [
+    "Py.test"
+  ],
+  "JUnit": [
+    "JUnit5"
+  ],
+  "Webpack": [
+    "Webpack Bundler"
+  ],
+  "Vite": [
+    "Vite.js"
+  ],
+  "Figma": [
+    "Figma Design"
+  ],
+  "VS Code": [
+    "Visual Studio Code",
+    "VSCode"
+  ],
+  "Postman API Testing": [
+    "Postman Testing"
+  ],
+  "Jira": [
+    "Atlassian Jira"
+  ],
+  "Excel": [
+    "Microsoft Excel",
+    "MS Excel"
+  ],
+  "Power BI": [
+    "PowerBI"
+  ],
+  "Tableau": [
+    "Tableau Desktop"
+  ],
+  "Data Visualization": [
+    "Dataviz"
+  ],
+  "Statistics": [
+    "Stats"
+  ],
+  "Data Analysis": [
+    "Data analytics"
+  ],
+  "Linear Algebra": [
+    "Matrix algebra"
+  ],
+  "Solidity Smart Contracts": [
+    "Smart Contracts"
+  ],
+  "Unity": [
+    "Unity3D",
+    "Unity Game Engine"
+  ],
+  "Unreal Engine": [
+    "UE5",
+    "UE4"
+  ],
+  "Operating Systems": [
+    "OS Concepts"
+  ],
+  "Computer Networks": [
+    "Networking"
+  ],
+  "Vim": [
+    "Neovim"
+  ]
+}

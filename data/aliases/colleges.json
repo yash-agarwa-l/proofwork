@@ -1,0 +1,283 @@
+{
+  "Indian Institute of Technology Bombay": [
+    "IIT Bombay",
+    "IITB",
+    "IIT-Bombay"
+  ],
+  "Indian Institute of Technology Delhi": [
+    "IIT Delhi",
+    "IITD",
+    "IIT-Delhi"
+  ],
+  "Indian Institute of Technology Madras": [
+    "IIT Madras",
+    "IITM",
+    "IIT-Madras"
+  ],
+  "Indian Institute of Technology Kanpur": [
+    "IIT Kanpur",
+    "IITK",
+    "IIT-Kanpur"
+  ],
+  "Indian Institute of Technology Kharagpur": [
+    "IIT Kharagpur",
+    "IITKGP",
+    "IIT KGP"
+  ],
+  "Indian Institute of Technology Roorkee": [
+    "IIT Roorkee",
+    "IITR",
+    "IIT-Roorkee"
+  ],
+  "Indian Institute of Technology Guwahati": [
+    "IIT Guwahati",
+    "IITG",
+    "IIT-Guwahati"
+  ],
+  "Indian Institute of Technology Hyderabad": [
+    "IIT Hyderabad",
+    "IITH",
+    "IIT-Hyderabad"
+  ],
+  "Indian Institute of Technology (BHU) Varanasi": [
+    "IIT BHU",
+    "IIT (BHU)",
+    "IIT-BHU",
+    "IIT Varanasi"
+  ],
+  "Indian Institute of Technology Indore": [
+    "IIT Indore",
+    "IITI"
+  ],
+  "Indian Institute of Technology Ropar": [
+    "IIT Ropar",
+    "IIT-Ropar"
+  ],
+  "Indian Institute of Technology Gandhinagar": [
+    "IIT Gandhinagar",
+    "IIT-Gandhinagar"
+  ],
+  "Indian Institute of Technology Bhubaneswar": [
+    "IIT Bhubaneswar",
+    "IIT-Bhubaneswar"
+  ],
+  "Indian Institute of Technology Jodhpur": [
+    "IIT Jodhpur",
+    "IIT-Jodhpur"
+  ],
+  "Indian Institute of Technology Patna": [
+    "IIT Patna",
+    "IIT-Patna"
+  ],
+  "Indian Institute of Technology Mandi": [
+    "IIT Mandi",
+    "IIT-Mandi"
+  ],
+  "Indian Institute of Technology (ISM) Dhanbad": [
+    "IIT Dhanbad",
+    "IIT ISM",
+    "ISM Dhanbad"
+  ],
+  "National Institute of Technology Tiruchirappalli": [
+    "NIT Trichy",
+    "NIT Tiruchirappalli",
+    "NITT"
+  ],
+  "National Institute of Technology Karnataka": [
+    "NIT Surathkal",
+    "NITK",
+    "NIT Karnataka"
+  ],
+  "National Institute of Technology Warangal": [
+    "NIT Warangal",
+    "NITW"
+  ],
+  "National Institute of Technology Calicut": [
+    "NIT Calicut",
+    "NITC",
+    "NIT Kozhikode"
+  ],
+  "National Institute of Technology Rourkela": [
+    "NIT Rourkela",
+    "NITR"
+  ],
+  "National Institute of Technology Durgapur": [
+    "NIT Durgapur"
+  ],
+  "National Institute of Technology Kurukshetra": [
+    "NIT Kurukshetra"
+  ],
+  "National Institute of Technology Silchar": [
+    "NIT Silchar"
+  ],
+  "Malaviya National Institute of Technology Jaipur": [
+    "MNIT Jaipur",
+    "MNIT"
+  ],
+  "Motilal Nehru National Institute of Technology Allahabad": [
+    "MNNIT Allahabad",
+    "MNNIT",
+    "NIT Allahabad"
+  ],
+  "Maulana Azad National Institute of Technology Bhopal": [
+    "MANIT Bhopal",
+    "MANIT"
+  ],
+  "Dr. B R Ambedkar National Institute of Technology Jalandhar": [
+    "NIT Jalandhar",
+    "NITJ"
+  ],
+  "International Institute of Information Technology Hyderabad": [
+    "IIIT Hyderabad",
+    "IIIT-H",
+    "IIITH"
+  ],
+  "Indraprastha Institute of Information Technology Delhi": [
+    "IIIT Delhi",
+    "IIIT-D",
+    "IIITD"
+  ],
+  "International Institute of Information Technology Bangalore": [
+    "IIIT Bangalore",
+    "IIIT-B",
+    "IIITB",
+    "IIIT Bengaluru"
+  ],
+  "Indian Institute of Information Technology Allahabad": [
+    "IIIT Allahabad",
+    "IIITA",
+    "IIIT-A"
+  ],
+  "Birla Institute of Technology and Science, Pilani": [
+    "BITS Pilani",
+    "BITS-Pilani",
+    "BITS Pilani Campus"
+  ],
+  "Birla Institute of Technology and Science, Pilani - Goa Campus": [
+    "BITS Goa",
+    "BITS Pilani Goa",
+    "BITS Pilani Goa Campus"
+  ],
+  "Birla Institute of Technology and Science, Pilani - Hyderabad Campus": [
+    "BITS Hyderabad",
+    "BITS Pilani Hyderabad",
+    "BITS Pilani Hyderabad Campus"
+  ],
+  "Thapar Institute of Engineering & Technology": [
+    "TIET",
+    "Thapar University",
+    "Thapar Institute",
+    "Thapar Institute of Engineering and Technology"
+  ],
+  "Vellore Institute of Technology": [
+    "VIT Vellore",
+    "VIT University",
+    "VIT Vellore Campus"
+  ],
+  "SRM Institute of Science and Technology": [
+    "SRMIST",
+    "SRM University",
+    "SRM Chennai",
+    "SRM Institute"
+  ],
+  "Manipal Institute of Technology": [
+    "MIT Manipal",
+    "MIT, Manipal"
+  ],
+  "Delhi Technological University": [
+    "DTU",
+    "Delhi Technological Univ"
+  ],
+  "Netaji Subhas University of Technology": [
+    "NSUT",
+    "NSIT",
+    "Netaji Subhas Institute of Technology"
+  ],
+  "Indian Institute of Management Ahmedabad": [
+    "IIM Ahmedabad",
+    "IIMA"
+  ],
+  "Indian Institute of Management Bangalore": [
+    "IIM Bangalore",
+    "IIMB",
+    "IIM Bengaluru"
+  ],
+  "Indian Institute of Management Calcutta": [
+    "IIM Calcutta",
+    "IIMC",
+    "IIM Kolkata"
+  ],
+  "Indian Institute of Management Lucknow": [
+    "IIM Lucknow",
+    "IIML"
+  ],
+  "Indian Institute of Management Indore": [
+    "IIM Indore",
+    "IIMI"
+  ],
+  "Indian School of Business": [
+    "ISB",
+    "ISB Hyderabad",
+    "Indian School of Business, Hyderabad"
+  ],
+  "Indian Institute of Science": [
+    "IISc",
+    "IISc Bangalore"
+  ],
+  "IISER Pune": [
+    "IISER-Pune",
+    "IISERP"
+  ],
+  "IISER Kolkata": [
+    "IISER-Kolkata",
+    "IISERK"
+  ],
+  "Indian Institute of Engineering Science and Technology, Shibpur": [
+    "IIEST",
+    "IIEST Shibpur",
+    "IIEST Howrah"
+  ],
+  "Birla Institute of Technology, Mesra": [
+    "BIT Mesra",
+    "BIT Ranchi"
+  ],
+  "Punjab Engineering College": [
+    "PEC Chandigarh",
+    "PEC"
+  ],
+  "College of Engineering Pune": [
+    "COEP",
+    "COEP Pune"
+  ],
+  "Jadavpur University": [
+    "Jadavpur Univ",
+    "JU Kolkata"
+  ],
+  "University of Delhi": [
+    "Delhi University",
+    "Univ of Delhi"
+  ],
+  "Amity University": [
+    "Amity Noida",
+    "Amity"
+  ],
+  "Hindustan Institute of Technology and Science": [
+    "Hindustan University",
+    "HITS Chennai"
+  ],
+  "Jaypee Institute of Information Technology": [
+    "JIIT Noida",
+    "JIIT"
+  ],
+  "Lovely Professional University": [
+    "LPU Phagwara",
+    "LPU"
+  ],
+  "Coimbatore Institute of Technology": [
+    "CIT Coimbatore"
+  ],
+  "Jamia Millia Islamia": [
+    "Jamia",
+    "JMI"
+  ]
+}

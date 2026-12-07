@@ -1,0 +1,75 @@
+{
+  "GSoC": [
+    "Google Summer of Code",
+    "Summer of Code"
+  ],
+  "GDG": [
+    "Google Developer Groups",
+    "GDG Campus"
+  ],
+  "MLH": [
+    "Major League Hacking",
+    "MLH Fellowship"
+  ],
+  "SIH": [
+    "Smart India Hackathon"
+  ],
+  "Apache": [
+    "Apache Software Foundation",
+    "ASF",
+    "Apache Foundation"
+  ],
+  "YC": [
+    "Y Combinator",
+    "YCombinator",
+    "Y-Combinator"
+  ],
+  "LFX": [
+    "LFX Mentorship",
+    "Linux Foundation LFX",
+    "LF Mentorship"
+  ],
+  "Outreachy": [
+    "Outreachy Internship"
+  ],
+  "CNCF": [
+    "Cloud Native Computing Foundation"
+  ],
+  "Hacktoberfest": [
+    "Hacktober"
+  ],
+  "Codeforces": [
+    "Codeforces Contests"
+  ],
+  "CodeChef": [
+    "Code Chef"
+  ],
+  "HackerRank": [
+    "HackerRank Contests",
+    "HackerRank Coding Challenge"
+  ],
+  "LeetCode": [
+    "Leet Code"
+  ],
+  "Kaggle": [
+    "Kaggle Competitions"
+  ],
+  "ICPC": [
+    "ACM ICPC",
+    "International Collegiate Programming Contest"
+  ],
+  "Devfolio": [
+    "Devfolio Hackathons"
+  ],
+  "WWCode": [
+    "Women Who Code"
+  ],
+  "ACM": [
+    "Association for Computing Machinery",
+    "ACM Student Chapter"
+  ],
+  "IEEE": [
+    "IEEE Student Branch",
+    "IEEE Student Chapter"
+  ]
+}
