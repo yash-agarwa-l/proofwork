@@ -51,12 +51,12 @@ export function ReasonList({ reasons, refs }: { reasons: MatchReason[]; refs: Re
 export function Breakdown({ rows, excludedBy }: { rows: SignalBreakdown[]; excludedBy?: string }) {
   return (
     <details className="text-sm open:w-full">
-      <summary className={`inline-flex min-h-10 items-center rounded-md border border-transparent px-2 underline underline-offset-2 ${quietControl}`}>Why this score</summary>
+      <summary className={`inline-flex min-h-10 items-center rounded-sm border border-transparent px-2 underline underline-offset-2 ${quietControl}`}>Why this score</summary>
       {excludedBy && <p className="mt-2 text-danger">Filtered out: {excludedBy}.</p>}
       <div className="mt-2 overflow-x-auto">
         <table className="w-full min-w-80 text-left">
           <caption className="sr-only">Contribution of each signal to the score</caption>
-          <thead className="text-muted">
+          <thead className="micro text-muted">
             <tr><th scope="col" className="py-1 pr-2 font-medium">Signal</th><th scope="col" className="py-1 pr-2 font-medium">Weight</th><th scope="col" className="py-1 pr-2 font-medium">Points</th><th scope="col" className="py-1 font-medium">Detail</th></tr>
           </thead>
           <tbody>

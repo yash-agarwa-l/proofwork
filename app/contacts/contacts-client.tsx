@@ -36,7 +36,7 @@ export function ContactsClient({ initial }: { initial: ContactView[] }) {
       {error && <Notice tone="flag">{error}</Notice>}
 
       <section aria-labelledby="imp-h" className="grid gap-3">
-        <h2 id="imp-h" className="text-xl font-semibold">Import a CSV</h2>
+        <h2 id="imp-h" className="font-display text-3xl">Import a CSV</h2>
         <p className="text-sm text-muted">Columns: name, college, company, community. LinkedIn’s Connections.csv works too: only names and companies are read, and email addresses are never stored. Up to 1 MB and 2000 rows.</p>
         <Field id="csv" label="CSV file"><Input id="csv" type="file" accept=".csv,text/csv" className="h-auto py-2" onChange={(e) => { setFile(e.target.files?.[0] ?? null); setPreview(undefined); }} /></Field>
         <div><Button variant="secondary" disabled={!file || busy} onClick={() => run(async () => setPreview(await upload(false)))}>Preview</Button></div>
@@ -51,7 +51,7 @@ export function ContactsClient({ initial }: { initial: ContactView[] }) {
 
       <section aria-labelledby="add-h" className="border-t pt-6">
         <form className="grid gap-3 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); void run(async () => { await api("/api/contacts", { method: "POST", body: form }); setForm({ name: "", college: "", company: "", community: "" }); await reload(); }); }}>
-          <h2 id="add-h" className="text-xl font-semibold sm:col-span-2">Add one person</h2>
+          <h2 id="add-h" className="font-display text-3xl sm:col-span-2">Add one person</h2>
           {(["name", "college", "company", "community"] as const).map((k) => (
             <Field key={k} id={`c-${k}`} label={k[0]!.toUpperCase() + k.slice(1)}>
               <Input id={`c-${k}`} value={form[k]} required={k === "name"} onChange={(e) => setForm({ ...form, [k]: e.target.value })} />
@@ -64,7 +64,7 @@ export function ContactsClient({ initial }: { initial: ContactView[] }) {
       {contacts.length === 0 ? <Empty title="No contacts yet" action={<Button variant="secondary" onClick={() => document.getElementById("csv")?.focus()}>Choose a CSV file</Button>}>Import a file or add someone above. Contacts let us look for a warm intro before a cold email.</Empty> : (
         <section aria-labelledby="list-h" className="grid gap-3 border-t pt-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 id="list-h" className="text-xl font-semibold">{contacts.length} saved</h2>
+            <h2 id="list-h" className="font-display text-3xl">{contacts.length} saved</h2>
             <Button variant="secondary" disabled={busy} onClick={() => { if (confirm("Delete all contacts?")) void run(async () => { await api("/api/contacts", { method: "DELETE" }); await reload(); }); }}>Delete all contacts</Button>
           </div>
           <ul className="divide-y border-y">

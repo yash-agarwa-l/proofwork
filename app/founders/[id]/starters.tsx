@@ -22,7 +22,7 @@ export function Starters({ founderId }: { founderId: string }) {
     <section aria-labelledby="st-h" className="grid gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 id="st-h" className="text-xl font-semibold">Conversation starters</h2>
+          <h2 id="st-h" className="font-display text-3xl">Conversation starters</h2>
           <p className="text-sm text-muted">Openers for a call or a meetup, using only what you have in common.</p>
         </div>
         <Button variant="secondary" disabled={busy} onClick={load}>{busy ? "Writing…" : data ? "Suggest again" : "Suggest starters"}</Button>

@@ -157,7 +157,7 @@ function MatchRow({ rank, m, card, refs, vote, onVote, path, candidateName }: {
     <div className="grid gap-x-6 gap-y-2 py-3 lg:grid-cols-[2.5rem_minmax(0,3fr)_minmax(0,5fr)_minmax(0,5fr)]">
       <p className="font-mono text-[13px] text-muted lg:pt-1.5" aria-label={`Rank ${rank}`}>{String(rank).padStart(2, "0")}</p>
       <div className="min-w-0 lg:col-start-2">
-        <h2 className="text-lg font-semibold"><Link href={`/founders/${card.id}`} className="underline-offset-2 hover:underline">{card.fullName}</Link></h2>
+        <h2 className="font-display text-2xl"><Link href={`/founders/${card.id}`} className="underline-offset-2 hover:underline">{card.fullName}</Link></h2>
         <p className="text-sm">{[card.role, card.startupName].filter(Boolean).join(" at ")}</p>
         {card.oneLiner && <p className="mt-1 text-sm text-muted">{card.oneLiner}</p>}
       </div>

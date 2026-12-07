@@ -15,7 +15,7 @@ export default async function MatchesPage() {
     <div>
       <header className="mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
         <div>
-          <h1 className="text-4xl sm:text-5xl">Matches</h1>
+          <h1 className="text-5xl sm:text-6xl">Matches</h1>
         </div>
         <Link href="/contacts" className={buttonStyles({ variant: "secondary" })}>Your contacts</Link>
       </header>

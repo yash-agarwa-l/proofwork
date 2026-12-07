@@ -60,7 +60,7 @@ export default async function FounderPage({ params }: { params: Promise<{ id: st
     <div className="grid gap-12">
       <header className="grid gap-3">
         <Link href="/matches" className="inline-flex min-h-10 items-center text-sm text-muted underline underline-offset-2">Back to matches</Link>
-        <h1 className="text-4xl sm:text-5xl">{p.founder.fullName}</h1>
+        <h1 className="text-5xl sm:text-6xl">{p.founder.fullName}</h1>
         <p className="text-lg text-muted">{[p.founder.role, p.startup.name].filter(Boolean).join(" at ")}</p>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <EmailBadge cls={p.email?.class ?? null} confidence={p.email?.confidence ?? null} />
@@ -69,7 +69,7 @@ export default async function FounderPage({ params }: { params: Promise<{ id: st
       </header>
 
       <section aria-labelledby="match-h" className="grid gap-4">
-        <h2 id="match-h" className="text-xl font-semibold">How you match</h2>
+        <h2 id="match-h" className="font-display text-3xl">How you match</h2>
         <ScoreBar score={p.match.score} parts={p.match.breakdown} className="max-w-xl" />
         {p.match.reasons.length > 0 && (
           <div className="grid gap-2">
@@ -82,7 +82,7 @@ export default async function FounderPage({ params }: { params: Promise<{ id: st
       </section>
 
       <section aria-labelledby="act-h" className="grid gap-4">
-        <h2 id="act-h" className="text-xl font-semibold">Reach out</h2>
+        <h2 id="act-h" className="font-display text-3xl">Reach out</h2>
         {path && <IntroRequest path={path} candidateName={candidate.fullName} founderName={p.founder.fullName} startupName={p.startup.name} />}
         <WriteEmail founderId={p.founder.id} name={p.founder.fullName} />
       </section>
@@ -90,12 +90,12 @@ export default async function FounderPage({ params }: { params: Promise<{ id: st
       <Starters founderId={p.founder.id} />
 
       <section aria-labelledby="f-h" className="grid content-start gap-3">
-        <h2 id="f-h" className="text-xl font-semibold">Facts about {p.founder.fullName}</h2>
+        <h2 id="f-h" className="font-display text-3xl">Facts about {p.founder.fullName}</h2>
         {p.founderFacts.length > 0 ? <FactList facts={p.founderFacts} shared={shared} /> : <p className="text-muted">No sourced facts yet.</p>}
       </section>
 
       <section aria-labelledby="s-h" className="grid content-start gap-3">
-        <h2 id="s-h" className="text-xl font-semibold">Facts about {p.startup.name}</h2>
+        <h2 id="s-h" className="font-display text-3xl">Facts about {p.startup.name}</h2>
         <p className="flex flex-wrap items-center gap-x-4 text-sm text-muted">
           {p.startup.stage && <span>{STAGE_LABEL[p.startup.stage as keyof typeof STAGE_LABEL] ?? p.startup.stage}</span>}
           {p.startup.city && <span>{p.startup.city}</span>}
@@ -106,7 +106,7 @@ export default async function FounderPage({ params }: { params: Promise<{ id: st
 
       {p.yourFacts.length > 0 && (
         <section aria-labelledby="y-h" className="grid gap-3">
-          <h2 id="y-h" className="text-xl font-semibold">What you bring that overlaps</h2>
+          <h2 id="y-h" className="font-display text-3xl">What you bring that overlaps</h2>
           <FactList facts={p.yourFacts} shared={shared} own />
         </section>
       )}

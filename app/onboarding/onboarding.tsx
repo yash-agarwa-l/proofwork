@@ -85,7 +85,7 @@ export function Onboarding(props: {
       {props.isSample && <SampleNotice label={props.sampleLabel} />}
       <div className="grid gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:items-start lg:gap-12">
         <nav aria-label="Profile sections" className="lg:sticky lg:top-4">
-          <ol className="grid grid-cols-4 divide-x rounded-md border bg-card lg:grid-cols-1 lg:divide-x-0 lg:divide-y">
+          <ol className="grid grid-cols-4 divide-x rounded-sm border bg-card lg:grid-cols-1 lg:divide-x-0 lg:divide-y">
             {STEPS.map((s) => (
               <li key={s.id} className="min-w-0">
                 <button type="button" aria-current={s.id === step ? "step" : undefined} onClick={() => go(s.id)}

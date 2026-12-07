@@ -29,11 +29,11 @@ export function WriteEmail({ founderId, name }: { founderId: string; name: strin
   }
 
   return (
-    <div className="grid gap-4 rounded-lg border border-ink/25 bg-card p-4 sm:p-6">
+    <div className="grid gap-4 rounded-sm border border-ink/25 bg-card p-4 sm:p-6">
       <fieldset className="grid gap-2">
         <legend className="mb-2 font-display text-2xl">Write an email to {name}</legend>
         {MODES.map((m) => (
-          <label key={m.value} className="flex min-h-12 items-start gap-3 rounded-md border p-3 has-[:checked]:border-ink has-[:checked]:bg-highlight-soft">
+          <label key={m.value} className="flex min-h-12 items-start gap-3 rounded-sm border p-3 has-[:checked]:border-ink has-[:checked]:bg-highlight-soft">
             <input type="radio" name="mode" value={m.value} checked={mode === m.value} onChange={() => setMode(m.value)} className="mt-1 size-4 accent-ink" />
             <span><span className="block font-medium">{m.title}</span><span className="block text-sm text-muted">{m.text}</span></span>
           </label>
