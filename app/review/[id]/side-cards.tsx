@@ -18,17 +18,17 @@ export function VariantCard({ draft, channel, proofUrl, profile }: { draft: Outr
   const href = safeHref(profile ?? undefined);
   return (
     <Card>
-      <h2 className="mb-1 font-display text-2xl">{TITLE[channel]}</h2>
+      <h2 className="mb-1 font-display text-3xl">{TITLE[channel]}</h2>
       <p className="mb-4 text-sm text-muted">Up to {LIMITS[channel]} characters, made from the same sentences. Nothing is sent automatically: copy it and paste it yourself.</p>
       {!v.available ? <Notice tone="caution">{v.reason}</Notice> : (
         <div className="grid gap-3">
-          <pre className="whitespace-pre-wrap break-words rounded-md border bg-paper p-4 font-sans text-base leading-relaxed" aria-label={`${TITLE[channel]} text`}>{v.text}</pre>
+          <pre className="whitespace-pre-wrap break-words rounded-sm border bg-paper p-4 font-sans text-base leading-relaxed" aria-label={`${TITLE[channel]} text`}>{v.text}</pre>
           <p className="text-sm text-muted" aria-live="polite">{v.length} of {v.limit} characters{v.linkIncluded ? ", with your proof page link" : ", without the proof link (it did not fit)"}</p>
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => { void navigator.clipboard.writeText(v.text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); }); }}>
               {copied ? "Copied" : "Copy"}
             </Button>
-            {href && <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center rounded-md border border-ink/25 bg-card px-4 text-sm font-medium hover:border-ink">Open profile</a>}
+            {href && <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center rounded-sm border border-ink/25 bg-card px-4 text-sm font-medium hover:border-ink">Open profile</a>}
           </div>
           {!href && <p className="text-sm text-muted">No profile link is known for this founder.</p>}
         </div>

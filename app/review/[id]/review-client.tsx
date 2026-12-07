@@ -192,7 +192,7 @@ export function ReviewClient({ initial, mode, owner, proofLink, profiles }: { in
     const isSel = selected === index;
     const text = (
       <>
-        {sentence.text}
+        <span className={cn(st.type === "sourced" && "sourced", st.type === "flagged" && "unsourced")}>{sentence.text}</span>
         <span className="sr-only">
           {st.type === "sourced" && ` (sourced, ${st.count} ${st.count === 1 ? "fact" : "facts"})`}
           {st.type === "flagged" && ` (flagged: ${st.reason})`}
@@ -206,7 +206,7 @@ export function ReviewClient({ initial, mode, owner, proofLink, profiles }: { in
           type="button" aria-pressed={isSel} onClick={() => setSelected(isSel ? null : index)}
           className={cn(
             "rounded-sm text-left align-baseline hover:bg-ink/5",
-            st.type === "sourced" && "sourced", st.type === "flagged" && "unsourced", st.type === "opinion" && "text-muted",
+            st.type === "opinion" && "text-muted",
             isSel && "bg-highlight-soft outline-2 outline-offset-2 outline-ink",
           )}
         >{text}</button>
@@ -286,7 +286,7 @@ export function ReviewClient({ initial, mode, owner, proofLink, profiles }: { in
 
   const row = "grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-2 border-b px-4 py-2 sm:px-8";
   const letter = (
-    <article aria-label="The email" className="rounded-lg border bg-card">
+    <article aria-label="The email" className="rounded-sm border border-ink/10 bg-card shadow-sm">
       <dl className="text-[15px]">
         <div className={row}><dt className="text-muted">From</dt><dd className="font-mono text-[13px] break-words">{editable ? "You, address set when sent" : draft.sentMessage?.from ?? "Your address"}</dd></div>
         <div className={row}>
@@ -329,7 +329,7 @@ export function ReviewClient({ initial, mode, owner, proofLink, profiles }: { in
     <div>
       <header className="mb-6">
         <p className="text-sm text-muted"><Link href="/outreach" className="underline">Outreach</Link> / Review</p>
-        <h1 className="mt-1 text-4xl sm:text-5xl">{editable ? "Email" : "Sent email"} to {draft.founderName} at {draft.startupName}</h1>
+        <h1 className="mt-1 text-5xl sm:text-6xl">{editable ? "Email" : "Sent email"} to {draft.founderName} at {draft.startupName}</h1>
         <p className="mt-2 text-sm text-muted" aria-live="polite" role="status">
           {!editable ? "Sent emails cannot be changed."
             : save === "saving" ? "Saving…" : save === "error" ? "Not saved." : subjectDirty ? "Subject not saved yet." : "All changes saved."}
@@ -361,7 +361,7 @@ export function ReviewClient({ initial, mode, owner, proofLink, profiles }: { in
               {tab !== "email" && <VariantCard draft={draft} channel={tab} proofUrl={proofLink} profile={tab === "x" ? profiles.x : profiles.linkedin} />}
               {tab === "email" && <>
                 {letter}
-                <ul className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted" aria-label="Key">
+                <ul className="micro flex flex-wrap gap-x-6 gap-y-1 text-muted" aria-label="Key">
                   <li><span className="sourced">Highlighted</span> is tied to a fact</li>
                   <li><span className="unsourced">Wavy line</span> has no source or is unsupported</li>
                   <li>Plain grey is your opinion</li>
@@ -383,11 +383,11 @@ export function ReviewClient({ initial, mode, owner, proofLink, profiles }: { in
 
             <aside aria-label="Proof and send" className="grid content-start gap-6 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:self-start lg:overflow-y-auto">
               {desktop && tab === "email" && (
-                <section aria-label="Selected sentence" className="rounded-lg border bg-card p-4">
-                  {panel ? <><h2 className="mb-3 font-display text-2xl">Sentence {selected! + 1} is selected</h2>{panel}</> : <><h2 className="mb-2 font-display text-2xl">Proof</h2>{panelHint}</>}
+                <section aria-label="Selected sentence" className="rounded-sm border border-ink/10 bg-card p-4 shadow-sm">
+                  {panel ? <><h2 className="mb-3 font-display text-3xl">Sentence {selected! + 1} is selected</h2>{panel}</> : <><h2 className="mb-2 font-display text-3xl">Proof</h2>{panelHint}</>}
                 </section>
               )}
-              {desktop && <div className="rounded-lg border bg-card p-4">{sendBlock}</div>}
+              {desktop && <div className="rounded-sm border border-ink/10 bg-card p-4 shadow-sm">{sendBlock}</div>}
             </aside>
           </div>
 
@@ -431,7 +431,7 @@ function SentCard({ draft, note, href }: { draft: OutreachDraft; note: string | 
   const simulated = draft.sentVia === "simulated";
   return (
     <section aria-label="What happened" className="grid content-start gap-4">
-      <h2 className="font-display text-2xl">What happened</h2>
+      <h2 className="font-display text-3xl">What happened</h2>
       <p><StatusBadge status={draft.status} /></p>
       {draft.status === "sending" ? <Notice tone="caution">This email is being sent, or was sent and not yet saved. Do not send it again. Check Outreach in a minute.</Notice> : (
         <Notice tone={simulated ? "caution" : "verified"}>

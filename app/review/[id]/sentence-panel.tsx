@@ -78,7 +78,7 @@ export function SentencePanel(p: PanelProps) {
         <div className="grid gap-2">
           <label htmlFor={`search-${p.index}`} className="text-sm font-medium">Choose the facts this sentence comes from</label>
           <Input id={`search-${p.index}`} type="search" placeholder="Search facts" value={query} onChange={(e) => setQuery(e.target.value)} />
-          <ul className="grid max-h-64 gap-1 overflow-y-auto rounded-md border p-2">
+          <ul className="grid max-h-64 gap-1 overflow-y-auto rounded-sm border p-2">
             {shown.length === 0 && <li className="p-2 text-sm text-muted">No fact matches.</li>}
             {shown.map((f) => (
               <li key={f.id}>
