@@ -14,10 +14,14 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     : { big: "Proofwork", mid: "", small: "" };
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 80, background: "#f6f8f7", color: "#16211d" }}>
-        <div style={{ fontSize: 72, fontWeight: 700 }}>{lines.big}</div>
-        {lines.mid && <div style={{ fontSize: 44, marginTop: 8, color: "#0b6b4f" }}>{lines.mid}</div>}
-        {lines.small && <div style={{ fontSize: 34, marginTop: 40, color: "#56645e" }}>{lines.small.slice(0, 110)}</div>}
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 80, background: "#faf8f3", color: "#1c1b19", borderLeft: "16px solid #1c1b19" }}>
+        <div style={{ fontSize: 84, lineHeight: 1.05 }}>{lines.big.slice(0, 60)}</div>
+        {lines.mid && <div style={{ fontSize: 40, marginTop: 24, color: "#1f5f4a" }}>{lines.mid.slice(0, 70)}</div>}
+        {lines.small && (
+          <div style={{ display: "flex", marginTop: 48 }}>
+            <div style={{ fontSize: 34, background: "#ffe8a3", padding: "4px 12px" }}>{lines.small.slice(0, 90)}</div>
+          </div>
+        )}
       </div>
     ),
     size,

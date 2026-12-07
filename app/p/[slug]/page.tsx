@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { Badge, Notice } from "@/components/ui";
+import { Notice } from "@/components/ui";
+import { buttonStyles } from "@/components/ui/button-styles";
 import { PROOF_KIND_LABEL } from "@/lib/labels";
 import { getLivePage, loadProofPage } from "@/lib/tracking/page-data";
 import { signRenderToken } from "@/lib/tracking/token";
@@ -33,61 +34,90 @@ export default async function ProofPage({ params, searchParams }: Props) {
     if (live) await logHit(live.page.id, slug, visitorFrom(await headers())).catch(() => undefined);
   }
   const token = signRenderToken(slug);
-  const { candidate } = data;
+  const { candidate, items } = data;
+  const first = candidate.name.split(" ")[0] || "me";
+  const hasItems = items.length > 0;
+  const wrap = "[overflow-wrap:anywhere]";
+  const linkBox = "[&_a]:inline-flex [&_a]:min-h-10 [&_a]:items-center";
   return (
-    <article className="mx-auto max-w-2xl px-1 py-6 sm:py-12">
-      {preview && <Notice tone="caution" className="mb-6">Preview, not counted. Nothing you do here is logged.</Notice>}
-      {candidate.isSample && <Notice className="mb-6">Sample profile. This is made-up example data.</Notice>}
-      <header>
-        <h1 className="text-3xl font-semibold sm:text-4xl">{candidate.name}</h1>
-        {candidate.headline && <p className="mt-2 text-lg text-muted">{candidate.headline}</p>}
-        {candidate.storyLine && <p className="mt-4 text-base leading-relaxed">{candidate.storyLine}</p>}
-      </header>
-
-      {data.items.length > 0 && (
-        <section aria-labelledby="proof" className="mt-10">
-          <h2 id="proof" className="text-lg font-semibold">Work that is relevant to {data.startupName}</h2>
-          <ul className="mt-4 grid gap-4">
-            {data.items.map((item) => (
-              <li key={item.id} className="rounded-lg border bg-card p-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge tone="proof">{PROOF_KIND_LABEL[item.kind]}</Badge>
-                  {item.metric && <span className="text-sm font-medium">{item.metric}</span>}
-                </div>
-                <h3 className="mt-2 text-base font-semibold">{item.title}</h3>
-                {item.summary && <p className="mt-1 text-sm leading-relaxed text-muted">{item.summary}</p>}
-                {item.skills.length > 0 && <p className="mt-2 text-sm text-muted">Skills: {item.skills.join(", ")}</p>}
-                {item.url && <p className="mt-3 text-sm"><ProofLink slug={slug} token={token} itemId={item.id} href={item.url} preview={preview}>See it yourself</ProofLink></p>}
-              </li>
-            ))}
-          </ul>
-        </section>
+    <article className="mx-auto max-w-[1040px] py-6 sm:py-12 lg:py-16 print:py-0">
+      {(preview || candidate.isSample) && (
+        <div className="mb-6 grid gap-2 print:hidden">
+          {preview && <Notice tone="caution" className="py-2">Preview, not counted. Nothing you do here is logged.</Notice>}
+          {candidate.isSample && <Notice className="py-2">Sample profile. This is made-up example data.</Notice>}
+        </div>
       )}
 
-      {data.inCommon.length > 0 && (
-        <section aria-labelledby="common" className="mt-10">
-          <h2 id="common" className="text-lg font-semibold">What we have in common</h2>
-          <ul className="mt-3 grid list-disc gap-2 pl-5 leading-relaxed">
-            {data.inCommon.map((t) => <li key={t}>{t}</li>)}
-          </ul>
-        </section>
-      )}
+      <div className={hasItems ? "grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-12" : "max-w-2xl"}>
+        <header className="min-w-0">
+          <h1 className={`${wrap} text-5xl sm:text-6xl lg:text-7xl print:text-5xl`}>{candidate.name}</h1>
+          {candidate.headline && <p className={`${wrap} mt-4 max-w-[48ch] text-lg leading-snug`}>{candidate.headline}</p>}
+          <p className={`${wrap} mt-2 max-w-[48ch] text-base text-muted`}>Made for the team at {data.startupName}.</p>
+          {candidate.storyLine && (
+            <p className={`${wrap} mt-6 max-w-[34ch] font-display text-2xl leading-snug sm:text-3xl print:text-2xl`}>{candidate.storyLine}</p>
+          )}
+        </header>
 
-      {data.why && (
-        <section aria-labelledby="why" className="mt-10">
-          <h2 id="why" className="text-lg font-semibold">Why {data.startupName}</h2>
-          <p className="mt-3 leading-relaxed">{data.why}</p>
-        </section>
-      )}
+        {hasItems && (
+          <section aria-labelledby="proof" className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pt-2">
+            <h2 id="proof" className="sr-only">Work relevant to {data.startupName}</h2>
+            <ol className="divide-y border-y">
+              {items.map((item, i) => {
+                const lead = i === 0;
+                return (
+                  <li key={item.id} className={`${lead ? "py-8" : "py-6"} min-w-0 break-inside-avoid`}>
+                    <p className="text-sm text-muted">{PROOF_KIND_LABEL[item.kind]}</p>
+                    {item.metric && (
+                      <p className={`${wrap} mt-2 font-display leading-tight ${lead ? "text-5xl sm:text-6xl" : "text-3xl sm:text-4xl"}`}>
+                        <span className="sourced">{item.metric}</span>
+                      </p>
+                    )}
+                    {lead && !item.metric ? (
+                      <h3 className={`${wrap} mt-2 font-display text-3xl leading-tight sm:text-4xl`}>{item.title}</h3>
+                    ) : (
+                      <h3 className={`${wrap} mt-3 font-semibold leading-snug ${lead ? "text-xl" : "text-lg"}`}>{item.title}</h3>
+                    )}
+                    {item.summary && <p className={`${wrap} mt-2 max-w-[60ch] leading-relaxed`}>{item.summary}</p>}
+                    {item.skills.length > 0 && <p className={`${wrap} mt-3 font-mono text-[13px] leading-relaxed text-muted`}>{item.skills.join(", ")}</p>}
+                    {item.url && (
+                      <p className={`mt-3 ${linkBox}`}>
+                        <ProofLink slug={slug} token={token} itemId={item.id} href={item.url} preview={preview}>See it yourself</ProofLink>
+                      </p>
+                    )}
+                    {item.url && <p className="mt-1 hidden break-all font-mono text-[13px] text-muted print:block">{item.url}</p>}
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        )}
+
+        {/* On wide screens this sits under the name, beside the work. On a phone it follows the work. */}
+        <div className={`grid min-w-0 content-start gap-8 ${hasItems ? "" : "mt-8"}`}>
+          {data.inCommon.length > 0 && (
+            <section aria-labelledby="common" className="min-w-0 break-inside-avoid">
+              <h2 id="common" className="font-display text-3xl">What we have in common</h2>
+              <ul className="mt-4 divide-y border-y">
+                {data.inCommon.map((t) => <li key={t} className={`${wrap} max-w-[60ch] py-3 leading-relaxed`}>{t}</li>)}
+              </ul>
+            </section>
+          )}
+          {data.why && (
+            <section aria-labelledby="why" className="min-w-0 break-inside-avoid">
+              <h2 id="why" className={`${wrap} font-display text-3xl`}>Why {data.startupName}</h2>
+              <p className={`${wrap} mt-4 max-w-[60ch] leading-relaxed`}>{data.why}</p>
+            </section>
+          )}
 
       {candidate.email && (
-        <section aria-labelledby="contact" className="mt-10 border-t pt-6">
-          <h2 id="contact" className="text-lg font-semibold">Get in touch</h2>
-          <p className="mt-3">
-            <a href={`mailto:${candidate.email}`} className="inline-flex h-12 items-center rounded-md bg-verified px-5 font-medium text-white">Email {candidate.name.split(" ")[0] || "me"}</a>
-          </p>
+        <section aria-labelledby="contact" className="flex flex-wrap items-center gap-x-6 gap-y-4 border-t pt-8 break-inside-avoid">
+          <h2 id="contact" className="sr-only">Get in touch</h2>
+          <a href={`mailto:${candidate.email}`} className={`${buttonStyles({ size: "lg" })} print:hidden`}>Email {first}</a>
+          <span className="min-w-0 break-all font-mono text-[13px] text-muted print:text-ink">{candidate.email}</span>
         </section>
       )}
+        </div>
+      </div>
       {!preview && <ViewTimer slug={slug} token={token} />}
     </article>
   );
