@@ -60,6 +60,8 @@ export default async function FounderPage({ params }: { params: Promise<{ id: st
         <Breakdown rows={p.match.breakdown} excludedBy={p.match.excludedBy} />
       </Card>
 
+      <WriteEmail founderId={p.founder.id} name={p.founder.fullName} />
+
       <div className="grid gap-6 lg:grid-cols-2">
         <section aria-labelledby="f-h" className="grid content-start gap-3">
           <h2 id="f-h" className="font-semibold">{p.founder.fullName}</h2>
@@ -84,8 +86,6 @@ export default async function FounderPage({ params }: { params: Promise<{ id: st
           </ul>
         </section>
       )}
-
-      <WriteEmail founderId={p.founder.id} name={p.founder.fullName} />
     </div>
   );
 }
