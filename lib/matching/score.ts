@@ -177,7 +177,7 @@ function timingHit(f: ScoreFounder, today: string): Hit {
   if (!(sourceOf(s, "recent_signal") ?? s.recentSignalUrl)) return miss("The recent news has no source.");
   const value = timingValue(s.recentSignalDate, today);
   if (value <= 0) return miss("Their last news is more than 180 days old.");
-  return { value, text: `${s.recentSignal}, a reason to write now`, factIds: [startupFactId(s.id, "recent_signal")] };
+  return { value, text: `Recent news: ${s.recentSignal}`, factIds: [startupFactId(s.id, "recent_signal")] };
 }
 
 /** Plain-words reason this match was filtered out, or undefined. */
