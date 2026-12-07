@@ -40,7 +40,7 @@ test.describe.serial("full flow", () => {
   test("matches list has at least 5 founders, each with reasons", async () => {
     await page().getByRole("link", { name: "See my matches" }).click();
     await expect(page()).toHaveURL(/\/matches/);
-    const cards = page().locator("ol > li");
+    const cards = page().locator("main ol > li");
     expect(await cards.count(), "needs at least 5 startups in the database").toBeGreaterThanOrEqual(5);
     for (const i of [0, 1, 2, 3, 4]) {
       await expect(cards.nth(i).getByRole("heading", { level: 2 })).toBeVisible();
@@ -49,7 +49,7 @@ test.describe.serial("full flow", () => {
   });
 
   test("open a founder and write an email", async () => {
-    await page().locator("ol > li").first().getByRole("heading", { level: 2 }).getByRole("link").click();
+    await page().locator("main ol > li").first().getByRole("heading", { level: 2 }).getByRole("link").click();
     await expect(page()).toHaveURL(/\/founders\//);
     await page().getByRole("radio", { name: /Ask for advice/ }).check();
     await page().getByRole("button", { name: "Write an email" }).click();
@@ -116,7 +116,7 @@ test.describe.serial("full flow", () => {
     const other = await browser.newContext({ userAgent: NORMAL_UA });
     const p = await other.newPage();
     await p.goto("/"); // no profile: the request must still be refused
-    await p.getByRole("button", { name: "Try the sample profile" }).click();
+    await p.getByRole("button", { name: "Try with sample CV" }).click();
     await expect(p).toHaveURL(/\/matches/);
     expect((await p.request.get(`/api/outreach/${state.draftId}`)).status()).toBe(404);
     expect((await p.request.patch(`/api/outreach/${state.draftId}/status`, { data: { notes: "x" } })).status()).toBe(404);
@@ -131,7 +131,7 @@ test("main pages do not scroll sideways at 375 px", async ({ browser }) => {
   const ctx = await browser.newContext({ userAgent: NORMAL_UA, viewport: { width: 375, height: 800 } });
   const p = await ctx.newPage();
   await p.goto("/");
-  await p.getByRole("button", { name: "Try the sample profile" }).click();
+  await p.getByRole("button", { name: "Try with sample CV" }).click();
   await expect(p).toHaveURL(/\/matches/);
   const paths = [...PAGES];
   if (state.proofUrl) paths.push(state.proofUrl);
