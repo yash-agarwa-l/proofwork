@@ -10,6 +10,9 @@ import { getFounderProfile } from "@/lib/matching/service";
 import { safeUrl, xUrl } from "@/lib/matching/url";
 import { requireCandidatePage } from "@/lib/session";
 import { z } from "zod";
+import { listContacts } from "@/lib/warmpath/service";
+import { warmPaths } from "@/lib/warmpath/match";
+import { IntroRequest } from "@/app/matches/intro";
 import { WriteEmail } from "./write-email";
 
 export const metadata: Metadata = { title: "Founder" };
@@ -33,6 +36,7 @@ export default async function FounderPage({ params }: { params: Promise<{ id: st
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) notFound();
   const p = await getFounderProfile(candidate, id).catch((e) => { if (e instanceof HttpError && e.status === 404) notFound(); throw e; });
+  const path = warmPaths(await listContacts(candidate.id), { ...p.rawFounder })[0];
   const shared = new Set(p.match.reasons.filter((r) => r.signal !== "timing").flatMap((r) => r.factIds));
   const links = [
     ["LinkedIn", safeUrl(p.founder.linkedinUrl)], ["X", xUrl(p.founder.xHandle)], ["Writing", safeUrl(p.founder.publicWritingUrl)], ["Website", safeUrl(p.startup.website)],
@@ -60,6 +64,7 @@ export default async function FounderPage({ params }: { params: Promise<{ id: st
         <Breakdown rows={p.match.breakdown} excludedBy={p.match.excludedBy} />
       </Card>
 
+      {path && <IntroRequest path={path} candidateName={candidate.fullName} founderName={p.founder.fullName} startupName={p.startup.name} />}
       <WriteEmail founderId={p.founder.id} name={p.founder.fullName} />
 
       <div className="grid gap-6 lg:grid-cols-2">

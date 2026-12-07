@@ -8,14 +8,19 @@ import { DEFAULT_WEIGHTS, type Signal, type Weights } from "@/lib/contracts";
 import { SIGNAL_LABEL, STAGE_LABEL } from "@/lib/labels";
 import { score, SIGNALS, type ScoreCandidate, type ScoreFounder } from "@/lib/matching/score";
 import type { MatchBoard } from "@/lib/matching/types";
+import { warmPaths, type WarmPath } from "@/lib/warmpath/match";
+import { IntroRequest } from "./intro";
 import { Breakdown, EmailBadge, ReasonList } from "./parts";
 
-type Props = Pick<MatchBoard, "today" | "weights" | "candidate" | "founders" | "cards" | "refs">;
+type Props = Pick<MatchBoard, "today" | "weights" | "candidate" | "founders" | "cards" | "refs" | "feedback" | "contacts" | "candidateName">;
 
-export function MatchesClient({ today, weights: initial, candidate, founders, cards, refs }: Props) {
+export function MatchesClient({ today, weights: initial, candidate, founders, cards, refs, feedback: initialFeedback, contacts, candidateName }: Props) {
   const [weights, setWeights] = useState<Weights>(initial);
   const [showCo, setShowCo] = useState(false);
   const [deadCareers, setDeadCareers] = useState(false);
+  const [feedback, setFeedback] = useState(initialFeedback);
+  const [fbError, setFbError] = useState<string>();
+  const [introOnly, setIntroOnly] = useState(false);
   const [save, setSave] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -23,11 +28,27 @@ export function MatchesClient({ today, weights: initial, candidate, founders, ca
     () => score(candidate as ScoreCandidate, founders as ScoreFounder[], weights, { today, excludeDeadCareers: deadCareers }),
     [candidate, founders, weights, today, deadCareers],
   );
-  const included = matches.filter((m) => !m.excludedBy);
+  const paths = useMemo(() => {
+    const out: Record<string, ReturnType<typeof warmPaths>> = {};
+    for (const f of founders) out[f.id] = warmPaths(contacts, { ...f, role: cards[f.id]?.role });
+    return out;
+  }, [contacts, founders, cards]);
+  const pool = matches.filter((m) => !m.excludedBy);
   const excluded = matches.filter((m) => m.excludedBy);
+  const downed = pool.filter((m) => feedback[m.founderId] === "down");
+  const included = pool.filter((m) => feedback[m.founderId] !== "down" && (!introOnly || (paths[m.founderId]?.length ?? 0) > 0));
   const seen = new Set<string>();
   const visible = showCo ? included : included.filter((m) => (seen.has(m.startupId) ? false : (seen.add(m.startupId), true)));
   const hidden = included.length - visible.length;
+
+  function vote(founderId: string, v: "up" | "down") {
+    const before = feedback[founderId];
+    const next = before === v ? null : v;
+    const apply = (x: "up" | "down" | null | undefined) => setFeedback((f) => { const c = { ...f }; if (x) c[founderId] = x; else delete c[founderId]; return c; });
+    apply(next);
+    setFbError(undefined);
+    api("/api/matches/feedback", { method: "PUT", body: { founderId, feedback: next } }).catch(() => { apply(before); setFbError("Could not save that. Try again."); });
+  }
 
   function change(next: Weights) {
     setWeights(next);
@@ -72,12 +93,30 @@ export function MatchesClient({ today, weights: initial, candidate, founders, ca
         <>
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
             <span>{visible.length} {visible.length === 1 ? "founder" : "founders"}{hidden > 0 && !showCo ? `, ${hidden} more co-${hidden === 1 ? "founder" : "founders"} hidden` : ""}</span>
-            <label className="flex items-center gap-2"><input type="checkbox" checked={showCo} onChange={(e) => setShowCo(e.target.checked)} /> Show co-founders</label>
+            <span className="flex flex-wrap gap-4">
+              {contacts.length > 0 && <label className="flex items-center gap-2"><input type="checkbox" checked={introOnly} onChange={(e) => setIntroOnly(e.target.checked)} /> With a possible intro</label>}
+              <label className="flex items-center gap-2"><input type="checkbox" checked={showCo} onChange={(e) => setShowCo(e.target.checked)} /> Show co-founders</label>
+            </span>
           </div>
+          {fbError && <Notice tone="flag">{fbError}</Notice>}
           <ol className="grid gap-4">
-            {visible.map((m, i) => <li key={m.founderId}><MatchCard rank={i + 1} m={m} card={cards[m.founderId]} refs={refs} /></li>)}
+            {visible.map((m, i) => <li key={m.founderId}><MatchCard rank={i + 1} m={m} card={cards[m.founderId]} refs={refs} vote={feedback[m.founderId]} onVote={vote} path={paths[m.founderId]?.[0]} candidateName={candidateName} /></li>)}
           </ol>
         </>
+      )}
+
+      {downed.length > 0 && (
+        <details className="rounded-lg border bg-surface">
+          <summary className="cursor-pointer px-4 py-3 text-sm font-medium">Hidden ({downed.length})</summary>
+          <ul className="grid gap-3 border-t p-4">
+            {downed.map((m) => (
+              <li key={m.founderId} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                <span>{cards[m.founderId]?.fullName}, {cards[m.founderId]?.startupName}</span>
+                <Button variant="secondary" size="sm" onClick={() => vote(m.founderId, "down")}>Bring back</Button>
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
 
       {excluded.length > 0 && (
@@ -101,7 +140,10 @@ export function MatchesClient({ today, weights: initial, candidate, founders, ca
   );
 }
 
-function MatchCard({ rank, m, card, refs }: { rank: number; m: ReturnType<typeof score>[number]; card?: Props["cards"][string]; refs: Props["refs"] }) {
+function MatchCard({ rank, m, card, refs, vote, onVote, path, candidateName }: {
+  rank: number; m: ReturnType<typeof score>[number]; card?: Props["cards"][string]; refs: Props["refs"];
+  vote?: "up" | "down"; onVote: (id: string, v: "up" | "down") => void; path?: WarmPath; candidateName: string;
+}) {
   if (!card) return null;
   return (
     <Card className="grid gap-3">
@@ -124,7 +166,14 @@ function MatchCard({ rank, m, card, refs }: { rank: number; m: ReturnType<typeof
       </div>
       {m.reasons.length > 0 ? <ReasonList reasons={m.reasons} refs={refs} /> : null}
       {m.note && <p className="text-sm text-muted">{m.note}</p>}
-      <Breakdown rows={m.breakdown} />
+      {path && <IntroRequest path={path} candidateName={candidateName} founderName={card.fullName} startupName={card.startupName} />}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Breakdown rows={m.breakdown} />
+        <div className="flex gap-2">
+          <Button variant="secondary" size="sm" aria-pressed={vote === "up"} onClick={() => onVote(card.id, "up")} className={vote === "up" ? "border-proof bg-proof-soft" : ""}>Good fit</Button>
+          <Button variant="secondary" size="sm" aria-pressed={vote === "down"} onClick={() => onVote(card.id, "down")}>Not for me</Button>
+        </div>
+      </div>
     </Card>
   );
 }
