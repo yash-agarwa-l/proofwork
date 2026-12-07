@@ -33,7 +33,7 @@ export default async function EmailsPage() {
               </Card>
             ))}
           </dl>
-          <div className="overflow-x-auto rounded-lg border bg-surface">
+          <div className="overflow-x-auto rounded-lg border bg-card">
             <table className="w-full min-w-[40rem] text-left text-sm">
               <caption className="sr-only">One row per founder</caption>
               <thead className="border-b bg-paper">

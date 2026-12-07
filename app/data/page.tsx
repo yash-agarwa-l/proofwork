@@ -14,7 +14,7 @@ function Sources({ urls, label }: { urls: string[]; label: string }) {
   return (
     <ul aria-label={label} className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
       {urls.map((u) => (
-        <li key={u}><a href={u} target="_blank" rel="noopener noreferrer" className="text-proof underline underline-offset-2">{host(u)}</a></li>
+        <li key={u}><a href={u} target="_blank" rel="noopener noreferrer" className="text-verified underline underline-offset-2">{host(u)}</a></li>
       ))}
     </ul>
   );
@@ -32,7 +32,7 @@ export default async function DataPage({ searchParams }: { searchParams: Promise
   return (
     <div>
       <PageHeader title="Startups" description="Every fact on this page links to the page it came from. Rows not checked in 30 days are marked stale." />
-      <form method="get" className="mb-8 grid gap-4 rounded-lg border bg-surface p-4 sm:grid-cols-[repeat(3,1fr)_auto] sm:items-end">
+      <form method="get" className="mb-8 grid gap-4 rounded-lg border bg-card p-4 sm:grid-cols-[repeat(3,1fr)_auto] sm:items-end">
         <Field id="sector" label="Sector">
           <Select id="sector" name="sector" defaultValue={filters.sector ?? ""}>
             <option value="">All sectors</option>

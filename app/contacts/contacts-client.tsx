@@ -69,7 +69,7 @@ export function ContactsClient({ initial }: { initial: ContactView[] }) {
           </div>
           <ul className="grid gap-2">
             {contacts.map((c) => (
-              <li key={c.id} className="flex items-center justify-between gap-3 rounded-md border bg-surface px-3 py-2 text-sm">
+              <li key={c.id} className="flex items-center justify-between gap-3 rounded-md border bg-card px-3 py-2 text-sm">
                 <span><span className="font-medium">{c.name}</span> <span className="text-muted">{[c.company, c.college, c.community].filter(Boolean).join(", ")}</span></span>
                 <Button variant="ghost" size="sm" aria-label={`Delete ${c.name}`} disabled={busy} onClick={() => run(async () => { await api(`/api/contacts/${c.id}`, { method: "DELETE" }); await reload(); })}>Delete</Button>
               </li>

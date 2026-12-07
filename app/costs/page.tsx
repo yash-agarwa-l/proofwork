@@ -25,7 +25,7 @@ export default async function CostsPage() {
                 ["Cost per email", formatInr(u.costPerEmailInr)],
                 ["Same email at list price", formatInr(u.paidPerEmailInr)],
               ].map(([label, value]) => (
-                <div key={label} className="bg-surface p-5">
+                <div key={label} className="bg-card p-5">
                   <dt className="text-sm text-muted">{label}</dt>
                   <dd className="mt-1 text-2xl font-semibold">{value}</dd>
                 </div>
