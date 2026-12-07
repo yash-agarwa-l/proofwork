@@ -27,6 +27,9 @@ export type Env = z.infer<typeof Env>;
 export function getEnv(): Env {
   const raw = Object.fromEntries(Object.entries(process.env).filter(([, v]) => v !== ""));
   const env = Env.parse(raw);
+  // A localhost address copied into Vercel would put dead links in every email.
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (process.env.VERCEL && host && /^https?:\/\/(localhost|127\.)/.test(env.APP_BASE_URL)) env.APP_BASE_URL = `https://${host}`;
   if (!env.DEMO_MODE && env.ALLOW_REAL_SENDS !== "yes-i-understand") {
     throw new Error("DEMO_MODE=false also needs ALLOW_REAL_SENDS=yes-i-understand.");
   }

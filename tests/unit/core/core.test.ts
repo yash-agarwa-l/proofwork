@@ -16,6 +16,13 @@ describe("environment guard", () => {
     vi.stubEnv("DEMO_MODE", "no");
     expect(getEnv().DEMO_MODE).toBe(true);
   });
+  it("does not put localhost links in emails sent from Vercel", () => {
+    vi.stubEnv("APP_BASE_URL", "http://localhost:3000");
+    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "app.example.com");
+    expect(getEnv().APP_BASE_URL).toBe("http://localhost:3000");
+    vi.stubEnv("VERCEL", "1");
+    expect(getEnv().APP_BASE_URL).toBe("https://app.example.com");
+  });
   it("refuses real sends without the second switch", () => {
     vi.stubEnv("DEMO_MODE", "false");
     expect(() => getEnv()).toThrow(/ALLOW_REAL_SENDS/);
