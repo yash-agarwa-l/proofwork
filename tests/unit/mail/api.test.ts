@@ -22,7 +22,7 @@ import { getMatch } from "@/lib/matching/service";
 
 const t = setupTestDb();
 const ADDRESS = "asha@ledgerly.example";
-const sendMail = vi.fn(async (...args: unknown[]) => (args, {}));
+const sendMail = vi.fn(async (...args: unknown[]) => { void args; return {}; });
 let n = 0;
 type D = Awaited<ReturnType<typeof seedBasic>>;
 

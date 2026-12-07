@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { assertSafeToSend, deliver, isValidAddress, MailError, setTransportForTests, SIMULATED_INBOX } from "@/lib/mail/send";
 
-const sendMail = vi.fn(async (...args: unknown[]) => (args, {}));
+const sendMail = vi.fn(async (...args: unknown[]) => { void args; return {}; });
 const base = { subject: "Advice about Ledgerly", text: "Hi Asha,\n\nHello.", candidate: { name: "Dev Mehta", email: "dev@example.com" } };
 
 beforeEach(() => {
