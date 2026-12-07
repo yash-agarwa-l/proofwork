@@ -7,11 +7,11 @@ const STEPS = [
   ["Send one honest email", "A sentence without a source cannot be sent."],
 ] as const;
 
-/** An invented letter. `fact` is the ledger entry beside the sentence, or null when there is none. */
+/** A letter to an invented founder, with the real facts of the person who built this. `fact` is the ledger entry beside the sentence, or null when there is none. */
 const LETTER: { text: string; fact: string | null }[] = [
-  { text: "We both came to open source through GSoC.", fact: "GSoC 2024, from line 6 of the CV" },
-  { text: "I built a dashboard that shows why background jobs get stuck.", fact: "Project jobwatch, link opened" },
-  { text: "I study at NIT Trichy, like you did.", fact: "NIT Trichy, B.Tech 2026, from line 2 of the CV" },
+  { text: "We both came to open source through GSoC.", fact: "Google Summer of Code 2026, Apache Software Foundation, from the CV" },
+  { text: "I built a controller that pauses data pipelines and cut job suspensions from 92 to 14 in simulation.", fact: "Solstice, from the CV, code on GitHub" },
+  { text: "I study at Thapar, like you did.", fact: "Thapar Institute of Engineering and Technology, 2023 to 2027, from the CV" },
   { text: "Congratulations on your Series B.", fact: null },
 ];
 
@@ -31,9 +31,9 @@ function Letter() {
           </li>
         ))}
       </ol>
-      <p className="mt-6">Riya</p>
+      <p className="mt-6">Yash</p>
       <figcaption id="letter-note" className="mt-6 max-w-prose border-t pt-4 text-sm text-muted">
-        An example: the letter, the founder and the facts are invented. Highlighted sentences point to a fact, and the wavy one has none.
+        The work is real: it belongs to Yash Agarwal, who built this tool. Meera is an invented founder. Highlighted sentences point to a fact, and the wavy one has none.
       </figcaption>
     </figure>
   );
