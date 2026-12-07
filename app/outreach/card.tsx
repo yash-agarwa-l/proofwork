@@ -19,6 +19,7 @@ export interface CardData {
   realViews: number;
   nextStep: string;
   notes: string;
+  followUp: string | null;
   options: OutreachStatus[];
   proof: { slug: string; url: string; revoked: boolean; expired: boolean } | null;
 }
@@ -73,6 +74,7 @@ export function OutreachCard({ card }: { card: CardData }) {
         <div className="flex gap-2"><dt className="text-muted">Sent</dt><dd>{card.sentAt ?? "Not sent"}</dd></div>
         <div className="flex gap-2"><dt className="text-muted">Last event</dt><dd>{card.lastEvent}</dd></div>
         <div className="flex gap-2"><dt className="text-muted">Next</dt><dd>{card.nextStep}</dd></div>
+        {card.followUp && <div className="flex gap-2"><dt className="text-muted">Follow-up</dt><dd>{card.followUp}</dd></div>}
       </dl>
 
       <Field id={`${id}-status`} label="Status">
@@ -90,6 +92,8 @@ export function OutreachCard({ card }: { card: CardData }) {
 
       <div className="flex flex-wrap items-center gap-2">
         <Link href={`/review/${card.id}`} className="text-sm font-medium underline underline-offset-4">Open email</Link>
+        {card.followUp && <Link href={`/outreach/${card.id}`} className="text-sm font-medium underline underline-offset-4">Follow-up</Link>}
+        {(card.status === "replied" || card.status === "meeting") && <Link href={`/outreach/${card.id}/prep`} className="text-sm font-medium underline underline-offset-4">Prep brief</Link>}
         {page && (
           <>
             <a href={`/p/${page.slug}?preview=1`} target="_blank" rel="noopener" className="text-sm font-medium underline underline-offset-4">Preview page</a>

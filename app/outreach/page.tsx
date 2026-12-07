@@ -6,6 +6,11 @@ import { cn } from "@/lib/utils";
 import { requireCandidatePage } from "@/lib/session";
 import { formatIst, GROUPS, groupOf, lastEvent, loadBoardRows, nextStep, summarize } from "@/lib/tracking/board";
 import { allowedTransitions } from "@/lib/tracking/status";
+import { getDb } from "@/db/client";
+import { followUpLine } from "@/lib/followup/text";
+import { followUpState, loadForFollowUp } from "@/lib/followup/service";
+import { computeFunnel, signalsFor } from "@/lib/tracking/funnel";
+import { FunnelPanel } from "./funnel";
 import { OutreachCard, type CardData } from "./card";
 
 export const metadata: Metadata = { title: "Outreach" };
@@ -15,12 +20,22 @@ export default async function OutreachPage() {
   const candidate = await requireCandidatePage();
   const rows = await loadBoardRows(candidate.id);
   const counts = summarize(rows);
+  const signals = await signalsFor(candidate.id);
+  const funnel = computeFunnel(rows.map((r) => ({ status: r.status, realViews: r.realViews, signal: signals.get(r.id) ?? null })));
+  const db = await getDb();
+  const now = new Date();
+  const lines = new Map<string, string>();
+  for (const r of rows) {
+    if (r.status !== "sent" && r.status !== "viewed") continue;
+    const l = await loadForFollowUp(db, r.id, candidate.id);
+    if (l) lines.set(r.id, followUpLine(followUpState(l, now)));
+  }
   const cards: Array<CardData & { group: string }> = rows.map((r) => ({
     group: groupOf(r.status),
     id: r.id, status: r.status, founderName: r.founderName, startupName: r.startupName,
     sentAt: r.sentAt ? formatIst(r.sentAt) : null, simulated: r.sentVia === "simulated",
     lastEvent: lastEvent(r), realViews: r.realViews, nextStep: nextStep(r.status, r.realViews),
-    notes: r.notes ?? "", options: allowedTransitions(r.status), proof: r.proof,
+    notes: r.notes ?? "", followUp: lines.get(r.id) ?? null, options: allowedTransitions(r.status), proof: r.proof,
   }));
   return (
     <div>
@@ -32,6 +47,7 @@ export default async function OutreachPage() {
         </Empty>
       ) : (
         <>
+          <FunnelPanel funnel={funnel} />
           <dl className="mb-8 grid max-w-md grid-cols-3 gap-3">
             {([["Sent", counts.sent], ["Viewed", counts.viewed], ["Replied", counts.replied]] as const).map(([label, n]) => (
               <div key={label} className="rounded-lg border bg-surface p-4">
