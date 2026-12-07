@@ -50,7 +50,7 @@ export function buildPrompt(input: ComposeInput, ctx: ComposeContext, problems: 
 
 export type Built = { subjectOptions: string[]; sentences: Sentence[] };
 
-const clean = (s: string) => s.replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").trim();
+const clean = (s: string) => s.replace(/[\u2010-\u2012]/g, "-").replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").trim();
 
 /**
  * Code, not the model, owns the structure: greeting first, one ask, sign-off last, no opinion, 3 distinct short subjects.
@@ -119,7 +119,7 @@ export function describeProblems(built: Built, report: GroundingReport): string[
 
 export type Generated = { email: ComposedEmail; provider: string; fellBackBecause?: string };
 
-export async function generate(input: ComposeInput, ctx: TemplateContext, candidateId: string, problems: string[] = []): Promise<Generated> {
+export async function generate(input: ComposeInput, ctx: TemplateContext, candidateId: string | undefined, problems: string[] = []): Promise<Generated> {
   const res = await complete({
     feature: "compose", system: SYSTEM, user: buildPrompt(input, ctx, problems), schema: ModelEmail, candidateId,
     fallback: () => templateEmail(input, ctx) as z.infer<typeof ModelEmail>,

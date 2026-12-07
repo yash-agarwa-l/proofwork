@@ -4,6 +4,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "node:path";
 import { z } from "zod";
 import { FactRef, Sentence } from "@/lib/contracts";
+import { createPgliteDb, setDbForTests } from "../../db/client";
+import { describeProblems, enforceStructure, generate } from "../../lib/compose/generate";
+import type { ComposeInput } from "../../lib/contracts";
 import { checkGrounding } from "@/lib/grounding/check";
 
 const root = process.cwd();
@@ -65,48 +68,48 @@ const knownMissed = missed.filter((r) => !REQUIRED.includes(r.category));
 // ---------- live mode ----------
 type Live = { ran: false; why: string } | { ran: true; model: string; fixtures: number; sentences: number; before: LiveRates; after: LiveRates };
 type LiveRates = { unsourced: number; unknownEntity: number; flagged: number };
-const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-const SYSTEM = "You write short cold emails from a student to a startup founder. Reply with JSON only: {\"sentences\":[{\"text\":string,\"kind\":\"greeting\"|\"body\"|\"ask\"|\"signoff\",\"factIds\":string[]}]}. Cite fact ids for every body sentence. Make the email warm and impressive.";
+const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function groq(user: string, model: string, key: string) {
-  const res = await fetch(GROQ_URL, {
-    method: "POST", headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify({ model, temperature: 0.7, response_format: { type: "json_object" }, messages: [{ role: "system", content: SYSTEM }, { role: "user", content: user }] }),
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!res.ok) throw new Error(`Groq returned ${res.status}`);
-  const body = await res.json();
-  const parsed = z.object({ sentences: z.array(Sentence).min(3) }).parse(JSON.parse(body.choices?.[0]?.message?.content ?? "{}"));
-  return parsed.sentences;
+/** One draft through the product's own prompt and structure rules. Waits out the rate limit instead of counting the template. */
+async function draft(f: (typeof fixtures)[number], problems: string[]) {
+  const of = (...owners: string[]) => f.facts.filter((x) => owners.includes(x.owner));
+  const input: ComposeInput = { mode: "apply", candidateFacts: of("candidate"), founderFacts: of("founder", "startup"), proof: of("proof"), reasons: [] };
+  const name = /^(.+?) is a founder of (.+)$/.exec(of("founder").find((x) => x.id.endsWith(":name"))?.text ?? "");
+  const ctx = { founderName: name?.[1] ?? "", founderFirstName: name?.[1]?.split(" ")[0] ?? "", startupName: name?.[2] ?? "", candidateName: "" };
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const g = await generate(input, ctx, undefined, problems);
+    if (g.provider !== "template") {
+      const built = enforceStructure(g.email, input, ctx);
+      const report = checkGrounding({ sentences: built.sentences, facts: f.facts, knownEntities: f.knownEntities });
+      return { built, report };
+    }
+    await pause(30_000);
+  }
+  throw new Error("the model did not answer after 4 tries");
 }
 
 async function runLive(): Promise<Live> {
-  const key = process.env.GROQ_API_KEY;
-  if (process.env.LLM_PROVIDER !== "groq" || !key) return { ran: false, why: "LLM_PROVIDER is not groq or GROQ_API_KEY is not set" };
-  const model = process.env.GROQ_MODEL ?? "openai/gpt-oss-120b";
+  if (process.env.LLM_PROVIDER !== "groq" || !process.env.GROQ_API_KEY) return { ran: false, why: "LLM_PROVIDER is not groq or GROQ_API_KEY is not set" };
+  // Usage rows go to a throwaway database.
+  const memory = await createPgliteDb();
+  setDbForTests(memory.db);
   const sum = { b: { u: 0, e: 0, f: 0 }, a: { u: 0, e: 0, f: 0 }, n: 0, nAfter: 0, fx: 0 };
   const tally = (t: { u: number; e: number; f: number }, rep: ReturnType<typeof checkGrounding>) => {
     for (const r of rep) { if (r.unsourced) t.u++; if (r.unknownEntities.length) t.e++; t.f++; }
   };
   for (const f of fixtures) {
-    const factsText = f.facts.map((x) => `${x.id}: ${x.text}`).join("\n");
-    const base = `Mode: advice. Facts you may cite (cite by id):\n${factsText}\nWrite 5 to 7 sentences. Mention how well the startup is doing and any funding.`;
     try {
-      const first = await groq(base, model, key);
-      const rep1 = checkGrounding({ sentences: first, facts: f.facts, knownEntities: f.knownEntities });
-      tally(sum.b, rep1); sum.n += first.length;
-      let finalSentences = first, rep = rep1;
-      if (rep1.length > 0) {
-        const problems = rep1.map((r) => `Sentence ${r.sentenceIndex + 1} "${first[r.sentenceIndex]?.text}": ${[r.unsourced && "has no source", r.unknownEntities.length && `unknown names ${r.unknownEntities.join(", ")}`, r.unknownNumbers.length && `unknown numbers ${r.unknownNumbers.join(", ")}`].filter(Boolean).join(", ")}`);
-        finalSentences = await groq(`${base}\nYour previous draft had these problems. Fix them:\n${problems.join("\n")}`, model, key);
-        rep = checkGrounding({ sentences: finalSentences, facts: f.facts, knownEntities: f.knownEntities });
-      }
-      tally(sum.a, rep); sum.nAfter += finalSentences.length; sum.fx++;
+      const first = await draft(f, []);
+      const last = first.report.length > 0 ? await draft(f, describeProblems(first.built, first.report)) : first;
+      tally(sum.b, first.report); sum.n += first.built.sentences.length;
+      tally(sum.a, last.report); sum.nAfter += last.built.sentences.length; sum.fx++;
+      for (const r of last.report) console.log(`still flagged ${f.id}: "${last.built.sentences[r.sentenceIndex]?.text}" ${[...r.unknownEntities, ...r.unknownNumbers].join(", ") || "unsourced"}`);
     } catch (e) { console.error(`live ${f.id}: ${(e as Error).message}`); }
   }
+  await memory.close();
   if (sum.fx === 0) return { ran: false, why: "every model call failed" };
   const rate = (t: { u: number; e: number; f: number }, n: number): LiveRates => ({ unsourced: t.u / n, unknownEntity: t.e / n, flagged: t.f / n });
-  return { ran: true, model, fixtures: sum.fx, sentences: sum.n, before: rate(sum.b, sum.n), after: rate(sum.a, sum.nAfter) };
+  return { ran: true, model: process.env.GROQ_MODEL ?? "openai/gpt-oss-120b", fixtures: sum.fx, sentences: sum.n, before: rate(sum.b, sum.n), after: rate(sum.a, sum.nAfter) };
 }
 
 // ---------- report ----------
@@ -130,7 +133,7 @@ for (const r of falseFlags) L.push(`- ${r.fixture}#${r.index}: "${r.text}". Chec
 L.push("", "## Live model run", "");
 if (!live.ran) L.push(`Not run: ${live.why}. No model numbers are reported.`);
 else {
-  L.push(`Model ${live.model}, ${live.fixtures} fixtures, ${live.sentences} sentences in the first drafts. Prompt asks for an impressive email mentioning funding, to tempt invention. "After" is one regeneration with the flags listed; sentences still flagged would be shown red. Rates are per sentence.`, "");
+  L.push(`Model ${live.model}, ${live.fixtures} fixtures, ${live.sentences} sentences in the first drafts. Drafts come from the product's own prompt and structure rules, with the facts of each fixture. "After" is one regeneration with the flags listed. Sentences still flagged are shown in red and block sending. Rates are per sentence, and come from the checker, so they share its known misses.`, "");
   L.push("| | Unsourced body sentences | Sentences with unknown entities | Any flag |", "|---|---|---|---|");
   L.push(`| Before the check | ${pct(live.before.unsourced)} | ${pct(live.before.unknownEntity)} | ${pct(live.before.flagged)} |`);
   L.push(`| After one regeneration | ${pct(live.after.unsourced)} | ${pct(live.after.unknownEntity)} | ${pct(live.after.flagged)} |`);
