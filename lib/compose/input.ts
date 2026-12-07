@@ -1,6 +1,6 @@
-import type { CandidateFact, Founder, ProofItem, Startup } from "@/db/schema";
+import type { CandidateFact, Founder, FounderNote, ProofItem, Startup } from "@/db/schema";
 import type { ComposeInput, MatchReason, OutreachMode } from "@/lib/contracts";
-import { candidateFactRefs, founderFactRefs, proofFactRefs, startupFactRefs } from "@/lib/facts";
+import { candidateFactRefs, founderFactRefs, noteFactRefs, proofFactRefs, startupFactRefs } from "@/lib/facts";
 import { pickProof } from "@/lib/tracking/proof-page";
 
 const MAX_VOICE_CHARS = 1500;
@@ -13,6 +13,8 @@ export type ComposeRows = {
   startup: Startup;
   reasons: MatchReason[];
   voiceSample?: string | null;
+  /** Things the founder wrote, pasted by the candidate. */
+  notes?: FounderNote[];
 };
 
 /**
@@ -23,7 +25,7 @@ export type ComposeRows = {
 export function buildComposeInput(rows: ComposeRows): ComposeInput {
   const candidateFacts = candidateFactRefs(rows.facts);
   const proof = proofFactRefs(pickProof(rows.proofItems, rows.startup));
-  const founderFacts = [...founderFactRefs(rows.founder, rows.startup), ...startupFactRefs(rows.startup)];
+  const founderFacts = [...founderFactRefs(rows.founder, rows.startup), ...startupFactRefs(rows.startup), ...noteFactRefs(rows.notes ?? [], rows.founder)];
   const ids = new Set([...candidateFacts, ...proof, ...founderFacts].map((f) => f.id));
   const reasons = rows.reasons
     .filter((r) => r.factIds.length > 0 && r.factIds.every((id) => ids.has(id)))

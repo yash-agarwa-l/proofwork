@@ -84,12 +84,13 @@ async function loadParts(db: Db, candidate: Candidate, founderId: string, mode: 
   const [fs] = await db.select({ founder: schema.founder, startup: schema.startup }).from(schema.founder)
     .innerJoin(schema.startup, eq(schema.startup.id, schema.founder.startupId)).where(eq(schema.founder.id, founderId));
   if (!fs) throw notFound();
-  const [facts, proofItems, known] = await Promise.all([
+  const [facts, proofItems, notes, known] = await Promise.all([
     db.select().from(schema.candidateFact).where(eq(schema.candidateFact.candidateId, candidate.id)),
     db.select().from(schema.proofItem).where(eq(schema.proofItem.candidateId, candidate.id)),
+    db.select().from(schema.founderNote).where(and(eq(schema.founderNote.candidateId, candidate.id), eq(schema.founderNote.founderId, founderId))).orderBy(schema.founderNote.createdAt),
     loadKnownEntities(candidate.id),
   ]);
-  const input = buildComposeInput({ mode, facts, proofItems, founder: fs.founder, startup: fs.startup, reasons, voiceSample: candidate.voiceSample });
+  const input = buildComposeInput({ mode, facts, proofItems, founder: fs.founder, startup: fs.startup, reasons, voiceSample: candidate.voiceSample, notes });
   const proofDetails = Object.fromEntries(pickProof(proofItems, fs.startup).map((p) => [proofFactId(p.id), p]));
   const ctx: TemplateContext = {
     founderFirstName: fs.founder.firstName, founderName: fs.founder.fullName, startupName: fs.startup.name, candidateName: candidate.fullName, proofDetails,

@@ -118,6 +118,25 @@ function proofSentences(input: ComposeInput, ctx: TemplateContext, limit: number
   return out;
 }
 
+/** At most one sentence that quotes up to 12 words of something the founder wrote, exactly. */
+function noteSentence(input: ComposeInput): Sentence | null {
+  for (const f of input.founderFacts) {
+    if (!f.id.startsWith("note:")) continue;
+    const text = f.text.slice(f.text.indexOf(" wrote: ") + " wrote: ".length);
+    const words = (t: string) => t.split(/\s+/).filter(Boolean);
+    // Whole sentences when they fit. A cut quote says so.
+    let quote = "";
+    for (const part of text.split(/(?<=[.?])\s+/)) {
+      if (words(`${quote} ${part}`).length > 12) break;
+      quote = `${quote} ${part}`.trim();
+    }
+    quote = quote ? quote.replace(/[.\s]+$/, "") : `${words(text).slice(0, 12).join(" ").replace(/[.,;:\s]+$/, "")}…`;
+    if (!quote || /["!\n]/.test(quote)) continue;
+    return { text: `I read what you wrote: "${quote}".`, kind: "body", factIds: [f.id] };
+  }
+  return null;
+}
+
 function fallbackSentence(input: ComposeInput, ctx: TemplateContext): Sentence | null {
   const startupFact = input.founderFacts.find((f) => f.owner === "startup" && /one_liner$/.test(f.id.split(":")[2] ?? ""));
   if (startupFact) {
@@ -160,7 +179,8 @@ export function templateEmail(input: ComposeInput, ctx: TemplateContext): Compos
     const s = reasonSentence(r, byId, ctx);
     if (s) fromReasons.push(s);
   }
-  const middle = fromReasons.length > 0 ? fromReasons : [fallbackSentence(input, ctx)].filter((s): s is Sentence => s !== null);
+  const note = noteSentence(input);
+  const middle = note ? [note, ...fromReasons] : fromReasons.length > 0 ? fromReasons : [fallbackSentence(input, ctx)].filter((s): s is Sentence => s !== null);
 
   const assemble = (titleLimit: number) => {
     return [greeting, ...middle, ...proofSentences(input, ctx, titleLimit), ask, signoff];
