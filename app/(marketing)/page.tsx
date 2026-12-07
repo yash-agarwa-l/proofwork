@@ -1,5 +1,5 @@
 import { getCandidate } from "@/lib/session";
-import { StartButtons } from "./start-buttons";
+import { StartButtons } from "@/components/start-buttons";
 
 const STEPS = [
   ["Add your work", "Upload a CV or fill in a form, then check each fact."],

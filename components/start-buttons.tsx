@@ -16,6 +16,7 @@ export function StartButtons({ hasProfile }: { hasProfile: boolean }) {
     try {
       const { next } = await api<{ next: string }>("/api/session", { method: "POST", body: { from } });
       router.push(next);
+      router.refresh(); // the same page must load again for the new profile
     } catch (e) {
       setError((e as Error).message);
       setBusy(undefined);
