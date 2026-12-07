@@ -7,6 +7,12 @@ export type NumberMention = {
   display: string;
   /** True when the number is directly followed by "minute(s)" or "min(s)". */
   minutes: boolean;
+  /** True when it is written with a currency sign or code. */
+  money: boolean;
+  /** True when the words next to it are about money, so a bare "2 crore" may mean rupees. */
+  nearMoney: boolean;
+  /** The word right after it, in lower case. */
+  unit: string;
   value: number;
 };
 
@@ -39,6 +45,20 @@ const DIGITS = new RegExp(
 const PERCENT_AFTER = /^\s*(?:%|percent(?![\p{L}])|per\s?cent(?![\p{L}])|pct(?![\p{L}]))/iu;
 const MINUTES_AFTER = /^[\s-]*(?:minutes?|mins?)(?![\p{L}])/iu;
 const ONE_UNITS = /^[\s-]*(?:years?|months?|weeks?|days?|hours?|percent|per\s?cent|times?|x)(?![\p{L}])/iu;
+
+const CURRENCY = /^(?:rs|inr|usd|eur|gbp|[$\u20B9\u20AC\u00A3])/iu;
+const nextWord = (rest: string) => /^[\s-]*([\p{L}]+)/u.exec(rest)?.[1]?.toLowerCase() ?? "";
+const MONEY_TALK = /\b(?:rais(?:e|es|ed|ing)|fund(?:s|ed|ing|raise)?|rounds?|revenue|arr|mrr|invest(?:ed|ment|ors?)?|valu(?:ed|ation)|worth|rupees?|dollars?|stipend|salary)\b/i;
+
+/** Looks at the 3 words before the number and the 2 after it, so another number in the same text does not count. */
+const nearMoney = (text: string, start: number, end: number) =>
+  MONEY_TALK.test(text.slice(0, start).trim().split(/\s+/).slice(-3).join(" ")) || MONEY_TALK.test(text.slice(end).trim().split(/\s+/).slice(0, 2).join(" "));
+
+/** The same figure, and not a sum of money standing in for a count of something else, or the other way round. */
+export function numberSupports(fact: NumberMention, claim: NumberMention): boolean {
+  if (fact.key !== claim.key) return false;
+  return fact.money === claim.money || (fact.money ? claim : fact).nearMoney;
+}
 
 const round = (n: number) => String(Math.round(n * 1e6) / 1e6);
 
@@ -84,7 +104,7 @@ export function extractNumbers(text: string): NumberMention[] {
       value = base * mult;
       key = round(value);
     }
-    out.push({ key, display: whole.trim(), minutes: MINUTES_AFTER.test(rest), value, at });
+    out.push({ key, display: whole.trim(), minutes: MINUTES_AFTER.test(rest), money: CURRENCY.test(whole), nearMoney: nearMoney(text, at, at + whole.length), unit: nextWord(rest), value, at });
     spans.push([at, at + whole.length]);
   }
 
@@ -100,7 +120,7 @@ export function extractNumbers(text: string): NumberMention[] {
     values.forEach((v, i) => {
       const isLast = i === values.length - 1;
       const pct = isLast && PERCENT_AFTER.test(rest);
-      out.push({ key: pct ? `%${round(v)}` : round(v), display: pct ? `${raw.trim()} percent` : raw.trim(), minutes: isLast && MINUTES_AFTER.test(rest), value: v, at });
+      out.push({ key: pct ? `%${round(v)}` : round(v), display: pct ? `${raw.trim()} percent` : raw.trim(), minutes: isLast && MINUTES_AFTER.test(rest), money: false, nearMoney: nearMoney(text, at, at + raw.length), unit: isLast ? nextWord(rest) : "", value: v, at });
     });
     spans.push([at, at + raw.length]);
   }
@@ -108,11 +128,18 @@ export function extractNumbers(text: string): NumberMention[] {
   for (const m of text.matchAll(ORDINAL_WORD)) {
     const at = m.index!;
     if (spans.some(([a, b]) => at >= a && at < b)) continue;
-    out.push({ key: `o${ORDINAL_WORDS[m[1]!.toLowerCase()]}`, display: m[1]!, minutes: false, value: ORDINAL_WORDS[m[1]!.toLowerCase()]!, at });
+    out.push({ key: `o${ORDINAL_WORDS[m[1]!.toLowerCase()]}`, display: m[1]!, minutes: false, money: false, nearMoney: false, unit: nextWord(text.slice(at + m[1]!.length)), value: ORDINAL_WORDS[m[1]!.toLowerCase()]!, at });
   }
 
-  return out.sort((a, b) => a.at - b.at).map((m) => ({ key: m.key, display: m.display, minutes: m.minutes, value: m.value }));
+  return out.sort((a, b) => a.at - b.at).map((m) => ({ key: m.key, display: m.display, minutes: m.minutes, money: m.money, nearMoney: m.nearMoney, unit: m.unit, value: m.value }));
 }
 
 /** The ask may offer a call of this many minutes. */
 export const ASK_MINUTES = new Set([10, 15, 20, 30]);
+
+/** Numbers that belong to the request itself, such as "15 minutes", "two questions" or "your first design". */
+export function isPartOfAsk(n: NumberMention): boolean {
+  if (n.key.startsWith("%") || n.money) return false;
+  if (n.minutes) return ASK_MINUTES.has(n.value);
+  return n.key === "o1" || (n.value <= 5 && /^(?:questions?|things?)$/.test(n.unit));
+}

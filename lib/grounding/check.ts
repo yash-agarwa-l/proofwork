@@ -7,6 +7,7 @@
 // - Meaning is not checked: "led" versus "joined" passes if the names and numbers match.
 // - Number words are found only in singular scale form ("hundred", not "hundreds"), and "second" is not read as an ordinal. "one" counts only before a unit.
 // - A percent figure must be written as a percent in the fact; a plain 40 does not support "40%".
+// - A bare figure and a sum of money match only when the words next to the bare figure are about money.
 // - Dates are numbers: "20 November" needs a 20 in a cited fact, but the month name is not checked.
 // - Stage claims are matched by pattern: "early-stage", "growth stage" and "funded" alone are not detected.
 // - Alias groups come from the data in data/aliases, so "Instagram" and "Meta" count as the same entity.
@@ -14,7 +15,7 @@
 import { key } from "@/lib/facts";
 import type { FactRef, GroundingReport, Sentence } from "@/lib/contracts";
 import { capitalisedPhrases, equivalentKeys, stageClaims, stageSet } from "./entities";
-import { ASK_MINUTES, extractNumbers } from "./numbers";
+import { extractNumbers, isPartOfAsk, numberSupports } from "./numbers";
 
 export type GroundingContext = { founderName?: string; startupName?: string; candidateName?: string };
 
@@ -103,11 +104,11 @@ export function checkGrounding({ sentences, facts, knownEntities, context }: Gro
       unknownEntities.push(c.display);
     }
 
-    const supported = new Set(extractNumbers(citedText).map((n) => n.key));
+    const inFacts = valid.flatMap((id) => extractNumbers(keyed.get(id)!.text));
     const unknownNumbers: string[] = [];
     for (const n of extractNumbers(s.text)) {
-      if (supported.has(n.key)) continue;
-      if (s.kind === "ask" && n.minutes && ASK_MINUTES.has(n.value) && !n.key.startsWith("%")) continue;
+      if (inFacts.some((f) => numberSupports(f, n))) continue;
+      if (s.kind === "ask" && isPartOfAsk(n)) continue;
       unknownNumbers.push(n.display);
     }
 
