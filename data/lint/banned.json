@@ -1,0 +1,214 @@
+{
+  "phrases": [
+    {
+      "phrase": "hope this finds you well",
+      "severity": "error",
+      "suggestion": "Delete it."
+    },
+    {
+      "phrase": "i hope this email finds you",
+      "severity": "error",
+      "suggestion": "Delete it."
+    },
+    {
+      "phrase": "i hope you are doing well",
+      "severity": "error",
+      "suggestion": "Delete it."
+    },
+    {
+      "phrase": "i am writing to",
+      "severity": "error",
+      "suggestion": "Say the ask directly."
+    },
+    {
+      "phrase": "i'm writing to",
+      "severity": "error",
+      "suggestion": "Say the ask directly."
+    },
+    {
+      "phrase": "kindly",
+      "severity": "error",
+      "suggestion": "Delete it."
+    },
+    {
+      "phrase": "synergy",
+      "severity": "error",
+      "suggestion": "Name the shared work instead."
+    },
+    {
+      "phrase": "synergize",
+      "severity": "error",
+      "suggestion": "Name the shared work instead."
+    },
+    {
+      "phrase": "rockstar",
+      "severity": "error",
+      "suggestion": "Name what you did."
+    },
+    {
+      "phrase": "ninja",
+      "severity": "error",
+      "suggestion": "Name what you did."
+    },
+    {
+      "phrase": "guru",
+      "severity": "error",
+      "suggestion": "Name what you did."
+    },
+    {
+      "phrase": "wizard",
+      "severity": "error",
+      "suggestion": "Name what you did."
+    },
+    {
+      "phrase": "passionate",
+      "severity": "warning",
+      "suggestion": "Show it with a specific project."
+    },
+    {
+      "phrase": "passionate about",
+      "severity": "warning",
+      "suggestion": "Show it with a specific project."
+    },
+    {
+      "phrase": "leverage",
+      "severity": "warning",
+      "suggestion": "Use."
+    },
+    {
+      "phrase": "revert",
+      "severity": "warning",
+      "suggestion": "Reply."
+    },
+    {
+      "phrase": "touch base",
+      "severity": "warning",
+      "suggestion": "Ask for a time."
+    },
+    {
+      "phrase": "circle back",
+      "severity": "warning",
+      "suggestion": "Ask for a time."
+    },
+    {
+      "phrase": "pick your brain",
+      "severity": "warning",
+      "suggestion": "Ask one specific question."
+    },
+    {
+      "phrase": "i came across your profile",
+      "severity": "warning",
+      "suggestion": "Name the specific post or project."
+    },
+    {
+      "phrase": "reaching out",
+      "severity": "warning",
+      "suggestion": "Delete it."
+    },
+    {
+      "phrase": "just following up",
+      "severity": "warning",
+      "suggestion": "Add a new reason to reply."
+    },
+    {
+      "phrase": "quick question",
+      "severity": "warning",
+      "suggestion": "Ask the question."
+    },
+    {
+      "phrase": "game changer",
+      "severity": "warning",
+      "suggestion": "Say what changed."
+    },
+    {
+      "phrase": "game-changing",
+      "severity": "warning",
+      "suggestion": "Say what changed."
+    },
+    {
+      "phrase": "think outside the box",
+      "severity": "warning",
+      "suggestion": "Delete it."
+    },
+    {
+      "phrase": "hit the ground running",
+      "severity": "warning",
+      "suggestion": "Say what you will do in week one."
+    },
+    {
+      "phrase": "move the needle",
+      "severity": "warning",
+      "suggestion": "Say the metric and the change."
+    },
+    {
+      "phrase": "at the end of the day",
+      "severity": "warning",
+      "suggestion": "Delete it."
+    },
+    {
+      "phrase": "best in class",
+      "severity": "warning",
+      "suggestion": "Give the number."
+    },
+    {
+      "phrase": "world-class",
+      "severity": "warning",
+      "suggestion": "Give the number."
+    },
+    {
+      "phrase": "cutting-edge",
+      "severity": "warning",
+      "suggestion": "Name the technology."
+    },
+    {
+      "phrase": "thought leader",
+      "severity": "warning",
+      "suggestion": "Delete it."
+    },
+    {
+      "phrase": "low-hanging fruit",
+      "severity": "warning",
+      "suggestion": "Name the task."
+    },
+    {
+      "phrase": "value-add",
+      "severity": "warning",
+      "suggestion": "Say what it does."
+    },
+    {
+      "phrase": "results-driven",
+      "severity": "warning",
+      "suggestion": "Give the result."
+    },
+    {
+      "phrase": "team player",
+      "severity": "warning",
+      "suggestion": "Give an example."
+    },
+    {
+      "phrase": "self-starter",
+      "severity": "warning",
+      "suggestion": "Give an example."
+    },
+    {
+      "phrase": "deep dive",
+      "severity": "warning",
+      "suggestion": "Say what you will review."
+    },
+    {
+      "phrase": "excited to",
+      "severity": "warning",
+      "suggestion": "Say why, in one clause."
+    },
+    {
+      "phrase": "dear sir or madam",
+      "severity": "error",
+      "suggestion": "Use the founder's first name."
+    },
+    {
+      "phrase": "to whom it may concern",
+      "severity": "error",
+      "suggestion": "Use the founder's first name."
+    }
+  ]
+}

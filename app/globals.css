@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #f6f8f7;
+  --color-surface: #ffffff;
+  --color-ink: #16211d;
+  --color-muted: #56645e;
+  --color-line: #d8dfdb;
+  --color-proof: #0b6b4f;
+  --color-proof-soft: #e1f1ea;
+  --color-flag: #b3261e;
+  --color-flag-soft: #fbe9e7;
+  --color-caution: #7d5600;
+  --color-caution-soft: #fcf0d4;
+}
+
+@layer base {
+  * { border-color: var(--color-line); }
+  body { background: var(--color-paper); color: var(--color-ink); }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.015em; }
+  :focus-visible { outline: 2px solid var(--color-proof); outline-offset: 2px; border-radius: 4px; }
+  button:not(:disabled), [role="button"], label:has(input), summary, select { cursor: pointer; }
+}
+
+/* A sentence tied to a fact, and one that is not. Used in the review screen and on the landing page. */
+@utility sourced { text-decoration: underline; text-decoration-color: var(--color-proof); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+@utility unsourced { text-decoration: underline wavy; text-decoration-color: var(--color-flag); text-underline-offset: 5px; background: var(--color-flag-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

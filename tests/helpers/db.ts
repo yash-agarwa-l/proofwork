@@ -2,7 +2,7 @@ import { afterAll, beforeAll } from "vitest";
 import { createPgliteDb, setDbForTests, type Db } from "@/db/client";
 
 /** Gives the test file its own in-memory database. `getDb()` in app code returns it too. */
-export function useTestDb(): { readonly db: Db } {
+export function setupTestDb(): { readonly db: Db } {
   let current: Awaited<ReturnType<typeof createPgliteDb>>;
   beforeAll(async () => {
     current = await createPgliteDb();

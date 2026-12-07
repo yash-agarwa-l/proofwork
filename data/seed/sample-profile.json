@@ -1,0 +1,24 @@
+{
+  "fullName": "Dev Mehta (sample)",
+  "email": "dev@example.com",
+  "headline": "Final-year student who builds backend and web products",
+  "storyLine": null,
+  "goals": { "roles": ["Full-stack engineer", "Backend engineer"], "stages": [], "cities": [], "remoteOk": true, "domains": ["devtools", "ai", "fintech"], "wantToLearn": "How a small team ships and runs a product" },
+  "facts": [
+    { "kind": "education", "value": "TIET" },
+    { "kind": "company", "value": "Razorpay" },
+    { "kind": "community", "value": "GSoC" },
+    { "kind": "skill", "value": "TypeScript" },
+    { "kind": "skill", "value": "React" },
+    { "kind": "skill", "value": "Node.js" },
+    { "kind": "skill", "value": "Python" },
+    { "kind": "skill", "value": "Go" },
+    { "kind": "skill", "value": "PostgreSQL" },
+    { "kind": "interest", "value": "Developer tools" }
+  ],
+  "proof": [
+    { "kind": "repo", "title": "Queue Lens", "url": "https://example.com/queue-lens", "summary": "A dashboard that shows why background jobs are stuck", "skills": ["TypeScript", "React", "PostgreSQL"], "metric": "Finds a stuck job in 2 clicks" },
+    { "kind": "launch", "title": "Hostel Ledger", "url": "https://example.com/hostel-ledger", "summary": "Shared expense app used in one college hostel", "skills": ["React", "Node.js"], "metric": "120 students in the first month" },
+    { "kind": "writing", "title": "What I learned rewriting a Python service in Go", "url": "https://example.com/python-to-go", "summary": "Notes from a small service rewrite", "skills": ["Python", "Go"] }
+  ]
+}

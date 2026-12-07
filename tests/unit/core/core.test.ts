@@ -6,9 +6,9 @@ import { candidateFactRefs, founderFactRefs, normalize, sameValue } from "@/lib/
 import { complete } from "@/lib/llm";
 import { getCandidate, isOwner, maskEmail, signInOwner, startSession } from "@/lib/session";
 import { seedBasic } from "../../fixtures";
-import { useTestDb } from "../../helpers/db";
+import { setupTestDb } from "../../helpers/db";
 
-const t = useTestDb();
+const t = setupTestDb();
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
 describe("environment guard", () => {
