@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { Notice, buttonStyles } from "@/components/ui";
+import { Notice } from "@/components/ui";
+import { buttonStyles } from "@/components/ui/button-styles";
 import type { Goals } from "@/lib/contracts";
 import type { BasicsDto, FactDto, ProofDto } from "@/lib/intake/schemas";
 import { cn } from "@/lib/utils";

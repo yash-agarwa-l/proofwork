@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { buttonStyles, Empty, PageHeader } from "@/components/ui";
+import { Empty, PageHeader } from "@/components/ui";
+import { buttonStyles } from "@/components/ui/button-styles";
 import { cn } from "@/lib/utils";
 import { requireCandidatePage } from "@/lib/session";
 import { formatIst, GROUPS, groupOf, lastEvent, loadBoardRows, nextStep, summarize } from "@/lib/tracking/board";

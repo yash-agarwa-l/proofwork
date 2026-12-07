@@ -1,26 +1,11 @@
 "use client";
 
-import { cva, type VariantProps } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 import { Dialog as D } from "radix-ui";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
-
-export const buttonStyles = cva(
-  "inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-colors disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:size-4 [&_svg]:shrink-0",
-  {
-    variants: {
-      variant: {
-        primary: "bg-proof text-white hover:bg-proof/90",
-        secondary: "border bg-surface hover:bg-paper",
-        ghost: "hover:bg-ink/5",
-        danger: "bg-flag text-white hover:bg-flag/90",
-      },
-      size: { sm: "h-8 px-3 text-sm", md: "h-10 px-4 text-sm", lg: "h-12 px-5 text-base", icon: "size-10" },
-    },
-    defaultVariants: { variant: "primary", size: "md" },
-  },
-);
+import { buttonStyles } from "./button-styles";
 
 export function Button({ className, variant, size, type = "button", ...props }: ComponentProps<"button"> & VariantProps<typeof buttonStyles>) {
   return <button type={type} className={cn(buttonStyles({ variant, size }), className)} {...props} />;
