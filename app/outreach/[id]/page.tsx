@@ -23,10 +23,10 @@ export default async function FollowUpPage({ params }: { params: Promise<{ id: s
   const state = followUpState(l, new Date());
   const canWrite = state.kind === "ready" || state.kind === "nothing_new" || state.kind === "waiting";
   return (
-    <div>
+    <div className="mx-auto max-w-2xl">
       <PageHeader title={`Follow-up to ${l.founder.fullName}`} description={`${l.startup.name}. A follow-up goes out only when you have something new to say.`} />
-      <p className="mb-6 text-sm"><Link href="/outreach" className="underline underline-offset-4">Back to outreach</Link></p>
-      <FollowUpEditor outreachId={id} line={followUpLine(state)} canCreate={state.kind === "ready"} canWrite={canWrite} drafts={JSON.parse(JSON.stringify(drafts))} />
+      <p className="mb-6"><Link href="/outreach" className="inline-flex min-h-10 items-center text-sm underline underline-offset-4">Back to outreach</Link></p>
+      <FollowUpEditor first={{ subject: l.row.subject, body: l.row.body }} outreachId={id} line={followUpLine(state)} canCreate={state.kind === "ready"} canWrite={canWrite} drafts={JSON.parse(JSON.stringify(drafts))} />
     </div>
   );
 }
