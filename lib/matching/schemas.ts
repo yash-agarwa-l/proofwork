@@ -11,6 +11,7 @@ export const MatchesResponse = z.object({
   today: z.string(),
   weights: Weights,
   hasFacts: z.boolean(),
+  feedback: z.record(z.string(), z.enum(["up", "down"])),
   matches: z.array(ScoredMatchSchema),
   cards: z.record(z.string(), z.object({
     id: z.string(), fullName: z.string(), role: z.string().nullable(), startupId: z.string(), startupName: z.string(), oneLiner: z.string().nullable(),
@@ -31,5 +32,6 @@ export const FounderResponse = z.object({
   yourFacts: z.array(FactRef),
   email: z.object({ class: EmailClass, confidence: z.number() }).nullable(),
   refs: z.record(z.string(), FactRef),
+  rawFounder: z.object({ fullName: z.string(), role: Nullable, education: z.array(z.string()), priorCompanies: z.array(z.string()), communities: z.array(z.string()), factSources: z.record(z.string(), z.string()) }),
   match: ScoredMatchSchema,
 });

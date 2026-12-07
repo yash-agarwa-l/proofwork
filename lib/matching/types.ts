@@ -1,4 +1,5 @@
 import type { EmailClass, FactRef, Stage, Weights } from "@/lib/contracts";
+import type { ContactView } from "@/lib/warmpath/match";
 import type { ScoreCandidate, ScoredMatch, ScoreFounder } from "./score";
 
 /** What the list shows about a founder. Never includes an address. */
@@ -25,4 +26,8 @@ export interface MatchBoard {
   refs: Record<string, FactRef>;
   matches: ScoredMatch[];
   hasFacts: boolean;
+  /** Thumbs saved per founder. */
+  feedback: Record<string, "up" | "down">;
+  contacts: ContactView[];
+  candidateName: string;
 }

@@ -4,6 +4,7 @@ import type { Candidate, Founder, Startup } from "@/db/schema";
 import { Goals, type FactRef } from "@/lib/contracts";
 import { candidateFactRefs, founderFactRefs, proofFactRefs, startupFactRefs } from "@/lib/facts";
 import { notFound } from "@/lib/http";
+import { listContacts } from "@/lib/warmpath/service";
 import { resolveWeights, score, type ScoredMatch, type ScoreFounder, type ScoreStartup } from "./score";
 import type { FounderCard, MatchBoard } from "./types";
 
@@ -46,6 +47,10 @@ export async function loadBoardData(candidate: Candidate): Promise<Omit<MatchBoa
     db.select({ founder: schema.founder, startup: schema.startup }).from(schema.founder).innerJoin(schema.startup, eq(schema.founder.startupId, schema.startup.id)),
   ]);
   const emails = await emailsFor(rows.map((r) => r.founder.id));
+  const contacts = await listContacts(candidate.id);
+  const fb = await db.select({ founderId: schema.match.founderId, feedback: schema.match.feedback }).from(schema.match).where(eq(schema.match.candidateId, candidate.id));
+  const feedback: Record<string, "up" | "down"> = {};
+  for (const r of fb) if (r.feedback === "up" || r.feedback === "down") feedback[r.founderId] = r.feedback;
   const goals = candidate.goals ? Goals.safeParse(candidate.goals) : null;
 
   const refs: Record<string, FactRef> = {};
@@ -73,6 +78,7 @@ export async function loadBoardData(candidate: Candidate): Promise<Omit<MatchBoa
     founders: rows.map((r) => toScoreFounder(r.founder, r.startup, emails.get(r.founder.id)?.confidence ?? 0)),
     cards, refs,
     hasFacts: facts.length > 0 || proof.length > 0,
+    feedback, contacts, candidateName: candidate.fullName,
   };
 }
 
@@ -123,6 +129,8 @@ export interface FounderProfile {
   /** Your own facts and proof that appear in a reason. */
   yourFacts: FactRef[];
   email: { class: "verified" | "risky" | "guess" | "invalid"; confidence: number } | null;
+  /** For warm paths. */
+  rawFounder: { fullName: string; role: string | null; education: string[]; priorCompanies: string[]; communities: string[]; factSources: Record<string, string> };
   /** Facts the reasons cite, by id. */
   refs: Record<string, FactRef>;
   match: ScoredMatch;
@@ -146,5 +154,15 @@ export async function getFounderProfile(candidate: Candidate, founderId: string)
     startupFacts: startupFactRefs(s).filter((r) => r.sourceUrl),
     yourFacts: [...cited].map((id) => board.refs[id]).filter((r): r is FactRef => Boolean(r) && (r!.owner === "candidate" || r!.owner === "proof")),
     email, match, refs: board.refs,
+    rawFounder: { fullName: f.fullName, role: f.role, education: f.education, priorCompanies: f.priorCompanies, communities: f.communities, factSources: f.factSources },
   };
+}
+
+/** Thumbs up or down; null clears it. Creates the row if the list has not stored it yet. */
+export async function setFeedback(candidateId: string, founderId: string, feedback: "up" | "down" | null) {
+  const db = await getDb();
+  const [f] = await db.select({ id: schema.founder.id }).from(schema.founder).where(eq(schema.founder.id, founderId)).limit(1);
+  if (!f) throw notFound("Founder not found");
+  await db.insert(schema.match).values({ candidateId, founderId, score: 0, components: [], rank: 0, feedback })
+    .onConflictDoUpdate({ target: [schema.match.candidateId, schema.match.founderId], set: { feedback } });
 }
