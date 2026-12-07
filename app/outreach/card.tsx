@@ -88,13 +88,15 @@ export function OutreachCard({ card, showStatus = false }: { card: CardData; sho
         <span className="text-ink">{card.realViews} {card.realViews === 1 ? "view" : "views"}</span>
       </p>
 
+      {card.options.length > 0 && (
       <Field id={`${id}-status`} label="Status">
-        <Select id={`${id}-status`} value={card.status} disabled={busy || card.options.length === 0}
+        <Select id={`${id}-status`} value={card.status} disabled={busy}
           onChange={(e) => void patch({ status: e.target.value })}>
           <option value={card.status}>{STATUS_LABEL[card.status]}</option>
           {card.options.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
         </Select>
       </Field>
+      )}
 
       <div className="flex flex-wrap items-center gap-x-4">
         <Link href={`/review/${card.id}`} className={textLink}>Open email</Link>

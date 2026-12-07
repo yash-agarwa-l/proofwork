@@ -32,6 +32,11 @@
   h2, h3 { text-wrap: balance; }
   :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; border-radius: 2px; }
   ::selection { background: var(--color-highlight); }
+  /* Every disclosure shows plus or minus, whatever its display value. */
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+"; display: inline-block; width: 1.25em; flex: none; font-family: var(--font-mono); font-weight: 400; text-align: left; }
+  details[open] > summary::before { content: "\2212"; }
   button:not(:disabled), [role="button"], label:has(input), summary, select { cursor: pointer; }
 }
 
