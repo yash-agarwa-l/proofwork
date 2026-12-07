@@ -48,8 +48,8 @@ function Voice({ initial }: { initial: string }) {
 
 export function OptionalSection({ storyLine, voiceSample }: { storyLine: string; voiceSample: string }) {
   return (
-    <details className="rounded-lg border bg-card p-4">
-      <summary className="cursor-pointer text-sm font-medium">Optional: story line and voice sample</summary>
+    <details className="border-t pt-6">
+      <summary className="cursor-pointer py-2 text-sm font-medium">Optional: story line and voice sample</summary>
       <div className="mt-4 grid gap-8">
         <Story initial={storyLine} />
         <Voice initial={voiceSample} />

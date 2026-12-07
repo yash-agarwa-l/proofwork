@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Badge, Button, Empty, Field, Input, Notice, Select } from "@/components/ui";
+import { useEffect, useState } from "react";
+import { Badge, Button, EmptyState, Field, Input, Notice, Select } from "@/components/ui";
 import { api } from "@/lib/api";
 import { ProofKind } from "@/lib/contracts";
 import type { ProofDto } from "@/lib/intake/schemas";
@@ -9,8 +9,9 @@ import { PROOF_KIND_LABEL } from "@/lib/labels";
 
 const BLANK = { kind: "pr", title: "", url: "", summary: "", skills: "", metric: "" };
 
-export function ProofSection({ initial }: { initial: ProofDto[] }) {
+export function ProofSection({ initial, onCount }: { initial: ProofDto[]; onCount?: (n: number) => void }) {
   const [items, setItems] = useState(initial);
+  useEffect(() => { onCount?.(items.length); }, [items.length, onCount]);
   const [form, setForm] = useState(BLANK);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,7 +49,7 @@ export function ProofSection({ initial }: { initial: ProofDto[] }) {
 
   return (
     <div className="grid gap-6">
-      <form onSubmit={importGithub} className="grid gap-3 rounded-lg border bg-card p-4 sm:max-w-xl">
+      <form onSubmit={importGithub} className="grid gap-3 sm:max-w-xl">
         <Field id="gh-user" label="Import from GitHub" help="The quickest way to add proof. Your own repositories and merged pull requests to other projects.">
           <div className="flex gap-2">
             <Input id="gh-user" value={gh.name ?? ""} onChange={(e) => setGh({ name: e.target.value })} placeholder="GitHub username" maxLength={39} autoCapitalize="none" spellCheck={false} />
@@ -59,10 +60,10 @@ export function ProofSection({ initial }: { initial: ProofDto[] }) {
         {gh.message && <Notice tone="proof">{gh.message}</Notice>}
       </form>
       {error && <Notice tone="flag">{error}</Notice>}
-      {items.length === 0 ? <Empty title="No proof yet">Add a link to something you built or shipped. You can finish without it, but emails are stronger with it.</Empty> : (
-        <ul className="grid gap-3">
+      {items.length === 0 ? <EmptyState title="No proof yet">Add a link to something you built or shipped. You can finish without it, but emails are stronger with it.</EmptyState> : (
+        <ul className="divide-y border-y">
           {items.map((p) => (
-            <li key={p.id} className="grid gap-2 rounded-lg border bg-card p-4">
+            <li key={p.id} className="grid gap-2 py-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-medium">{p.title}</span>
                 <Badge>{PROOF_KIND_LABEL[p.kind]}</Badge>
@@ -73,15 +74,15 @@ export function ProofSection({ initial }: { initial: ProofDto[] }) {
               {p.metric && <p className="text-sm text-muted">Result: {p.metric}</p>}
               {!p.verified && <Notice tone="caution">This link could not be opened{p.warning ? `: ${p.warning}` : "."} It will not be picked for emails until it opens.</Notice>}
               <div className="flex gap-2">
-                {!p.verified && <Button size="sm" variant="secondary" onClick={() => recheck(p.id)}>Check again</Button>}
-                <Button size="sm" variant="ghost" onClick={() => remove(p.id)} aria-label={`Delete ${p.title}`}>Delete</Button>
+                {!p.verified && <Button variant="secondary" onClick={() => recheck(p.id)}>Check again</Button>}
+                <Button variant="secondary" onClick={() => remove(p.id)} aria-label={`Delete ${p.title}`}>Delete</Button>
               </div>
             </li>
           ))}
         </ul>
       )}
-      <form onSubmit={add} className="grid gap-4 sm:max-w-xl">
-        <h3 className="text-sm font-semibold">Add proof</h3>
+      <form onSubmit={add} className="grid gap-4 border-t pt-6 sm:max-w-xl">
+        <h3 className="text-lg font-medium">Add proof</h3>
         <Field id="proof-kind" label="Type"><Select id="proof-kind" value={form.kind} onChange={set("kind")}>{ProofKind.options.map((k) => <option key={k} value={k}>{PROOF_KIND_LABEL[k]}</option>)}</Select></Field>
         <Field id="proof-title" label="Title"><Input id="proof-title" value={form.title} onChange={set("title")} required maxLength={140} /></Field>
         <Field id="proof-url" label="Link" help="Starts with https://"><Input id="proof-url" type="url" value={form.url} onChange={set("url")} required /></Field>

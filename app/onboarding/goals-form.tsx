@@ -24,7 +24,7 @@ function Checks<T extends string>({ legend, options, labels, value, onChange }: 
   );
 }
 
-export function GoalsForm({ initial }: { initial: Goals }) {
+export function GoalsForm({ initial, onSaved }: { initial: Goals; onSaved?: () => void }) {
   const [roles, setRoles] = useState(initial.roles.join(", "));
   const [cities, setCities] = useState(initial.cities.join(", "));
   const [stages, setStages] = useState(initial.stages);
@@ -42,6 +42,7 @@ export function GoalsForm({ initial }: { initial: Goals }) {
     try {
       await api("/api/profile/goals", { method: "PUT", body: { roles: list(roles), stages, cities: list(cities), remoteOk, stipendFloorInr: floor, domains, wantToLearn: learn } });
       setState({ kind: "saved" });
+      onSaved?.();
     } catch (err) { setState({ kind: "error", message: (err as Error).message }); }
   }
 
