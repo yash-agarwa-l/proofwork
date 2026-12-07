@@ -160,6 +160,8 @@ export const OutreachDraft = z.object({
   grounding: GroundingReport,
   lint: LintReport,
   proofSlug: z.string().nullable(),
+  /** ISO time, when the email is scheduled. */
+  scheduledFor: z.string().nullable(),
   /** Masked unless the owner is signed in. */
   toAddress: z.string().nullable(),
   emailClass: EmailClass.nullable(),

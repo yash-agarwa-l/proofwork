@@ -167,6 +167,7 @@ async function toDraft(db: Db, candidate: Candidate, row: Outreach, p: Loaded, s
     grounding: groundingOf(sentences, p),
     lint: lintOf(row.subject, sentences, body, p),
     proofSlug: slug,
+    scheduledFor: row.status === "scheduled" ? (row.scheduledFor?.toISOString() ?? null) : null,
     toAddress: address === null ? null : owner ? address : maskEmail(address),
     emailClass: chosen && (address === null || chosen.address === address) ? chosen.class : null,
     catchAll: chosen && (address === null || chosen.address === address) ? chosen.catchAll : null,
