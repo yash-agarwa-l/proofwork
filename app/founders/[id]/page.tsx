@@ -13,6 +13,7 @@ import { z } from "zod";
 import { listContacts } from "@/lib/warmpath/service";
 import { warmPaths } from "@/lib/warmpath/match";
 import { IntroRequest } from "@/app/matches/intro";
+import { Starters } from "./starters";
 import { WriteEmail } from "./write-email";
 
 export const metadata: Metadata = { title: "Founder" };
@@ -66,6 +67,8 @@ export default async function FounderPage({ params }: { params: Promise<{ id: st
 
       {path && <IntroRequest path={path} candidateName={candidate.fullName} founderName={p.founder.fullName} startupName={p.startup.name} />}
       <WriteEmail founderId={p.founder.id} name={p.founder.fullName} />
+
+      <Starters founderId={p.founder.id} />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section aria-labelledby="f-h" className="grid content-start gap-3">
