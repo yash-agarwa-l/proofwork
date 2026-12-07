@@ -24,7 +24,7 @@ export default async function OutreachPage() {
   return (
     <div>
       <PageHeader title="Outreach" description="Every email you have started, grouped by where it stands."
-        actions={rows.length > 0 ? <a href="/api/outreach/export" className={cn(buttonStyles({ variant: "secondary" }))}>Download CSV</a> : undefined} />
+        actions={rows.length > 0 ? <a download href="/api/outreach/export" className={cn(buttonStyles({ variant: "secondary" }))}>Download CSV</a> : undefined} />
       {rows.length === 0 ? (
         <Empty title="No emails yet">
           Pick a founder on <Link href="/matches" className="underline">Matches</Link> and write the first one.
