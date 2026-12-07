@@ -42,7 +42,7 @@ export type Tone = keyof typeof tones | keyof typeof alias;
 const toneClass = (t: Tone) => tones[t in alias ? alias[t as keyof typeof alias] : (t as keyof typeof tones)];
 
 export const Badge = ({ tone = "neutral", className, ...p }: ComponentProps<"span"> & { tone?: Tone }) => (
-  <span className={cn("inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-xs font-medium whitespace-nowrap", toneClass(tone), className)} {...p} />
+  <span className={cn("inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 font-mono text-xs whitespace-nowrap", toneClass(tone), className)} {...p} />
 );
 
 const STATUS_TONE: Record<OutreachStatus, Tone> = {
@@ -57,7 +57,7 @@ const EMAIL_TONE: Record<EmailClass, Tone> = { verified: "verified", risky: "hig
 export const EmailClassBadge = ({ value, confidence }: { value: EmailClass | null; confidence?: number | null }) =>
   value ? <Badge tone={EMAIL_TONE[value]}>{EMAIL_CLASS_LABEL[value]} email{confidence ? <span className="font-mono">{confidence}</span> : null}</Badge> : <Badge>No email found</Badge>;
 
-export const Card = ({ className, ...p }: ComponentProps<"div">) => <div className={cn("rounded-lg border bg-card p-4 sm:p-6", className)} {...p} />;
+export const Card = ({ className, ...p }: ComponentProps<"div">) => <div className={cn("rounded-sm border border-ink/10 bg-card p-4 shadow-sm sm:p-6", className)} {...p} />;
 
 export const Notice = ({ tone = "neutral", className, ...p }: ComponentProps<"div"> & { tone?: Tone }) => (
   <div role={tone === "flag" || tone === "danger" ? "alert" : "status"} className={cn("rounded-md border px-4 py-3 text-sm", toneClass(tone), className)} {...p} />
@@ -103,9 +103,9 @@ export function PageSkeleton({ rows = 5 }: { rows?: number }) {
 
 export function PageHeader({ title, description, actions }: { title: string; description?: ReactNode; actions?: ReactNode }) {
   return (
-    <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <header className="mb-12 flex flex-wrap items-end justify-between gap-4">
       <div className="max-w-2xl">
-        <h1 className="text-4xl sm:text-5xl">{title}</h1>
+        <h1 className="text-5xl sm:text-6xl">{title}</h1>
         {description && <p className="mt-3 text-muted">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}

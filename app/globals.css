@@ -8,7 +8,7 @@
 
   --color-paper: #faf8f3;
   --color-card: #fffefb;
-  --color-ink: #1c1b19;
+  --color-ink: #121110;
   --color-muted: #6b6760;
   --color-line: #e6e1d6;
   --color-verified: #1f5f4a;
@@ -50,6 +50,21 @@
   -webkit-box-decoration-break: clone;
 }
 @utility unsourced { text-decoration: underline wavy var(--color-danger); text-decoration-thickness: 1.5px; text-underline-offset: 5px; text-decoration-skip-ink: none; }
+
+/* Film grain over the dark bands. The content inside needs its own stacking (relative z-10). */
+@utility bg-grain {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.05;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+/* Small typewriter label, used for section names and metadata. */
+@utility micro { font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
