@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Badge, Button, Card, Dialog, Input, Notice } from "@/components/ui";
+import { Badge, BottomSheet, Button, Dialog, Input, Notice, StatusBadge } from "@/components/ui";
 import { api } from "@/lib/api";
 import type { OutreachDraft, Sentence } from "@/lib/contracts";
 import { EMAIL_CLASS_LABEL } from "@/lib/labels";
 import { cn } from "@/lib/utils";
 import {
-  blockingProblems, classMeaning, isNoAddress, needsConfirmation, NO_ADDRESS_LABEL, sendExplanation, sendLabel, sentenceState, writerLabel,
+  classMeaning, isNoAddress, needsConfirmation, NO_ADDRESS_LABEL, sendExplanation, sendLabel, sendBlockers, sentenceState, writerLabel,
   type SendMode,
 } from "./logic";
 import { SentencePanel } from "./sentence-panel";
@@ -163,14 +163,14 @@ export function ReviewClient({ initial, mode, owner, proofLink, profiles }: { in
   }
   const reloadDraft = async () => { accept(await api<OutreachDraft>(`/api/outreach/${draftRef.current.id}`)); };
 
-  const problems = blockingProblems(draft);
+  const blockers = sendBlockers(draft, mode, owner);
   const risk = needsConfirmation(draft);
   const onSend = () => { setConfirmFor("send"); if (risk) setConfirm(risk); else void doSend(false); };
   const onSchedule = () => { setConfirmFor("schedule"); if (risk) setConfirm(risk); else void doSchedule(false); };
   const label = sendLabel(mode);
-  const lintErrors = draft.lint.errors;
   const lintWarnings = draft.lint.warnings;
   const sel = selected !== null ? draft.sentences[selected] : undefined;
+  const select = (i: number) => { setTab("email"); setSelected(i); };
 
   const panel = editable && selected !== null && sel ? (
     <SentencePanel
@@ -200,8 +200,6 @@ export function ReviewClient({ initial, mode, owner, proofLink, profiles }: { in
         </span>
       </>
     );
-    const tag = st.type === "flagged" ? "no source or unsupported" : st.type === "opinion" ? "opinion" : null;
-    if (!editable) return <span key={index}>{sentence.text} </span>;
     return (
       <span key={index}>
         <button
@@ -209,25 +207,133 @@ export function ReviewClient({ initial, mode, owner, proofLink, profiles }: { in
           className={cn(
             "rounded-sm text-left align-baseline hover:bg-ink/5",
             st.type === "sourced" && "sourced", st.type === "flagged" && "unsourced", st.type === "opinion" && "text-muted",
-            isSel && "bg-verified-soft",
+            isSel && "bg-highlight-soft outline-2 outline-offset-2 outline-ink",
           )}
         >{text}</button>
-        {tag && <span aria-hidden className={cn("mx-1 text-xs", st.type === "flagged" ? "text-danger" : "text-muted")}>[{tag}]</span>}{" "}
+        {st.type === "flagged" && <span aria-hidden className="mx-1 text-sm text-danger">(no source or unsupported)</span>}
+        {st.type === "opinion" && <span aria-hidden className="mx-1 text-sm text-muted">(opinion)</span>}{" "}
       </span>
     );
   };
 
   const address = draft.toAddress && !isNoAddress(draft.toAddress) ? draft.toAddress : null;
   const href = draft.proofSlug ? `/p/${draft.proofSlug}?preview=1` : null;
+  const cannot = busy || blockers.length > 0;
+
+  const describedBy = blockers.length > 0 ? (desktop ? "send-blockers" : "send-summary send-blockers") : "send-note";
+  const sendButton = (
+    <Button className="w-full" size="lg" disabled={cannot} aria-describedby={describedBy} onClick={onSend}>
+      {busy && save !== "saving" ? "Working…" : label}
+    </Button>
+  );
+  const reasons = (
+    <div id="send-blockers" className="text-sm">
+      {blockers.length > 0 ? (
+        <>
+          <p className="font-medium text-danger">Sending is off. {blockers.length === 1 ? "One thing to fix" : `${blockers.length} things to fix`}:</p>
+          <ul className="mt-1 grid divide-y">
+            {blockers.map((b, i) => (
+              <li key={i} className="py-1">
+                {b.sentence !== undefined
+                  ? <button type="button" className="min-h-10 w-full text-left underline underline-offset-2" onClick={() => select(b.sentence!)}>{b.text}</button>
+                  : <span className="block py-2">{b.text}</span>}
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : <p className="font-medium text-verified">Ready to send. Every sentence has its proof.</p>}
+      {lintWarnings.length > 0 && (
+        <div className="mt-3">
+          <p className="font-medium">Worth a look</p>
+          <ul className="mt-1 list-disc pl-5">{lintWarnings.map((e, i) => <li key={i}>{e.message}</li>)}</ul>
+        </div>
+      )}
+    </div>
+  );
+  const schedule = draft.status === "scheduled" && draft.scheduledFor ? (
+    <div className="grid gap-2 border-t pt-3 text-sm">
+      <p>Scheduled for <span className="font-mono">{fmtIst(draft.scheduledFor)}</span>.</p>
+      <Button variant="secondary" disabled={busy} onClick={() => void cancelSchedule()}>Cancel schedule</Button>
+    </div>
+  ) : (
+    <div className="grid gap-1 border-t pt-3">
+      <Button variant="secondary" disabled={cannot} aria-describedby={blockers.length > 0 ? "send-blockers" : "schedule-note"} onClick={onSchedule}>Send at a good time</Button>
+      <p id="schedule-note" className="text-sm text-muted">Sends on the next weekday between 09:30 and 11:00 India time. You can cancel until then.</p>
+    </div>
+  );
+  const sendNoteEl = <p id="send-note" className="text-sm text-muted">{sendExplanation(mode)}</p>;
+  const sendBlock = editable ? (
+    <section aria-label="Send" className="grid gap-3">
+      <div className="grid gap-2">{sendButton}{sendNoteEl}</div>
+      {reasons}
+      {schedule}
+    </section>
+  ) : null;
+
+  const subjectOptions = editable && (
+    <details className="group border-b px-4 py-2 text-sm sm:px-8">
+      <summary className="flex min-h-10 items-center text-muted">Other subject lines ({draft.subjectOptions.length})</summary>
+      <div role="group" aria-label="Subject options" className="grid gap-1 pb-2">
+        {draft.subjectOptions.map((o) => (
+          <label key={o} className="flex min-h-10 items-center gap-2">
+            <input type="radio" name="subject" checked={subject === o} disabled={busy} onChange={() => { setSubject(o); saveSubject(o); }} />
+            <span>{o}</span>
+          </label>
+        ))}
+      </div>
+    </details>
+  );
+
+  const row = "grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-2 border-b px-4 py-2 sm:px-8";
+  const letter = (
+    <article aria-label="The email" className="rounded-lg border bg-card">
+      <dl className="text-[15px]">
+        <div className={row}><dt className="text-muted">From</dt><dd className="font-mono text-[13px] break-words">{editable ? "You, address set when sent" : draft.sentMessage?.from ?? "Your address"}</dd></div>
+        <div className={row}>
+          <dt className="text-muted">To</dt>
+          <dd className="font-mono text-[13px]">
+            <span className="break-all">{address ?? NO_ADDRESS_LABEL}</span>
+            <span className="mt-1 flex flex-wrap items-center gap-2 font-sans">
+              {draft.emailClass && <Badge tone={draft.emailClass === "verified" ? "verified" : draft.emailClass === "invalid" ? "danger" : "highlight"}>{EMAIL_CLASS_LABEL[draft.emailClass]}</Badge>}
+              {draft.catchAll === true && <Badge tone="highlight">Catch-all domain</Badge>}
+              <span className="text-sm text-muted">{classMeaning(draft.emailClass, draft.catchAll, Boolean(address))}</span>
+            </span>
+          </dd>
+        </div>
+        <div className={row}>
+          <dt className="text-muted"><label htmlFor="subject">Subject</label></dt>
+          <dd>{editable
+            ? <Input id="subject" value={subject} maxLength={300} onChange={(e) => setSubject(e.target.value)} onBlur={() => saveSubject(subject)} className="border-transparent bg-transparent px-2 text-base font-medium hover:border-ink/25" />
+            : <span className="font-medium">{draft.subject}</span>}</dd>
+        </div>
+      </dl>
+      {subjectOptions}
+      <div className="grid gap-4 px-4 py-6 text-[17px] leading-8 sm:px-8 sm:py-8">
+        {editable ? (
+          <>
+            {groups.map((g, i) => g.length > 0 && <p key={i}>{g.map(sentenceButton)}</p>)}
+            {before && <p className="whitespace-pre-line break-words">{before}</p>}
+            {signoff.length > 0 && <p>{signoff.map(sentenceButton)}</p>}
+            {after && <p className="whitespace-pre-line">{after}</p>}
+          </>
+        ) : <p className="whitespace-pre-line break-words">{draft.sentMessage?.text ?? draft.body}</p>}
+      </div>
+    </article>
+  );
+
+  const panelHint = (
+    <p className="text-sm text-muted">Select a highlighted sentence in the letter to see the facts it comes from. Select a wavy one to see what is wrong.</p>
+  );
 
   return (
     <div>
       <header className="mb-6">
         <p className="text-sm text-muted"><Link href="/outreach" className="underline">Outreach</Link> / Review</p>
-        <h1 className="mt-1 text-3xl font-semibold">Email to {draft.founderName} at {draft.startupName}</h1>
+        <h1 className="mt-1 text-4xl sm:text-5xl">{editable ? "Email" : "Sent email"} to {draft.founderName} at {draft.startupName}</h1>
         <p className="mt-2 text-sm text-muted" aria-live="polite" role="status">
           {!editable ? "Sent emails cannot be changed."
             : save === "saving" ? "Saving…" : save === "error" ? "Not saved." : subjectDirty ? "Subject not saved yet." : "All changes saved."}
+          {editable && <span> {blockers.length > 0 ? `${blockers.length} ${blockers.length === 1 ? "problem stops" : "problems stop"} sending.` : "Nothing stops sending."}</span>}
         </p>
       </header>
 
@@ -235,141 +341,75 @@ export function ReviewClient({ initial, mode, owner, proofLink, profiles }: { in
         <ul className="mt-2 list-disc pl-5">{sendProblems.map((p, i) => <li key={i}>{p}</li>)}</ul>
       )}</Notice>}
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="grid min-w-0 gap-6">
-          {!editable && (
-            <SentCard draft={draft} note={sendNote} href={href} />
-          )}
-
-          <Card>
-            <h2 className="mb-3 text-lg font-semibold">Subject</h2>
-            {editable ? (
-              <div className="grid gap-3">
-                <div role="group" aria-label="Subject options" className="grid gap-2">
-                  {draft.subjectOptions.map((o) => (
-                    <label key={o} className="flex items-start gap-2 text-sm">
-                      <input type="radio" name="subject" className="mt-1" checked={subject === o} disabled={busy}
-                        onChange={() => { setSubject(o); saveSubject(o); }} />
-                      <span>{o}</span>
-                    </label>
-                  ))}
-                </div>
-                <div className="grid gap-1.5">
-                  <label htmlFor="subject" className="text-sm font-medium">Or write your own</label>
-                  <Input id="subject" value={subject} maxLength={300} onChange={(e) => setSubject(e.target.value)} onBlur={() => saveSubject(subject)} />
-                </div>
-              </div>
-            ) : <p>{draft.subject}</p>}
-          </Card>
-
-          <div role="tablist" aria-label="Channel" className="flex gap-1 border-b">
+      {!editable ? (
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <div className="grid min-w-0 content-start gap-4">{letter}</div>
+          <SentCard draft={draft} note={sendNote} href={href} />
+        </div>
+      ) : (
+        <>
+          <div role="tablist" aria-label="Channel" className="mb-4 flex gap-1 border-b">
             {([["email", "Email"], ["linkedin", "LinkedIn"], ["x", "X"]] as const).map(([k, l]) => (
               <button key={k} type="button" role="tab" id={`tab-${k}`} aria-selected={tab === k} aria-controls="channel-panel"
                 onClick={() => { setTab(k); setSelected(null); }}
-                className={cn("-mb-px border-b-2 px-4 py-2 text-sm font-medium", tab === k ? "border-verified text-verified" : "border-transparent text-muted hover:text-ink")}>{l}</button>
+                className={cn("-mb-px min-h-10 border-b-2 px-4 text-sm font-medium", tab === k ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink")}>{l}</button>
             ))}
           </div>
-          <div role="tabpanel" id="channel-panel" aria-labelledby={`tab-${tab}`} className="grid gap-6">
-          {tab !== "email" && <VariantCard draft={draft} channel={tab} proofUrl={proofLink} profile={tab === "x" ? profiles.x : profiles.linkedin} />}
-          {tab === "email" && <>
-          <Card>
-            <h2 className="mb-1 text-lg font-semibold">Email</h2>
-            {editable && <p className="mb-4 text-sm text-muted">Select a sentence to see where it comes from and to change it.</p>}
-            <div className="grid gap-4 leading-relaxed">
-              {editable ? (
-                <>
-                  {groups.map((g, i) => g.length > 0 && <p key={i}>{g.map(sentenceButton)}</p>)}
-                  {before && <p className="whitespace-pre-line break-words text-muted">{before}</p>}
-                  {signoff.length > 0 && <p>{signoff.map(sentenceButton)}</p>}
-                  {after && <p className="whitespace-pre-line text-muted">{after}</p>}
-                </>
-              ) : <p className="whitespace-pre-line break-words">{draft.body}</p>}
-            </div>
-            {editable && (
-              <ul className="mt-5 flex flex-wrap gap-4 border-t pt-3 text-sm text-muted" aria-label="Key">
-                <li><span className="sourced">Underlined</span>: tied to a fact</li>
-                <li><span className="unsourced">Red wavy</span>: no source or unsupported</li>
-                <li>Grey: your opinion</li>
-              </ul>
-            )}
-          </Card>
 
-          </>}
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+            <div role="tabpanel" id="channel-panel" aria-labelledby={`tab-${tab}`} className="grid min-w-0 content-start gap-4">
+              {tab !== "email" && <VariantCard draft={draft} channel={tab} proofUrl={proofLink} profile={tab === "x" ? profiles.x : profiles.linkedin} />}
+              {tab === "email" && <>
+                {letter}
+                <ul className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted" aria-label="Key">
+                  <li><span className="sourced">Highlighted</span> is tied to a fact</li>
+                  <li><span className="unsourced">Wavy line</span> has no source or is unsupported</li>
+                  <li>Plain grey is your opinion</li>
+                </ul>
+                <div className="grid divide-y border-y">
+                  <details className="py-1">
+                    <summary className="flex min-h-10 items-center font-medium">Use something they wrote</summary>
+                    <div className="pb-3"><NotesCard founderId={draft.founderId} facts={draft.facts} onChanged={reloadDraft} /></div>
+                  </details>
+                  <div className="flex flex-wrap items-center justify-between gap-2 py-2">
+                    <p className="text-sm text-muted">{writerLabel(draft.provider)}</p>
+                    <Button variant="secondary" disabled={busy} onClick={() => {
+                      if (window.confirm("Write the whole email again? Your edits will be replaced.")) { setSelected(null); void run(() => api<OutreachDraft>(`/api/outreach/${draftRef.current.id}/regenerate`, { method: "POST", body: {} })).then((d) => { if (d) setSubject(d.subject); }); }
+                    }}>Write the whole email again</Button>
+                  </div>
+                </div>
+              </>}
+            </div>
+
+            <aside aria-label="Proof and send" className="grid content-start gap-6 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:self-start lg:overflow-y-auto">
+              {desktop && tab === "email" && (
+                <section aria-label="Selected sentence" className="rounded-lg border bg-card p-4">
+                  {panel ? <><h2 className="mb-3 font-display text-2xl">Sentence {selected! + 1} is selected</h2>{panel}</> : <><h2 className="mb-2 font-display text-2xl">Proof</h2>{panelHint}</>}
+                </section>
+              )}
+              {desktop && <div className="rounded-lg border bg-card p-4">{sendBlock}</div>}
+            </aside>
           </div>
 
-          {editable && (
-            <Card>
-              <h2 className="mb-3 text-lg font-semibold">Checks</h2>
-              {lintErrors.length === 0 && lintWarnings.length === 0 && <p className="text-sm text-muted">No problems found.</p>}
-              {lintErrors.length > 0 && (
-                <div className="mb-3">
-                  <h3 className="text-sm font-semibold text-danger">Fix before sending</h3>
-                  <ul className="mt-1 list-disc pl-5 text-sm">{lintErrors.map((e, i) => <li key={i}>{e.message}</li>)}</ul>
-                </div>
-              )}
-              {lintWarnings.length > 0 && (
-                <div>
-                  <h3 className="text-sm font-semibold text-ink">Worth a look</h3>
-                  <ul className="mt-1 list-disc pl-5 text-sm">{lintWarnings.map((e, i) => <li key={i}>{e.message}</li>)}</ul>
-                </div>
-              )}
-            </Card>
-          )}
-        </div>
-
-        <aside className="grid content-start gap-4 lg:sticky lg:top-4 lg:self-start">
-          {desktop && panel && <Card aria-label="Selected sentence"><h2 className="mb-3 text-lg font-semibold">Sentence {selected! + 1}</h2>{panel}</Card>}
-
-          <Card>
-            <h2 className="mb-2 text-lg font-semibold">Recipient</h2>
-            <p className="break-all font-medium">{address ?? "No address found"}</p>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              {draft.emailClass && <Badge tone={draft.emailClass === "verified" ? "proof" : draft.emailClass === "invalid" ? "flag" : "caution"}>{EMAIL_CLASS_LABEL[draft.emailClass]}</Badge>}
-              {draft.catchAll === true && <Badge tone="caution">Catch-all domain</Badge>}
+          {!desktop && (
+            <div className="sticky bottom-0 -mx-4 mt-6 grid gap-1 border-t bg-card px-4 py-3 sm:-mx-6 sm:px-6">
+              <details className="text-sm">
+                <summary id="send-summary" className={cn("flex min-h-10 items-center font-medium", blockers.length > 0 ? "text-danger" : "text-verified")}>
+                  {blockers.length > 0 ? `${blockers.length} ${blockers.length === 1 ? "problem stops" : "problems stop"} sending` : "Ready to send"}
+                  {lintWarnings.length > 0 && <span className="ml-2 font-normal text-muted">and {lintWarnings.length} to look at</span>}
+                </summary>
+                <div className="grid max-h-[40dvh] gap-3 overflow-y-auto pb-3">{reasons}{sendNoteEl}{schedule}</div>
+              </details>
+              {sendButton}
             </div>
-            <p className="mt-2 text-sm text-muted">{classMeaning(draft.emailClass, draft.catchAll, Boolean(address))}</p>
-            <p className="mt-3 text-sm text-muted">{writerLabel(draft.provider)}</p>
-          </Card>
-
-          {editable && <NotesCard founderId={draft.founderId} facts={draft.facts} onChanged={reloadDraft} />}
-
-          {editable && (
-            <Card>
-              <h2 className="mb-2 text-lg font-semibold">Send</h2>
-              <p className="mb-3 text-sm text-muted">{sendExplanation(mode)}{!mode.demo && !owner && " Real sends need the owner to be signed in."}</p>
-              <Button className="w-full" size="lg" disabled={busy || problems.length > 0 || draft.emailClass === "invalid" || (!mode.demo && !owner)} onClick={onSend}>
-                {busy && save !== "saving" ? "Working…" : label}
-              </Button>
-              {problems.length > 0 && (
-                <div className="mt-3 text-sm" id="send-blockers">
-                  <p className="font-medium text-danger">Sending is off until these are fixed:</p>
-                  <ul className="mt-1 list-disc pl-5">{problems.map((p, i) => <li key={i}>{p}</li>)}</ul>
-                </div>
-              )}
-              {draft.emailClass === "invalid" && <p className="mt-3 text-sm text-danger">This address does not work, so sending is off.</p>}
-              {draft.status === "scheduled" && draft.scheduledFor ? (
-                <div className="mt-3 rounded-md border p-3 text-sm">
-                  <p>Scheduled for {fmtIst(draft.scheduledFor)}.</p>
-                  <Button className="mt-2" size="sm" variant="secondary" disabled={busy} onClick={() => void cancelSchedule()}>Cancel schedule</Button>
-                </div>
-              ) : (
-                <div className="mt-3">
-                  <Button className="w-full" variant="secondary" disabled={busy || problems.length > 0 || draft.emailClass === "invalid" || (!mode.demo && !owner)} onClick={onSchedule}>Send at a good time</Button>
-                  <p className="mt-1 text-sm text-muted">Sends on the next weekday between 09:30 and 11:00 India time. You can cancel until then.</p>
-                </div>
-              )}
-              <Button className="mt-3 w-full" variant="secondary" disabled={busy} onClick={() => {
-                if (window.confirm("Write the whole email again? Your edits will be replaced.")) { setSelected(null); void run(() => api<OutreachDraft>(`/api/outreach/${draftRef.current.id}/regenerate`, { method: "POST", body: {} })).then((d) => { if (d) setSubject(d.subject); }); }
-              }}>Write the whole email again</Button>
-            </Card>
           )}
-        </aside>
-      </div>
+        </>
+      )}
 
       {!desktop && editable && (
-        <Dialog open={selected !== null && Boolean(sel)} onOpenChange={(o) => { if (!o) setSelected(null); }} title={selected !== null ? `Sentence ${selected + 1}` : "Sentence"}>
+        <BottomSheet open={selected !== null && Boolean(sel) && tab === "email"} onOpenChange={(o) => { if (!o) setSelected(null); }} title={selected !== null ? `Sentence ${selected + 1}` : "Sentence"}>
           {panel}
-        </Dialog>
+        </BottomSheet>
       )}
 
       <Dialog open={confirm !== null} onOpenChange={(o) => { if (!o) setConfirm(null); }} title="Send anyway?" description={confirm ?? undefined}>
@@ -390,27 +430,28 @@ function SentCard({ draft, note, href }: { draft: OutreachDraft; note: string | 
   const m = draft.sentMessage;
   const simulated = draft.sentVia === "simulated";
   return (
-    <Card>
-      <h2 className="mb-2 text-lg font-semibold">{draft.status === "sending" ? "Sending" : "Sent"}</h2>
+    <section aria-label="What happened" className="grid content-start gap-4">
+      <h2 className="font-display text-2xl">What happened</h2>
+      <p><StatusBadge status={draft.status} /></p>
       {draft.status === "sending" ? <Notice tone="caution">This email is being sent, or was sent and not yet saved. Do not send it again. Check Outreach in a minute.</Notice> : (
-        <Notice tone={simulated ? "caution" : "proof"}>
+        <Notice tone={simulated ? "caution" : "verified"}>
           {simulated ? "Simulated: nothing was delivered. This is exactly what would have been sent." : "Delivered to your demo inbox. The founder did not receive it."}
           {note && ` ${note}`}
         </Notice>
       )}
       {m && (
-        <dl className="mt-4 grid gap-2 text-sm">
-          <div><dt className="text-muted">From</dt><dd className="break-all">{m.from}</dd></div>
-          <div><dt className="text-muted">Sent to</dt><dd className="break-all">{m.to}</dd></div>
-          <div><dt className="text-muted">Meant for</dt><dd className="break-all">{isNoAddress(m.intendedTo) ? NO_ADDRESS_LABEL : m.intendedTo}</dd></div>
-          <div><dt className="text-muted">Subject</dt><dd>{m.subject}</dd></div>
-          <div><dt className="text-muted">Message</dt><dd><pre className="mt-1 overflow-x-auto whitespace-pre-wrap break-words rounded-md bg-paper p-3 font-sans">{m.text}</pre></dd></div>
+        <dl className="grid gap-2 border-y py-3 text-sm">
+          <div><dt className="text-muted">Sent to</dt><dd className="font-mono text-[13px] break-all">{m.to}</dd></div>
+          <div><dt className="text-muted">Meant for</dt><dd className="font-mono text-[13px] break-all">{isNoAddress(m.intendedTo) ? NO_ADDRESS_LABEL : m.intendedTo}</dd></div>
         </dl>
       )}
-      <div className="mt-4 flex flex-wrap gap-3 text-sm">
-        <Link href="/outreach" className="underline">Go to Outreach</Link>
-        {href && <Link href={href} className="underline">Preview the proof page</Link>}
-      </div>
-    </Card>
+      <h3 className="font-display text-2xl">Next steps</h3>
+      <ul className="grid divide-y border-y">
+        <li><Link href={`/outreach/${draft.id}`} className="flex min-h-10 items-center underline underline-offset-2">Follow it in Outreach</Link></li>
+        <li><Link href={`/outreach/${draft.id}/prep`} className="flex min-h-10 items-center underline underline-offset-2">Prepare for a reply</Link></li>
+        {href && <li><Link href={href} className="flex min-h-10 items-center underline underline-offset-2">Preview the proof page</Link></li>}
+        <li><Link href="/matches" className="flex min-h-10 items-center underline underline-offset-2">Write to another founder</Link></li>
+      </ul>
+    </section>
   );
 }
