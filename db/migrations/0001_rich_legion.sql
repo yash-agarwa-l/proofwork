@@ -1,0 +1,1 @@
+ALTER TABLE "outreach" ADD COLUMN "provider" text DEFAULT 'template' NOT NULL;

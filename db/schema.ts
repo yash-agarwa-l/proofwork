@@ -168,6 +168,8 @@ export const outreach = pgTable("outreach", {
   aiBodyOriginal: text("ai_body_original"),
   editRatio: real("edit_ratio"),
   lintReport: jsonb("lint_report").$type<LintReport>(),
+  /** What wrote the latest draft: "template", "groq" or "ollama". */
+  provider: text("provider").notNull().default("template"),
   status: outreachStatus("status").notNull().default("draft"),
   /** The founder's address, as intended. Demo mode reroutes at send time only. */
   toAddress: text("to_address"),
