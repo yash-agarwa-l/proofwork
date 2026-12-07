@@ -42,6 +42,21 @@ export function blockingProblems(draft: Draft): string[] {
   return out;
 }
 
+export type Blocker = { text: string; sentence?: number };
+
+/** Everything that switches Send off, each with the sentence it is about when there is one. */
+export function sendBlockers(draft: Draft & { emailClass: EmailClass | null }, mode: SendMode, owner: boolean): Blocker[] {
+  const out: Blocker[] = draft.lint.errors.map((e) => ({ text: e.message }));
+  draft.sentences.forEach((_, i) => {
+    const st = sentenceState(draft, i);
+    if (st.type === "flagged") out.push({ text: `Sentence ${i + 1}: ${st.reason}`, sentence: i });
+  });
+  if (draft.sentences.length === 0) out.push({ text: "The email is empty." });
+  if (draft.emailClass === "invalid") out.push({ text: "This address does not work, so the email cannot be sent." });
+  if (!mode.demo && !owner) out.push({ text: "Real sends need the owner to be signed in." });
+  return out;
+}
+
 export function needsConfirmation(d: { emailClass: EmailClass | null; catchAll: boolean | null; toAddress: string | null }): string | null {
   if (!d.toAddress) return "No address was found for this founder. In demo mode you can still see how sending works.";
   if (d.emailClass === "risky") return "This address gave an unclear answer when it was checked. The email may bounce.";

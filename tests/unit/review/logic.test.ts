@@ -60,3 +60,14 @@ describe("review logic", () => {
     expect(classMeaning(null, null, false)).toContain("No address");
   });
 });
+
+describe("send blockers", () => {
+  it("points each sentence problem at its sentence and adds address and sign-in reasons", async () => {
+    const { sendBlockers } = await import("@/app/review/[id]/logic");
+    const b = sendBlockers({ ...draft, emailClass: "invalid" }, { demo: false, transport: "gmail" }, false);
+    expect(b.find((x) => x.sentence === 2)?.text).toContain("Sentence 3:");
+    expect(b[0]).toEqual({ text: "Too long." });
+    expect(b.map((x) => x.text)).toEqual(expect.arrayContaining(["This address does not work, so the email cannot be sent.", "Real sends need the owner to be signed in."]));
+    expect(sendBlockers({ ...draft, sentences: draft.sentences.slice(0, 1), grounding: [], lint: { errors: [], warnings: [] }, emailClass: "verified" }, { demo: true, transport: "simulated" }, false)).toEqual([]);
+  });
+});
