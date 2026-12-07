@@ -62,12 +62,12 @@ export default async function ProofPage({ params, searchParams }: Props) {
         {hasItems && (
           <section aria-labelledby="proof" className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pt-2">
             <h2 id="proof" className="sr-only">Work relevant to {data.startupName}</h2>
-            <ol className="divide-y border-y">
+            <ol className="grid gap-6 2xl:grid-cols-2">
               {items.map((item, i) => {
                 const lead = i === 0;
                 return (
-                  <li key={item.id} className={`${lead ? "py-8" : "py-6"} min-w-0 break-inside-avoid`}>
-                    <p className="text-sm text-muted">{PROOF_KIND_LABEL[item.kind]}</p>
+                  <li key={item.id} className={`${lead ? "p-8 2xl:col-span-2" : "p-6"} min-w-0 break-inside-avoid rounded-sm border border-ink/10 bg-card shadow-sm`}>
+                    <p className="micro text-muted">{PROOF_KIND_LABEL[item.kind]}</p>
                     {item.metric && (
                       <p className={`${wrap} mt-2 font-display leading-tight ${lead ? "text-5xl sm:text-6xl" : "text-3xl sm:text-4xl"}`}>
                         <span className="sourced">{item.metric}</span>
