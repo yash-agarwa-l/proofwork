@@ -1,0 +1,843 @@
+entity_type,entity_key,field,source_url
+startup,bolna.ai,name,https://www.ycombinator.com/companies/bolna-ai
+startup,bolna.ai,website,https://www.ycombinator.com/companies/bolna-ai
+startup,bolna.ai,one_liner,https://www.ycombinator.com/companies/bolna-ai
+startup,bolna.ai,description,https://www.ycombinator.com/companies/bolna-ai
+startup,bolna.ai,sector,https://www.ycombinator.com/companies/bolna-ai
+startup,bolna.ai,city,https://www.ycombinator.com/companies/bolna-ai
+startup,bolna.ai,team_size_band,https://www.ycombinator.com/companies/bolna-ai
+startup,bolna.ai,stage,https://techcrunch.com/2026/01/20/bolna-nabs-6-3-million-from-general-catalyst-for-its-india-focused-voice-orchestration-platform/
+startup,bolna.ai,tech_tags.0,https://github.com/bolna-ai
+startup,bolna.ai,tech_tags.1,https://github.com/bolna-ai
+startup,bolna.ai,tech_tags.2,https://github.com/bolna-ai
+startup,bolna.ai,oss_dependencies.0,https://github.com/bolna-ai/bolna/blob/HEAD/requirements.txt
+startup,bolna.ai,oss_dependencies.1,https://github.com/bolna-ai/bolna/blob/HEAD/requirements.txt
+startup,bolna.ai,oss_dependencies.2,https://github.com/bolna-ai/bolna/blob/HEAD/requirements.txt
+startup,bolna.ai,oss_dependencies.3,https://github.com/bolna-ai/bolna/blob/HEAD/requirements.txt
+startup,bolna.ai,oss_dependencies.4,https://github.com/bolna-ai/bolna/blob/HEAD/requirements.txt
+startup,bolna.ai,oss_dependencies.5,https://github.com/bolna-ai/bolna/blob/HEAD/requirements.txt
+startup,bolna.ai,oss_dependencies.6,https://github.com/bolna-ai/bolna/blob/HEAD/requirements.txt
+startup,bolna.ai,oss_dependencies.7,https://github.com/bolna-ai/bolna/blob/HEAD/requirements.txt
+startup,bolna.ai,recent_signal,https://techcrunch.com/2026/01/20/bolna-nabs-6-3-million-from-general-catalyst-for-its-india-focused-voice-orchestration-platform/
+startup,bolna.ai,recent_signal_url,https://techcrunch.com/2026/01/20/bolna-nabs-6-3-million-from-general-catalyst-for-its-india-focused-voice-orchestration-platform/
+startup,bolna.ai,recent_signal_date,https://techcrunch.com/2026/01/20/bolna-nabs-6-3-million-from-general-catalyst-for-its-india-focused-voice-orchestration-platform/
+startup,bolna.ai,github_org,https://github.com/bolna-ai
+startup,lab0.ai,name,https://www.ycombinator.com/companies/lab0
+startup,lab0.ai,website,https://www.ycombinator.com/companies/lab0
+startup,lab0.ai,one_liner,https://www.ycombinator.com/companies/lab0
+startup,lab0.ai,description,https://www.ycombinator.com/companies/lab0
+startup,lab0.ai,sector,https://www.ycombinator.com/companies/lab0
+startup,lab0.ai,city,https://www.ycombinator.com/companies/lab0
+startup,lab0.ai,team_size_band,https://www.ycombinator.com/companies/lab0
+startup,lab0.ai,founded_year,https://www.ycombinator.com/companies/lab0
+startup,lab0.ai,tech_tags.0,https://github.com/lab0-ai
+startup,lab0.ai,tech_tags.1,https://github.com/lab0-ai
+startup,lab0.ai,recent_signal,https://www.ycombinator.com/launches/QQr-lab0-ai-fde-for-enterprise-software
+startup,lab0.ai,recent_signal_url,https://www.ycombinator.com/launches/QQr-lab0-ai-fde-for-enterprise-software
+startup,lab0.ai,recent_signal_date,https://www.ycombinator.com/launches/QQr-lab0-ai-fde-for-enterprise-software
+startup,lab0.ai,careers_url,https://www.ycombinator.com/companies/lab0/jobs
+startup,lab0.ai,github_org,https://github.com/lab0-ai
+startup,ramain.ai,name,https://www.ycombinator.com/companies/ramain
+startup,ramain.ai,website,https://www.ycombinator.com/companies/ramain
+startup,ramain.ai,one_liner,https://www.ycombinator.com/companies/ramain
+startup,ramain.ai,description,https://www.ycombinator.com/companies/ramain
+startup,ramain.ai,sector,https://www.ycombinator.com/companies/ramain
+startup,ramain.ai,city,https://www.ycombinator.com/companies/ramain
+startup,ramain.ai,team_size_band,https://www.ycombinator.com/companies/ramain
+startup,ramain.ai,founded_year,https://www.ycombinator.com/companies/ramain
+startup,ramain.ai,recent_signal,https://www.ycombinator.com/launches/PNj-ramain-teach-ai-to-use-your-legacy-systems-desktop-applications-and-web-portals-just-like-a-human
+startup,ramain.ai,recent_signal_url,https://www.ycombinator.com/launches/PNj-ramain-teach-ai-to-use-your-legacy-systems-desktop-applications-and-web-portals-just-like-a-human
+startup,ramain.ai,recent_signal_date,https://www.ycombinator.com/launches/PNj-ramain-teach-ai-to-use-your-legacy-systems-desktop-applications-and-web-portals-just-like-a-human
+startup,ramain.ai,careers_url,https://www.ycombinator.com/companies/ramain/jobs
+startup,ressl.ai,name,https://www.ycombinator.com/companies/ressl-ai
+startup,ressl.ai,website,https://www.ycombinator.com/companies/ressl-ai
+startup,ressl.ai,one_liner,https://www.ycombinator.com/companies/ressl-ai
+startup,ressl.ai,description,https://www.ycombinator.com/companies/ressl-ai
+startup,ressl.ai,sector,https://www.ycombinator.com/companies/ressl-ai
+startup,ressl.ai,city,https://www.ycombinator.com/companies/ressl-ai
+startup,ressl.ai,team_size_band,https://www.ycombinator.com/companies/ressl-ai
+startup,ressl.ai,founded_year,https://www.ycombinator.com/companies/ressl-ai
+startup,drdroid.io,name,https://www.ycombinator.com/companies/drdroid
+startup,drdroid.io,website,https://www.ycombinator.com/companies/drdroid
+startup,drdroid.io,one_liner,https://www.ycombinator.com/companies/drdroid
+startup,drdroid.io,description,https://www.ycombinator.com/companies/drdroid
+startup,drdroid.io,sector,https://www.ycombinator.com/companies/drdroid
+startup,drdroid.io,city,https://www.ycombinator.com/companies/drdroid
+startup,drdroid.io,team_size_band,https://www.ycombinator.com/companies/drdroid
+startup,drdroid.io,founded_year,https://www.ycombinator.com/companies/drdroid
+startup,drdroid.io,tech_tags.0,https://github.com/DrDroidLab
+startup,drdroid.io,tech_tags.1,https://github.com/DrDroidLab
+startup,drdroid.io,tech_tags.2,https://github.com/DrDroidLab
+startup,drdroid.io,oss_dependencies.0,https://github.com/DrDroidLab/PlayBooks/blob/HEAD/requirements.txt
+startup,drdroid.io,oss_dependencies.1,https://github.com/DrDroidLab/PlayBooks/blob/HEAD/requirements.txt
+startup,drdroid.io,oss_dependencies.2,https://github.com/DrDroidLab/PlayBooks/blob/HEAD/requirements.txt
+startup,drdroid.io,oss_dependencies.3,https://github.com/DrDroidLab/PlayBooks/blob/HEAD/requirements.txt
+startup,drdroid.io,oss_dependencies.4,https://github.com/DrDroidLab/PlayBooks/blob/HEAD/requirements.txt
+startup,drdroid.io,oss_dependencies.5,https://github.com/DrDroidLab/PlayBooks/blob/HEAD/requirements.txt
+startup,drdroid.io,oss_dependencies.6,https://github.com/DrDroidLab/PlayBooks/blob/HEAD/requirements.txt
+startup,drdroid.io,oss_dependencies.7,https://github.com/DrDroidLab/PlayBooks/blob/HEAD/requirements.txt
+startup,drdroid.io,oss_dependencies.8,https://github.com/DrDroidLab/PlayBooks/blob/HEAD/requirements.txt
+startup,drdroid.io,oss_dependencies.9,https://github.com/DrDroidLab/PlayBooks/blob/HEAD/requirements.txt
+startup,drdroid.io,github_org,https://github.com/DrDroidLab
+startup,rowboatlabs.com,name,https://www.ycombinator.com/companies/rowboat-labs
+startup,rowboatlabs.com,website,https://www.ycombinator.com/companies/rowboat-labs
+startup,rowboatlabs.com,one_liner,https://www.ycombinator.com/companies/rowboat-labs
+startup,rowboatlabs.com,description,https://www.ycombinator.com/companies/rowboat-labs
+startup,rowboatlabs.com,sector,https://www.ycombinator.com/companies/rowboat-labs
+startup,rowboatlabs.com,city,https://www.ycombinator.com/companies/rowboat-labs
+startup,rowboatlabs.com,team_size_band,https://www.ycombinator.com/companies/rowboat-labs
+startup,rowboatlabs.com,founded_year,https://www.ycombinator.com/companies/rowboat-labs
+startup,rowboatlabs.com,tech_tags.0,https://github.com/rowboatlabs
+startup,rowboatlabs.com,tech_tags.1,https://github.com/rowboatlabs
+startup,rowboatlabs.com,oss_dependencies.0,https://github.com/rowboatlabs/rowboat/blob/HEAD/apps/x/packages/core/package.json
+startup,rowboatlabs.com,oss_dependencies.1,https://github.com/rowboatlabs/rowboat/blob/HEAD/apps/x/packages/core/package.json
+startup,rowboatlabs.com,oss_dependencies.2,https://github.com/rowboatlabs/rowboat/blob/HEAD/apps/x/packages/core/package.json
+startup,rowboatlabs.com,oss_dependencies.3,https://github.com/rowboatlabs/rowboat/blob/HEAD/apps/x/packages/core/package.json
+startup,rowboatlabs.com,oss_dependencies.4,https://github.com/rowboatlabs/rowboat/blob/HEAD/apps/x/packages/core/package.json
+startup,rowboatlabs.com,oss_dependencies.5,https://github.com/rowboatlabs/rowboat/blob/HEAD/apps/x/packages/core/package.json
+startup,rowboatlabs.com,oss_dependencies.6,https://github.com/rowboatlabs/rowboat/blob/HEAD/apps/x/packages/core/package.json
+startup,rowboatlabs.com,oss_dependencies.7,https://github.com/rowboatlabs/rowboat/blob/HEAD/apps/x/packages/core/package.json
+startup,rowboatlabs.com,oss_dependencies.8,https://github.com/rowboatlabs/rowboat/blob/HEAD/apps/x/packages/core/package.json
+startup,rowboatlabs.com,oss_dependencies.9,https://github.com/rowboatlabs/rowboat/blob/HEAD/apps/x/packages/core/package.json
+startup,rowboatlabs.com,recent_signal,https://www.ycombinator.com/launches/Rma-rowboat-your-ai-coworker-with-memory
+startup,rowboatlabs.com,recent_signal_url,https://www.ycombinator.com/launches/Rma-rowboat-your-ai-coworker-with-memory
+startup,rowboatlabs.com,recent_signal_date,https://www.ycombinator.com/launches/Rma-rowboat-your-ai-coworker-with-memory
+startup,rowboatlabs.com,github_org,https://github.com/rowboatlabs
+startup,cardboard.ai,name,https://www.ycombinator.com/companies/cardboard
+startup,cardboard.ai,website,https://www.ycombinator.com/companies/cardboard
+startup,cardboard.ai,one_liner,https://www.ycombinator.com/companies/cardboard
+startup,cardboard.ai,description,https://www.ycombinator.com/companies/cardboard
+startup,cardboard.ai,sector,https://www.ycombinator.com/companies/cardboard
+startup,cardboard.ai,city,https://www.ycombinator.com/companies/cardboard
+startup,cardboard.ai,team_size_band,https://www.ycombinator.com/companies/cardboard
+startup,cardboard.ai,founded_year,https://www.ycombinator.com/companies/cardboard
+startup,cardboard.ai,tech_tags.0,https://www.ycombinator.com/companies/cardboard/jobs/O0iuUEB-backend-engineer
+startup,cardboard.ai,tech_tags.1,https://www.ycombinator.com/companies/cardboard/jobs/O0iuUEB-backend-engineer
+startup,cardboard.ai,tech_tags.2,https://www.ycombinator.com/companies/cardboard/jobs/O0iuUEB-backend-engineer
+startup,cardboard.ai,tech_tags.3,https://www.ycombinator.com/companies/cardboard/jobs/O0iuUEB-backend-engineer
+startup,cardboard.ai,recent_signal,https://www.ycombinator.com/launches/PM3-cardboard-agentic-video-editor
+startup,cardboard.ai,recent_signal_url,https://www.ycombinator.com/launches/PM3-cardboard-agentic-video-editor
+startup,cardboard.ai,recent_signal_date,https://www.ycombinator.com/launches/PM3-cardboard-agentic-video-editor
+startup,cardboard.ai,careers_url,https://www.ycombinator.com/companies/cardboard/jobs
+startup,adalat.ai,name,https://www.ycombinator.com/companies/adalat-ai
+startup,adalat.ai,website,https://www.ycombinator.com/companies/adalat-ai
+startup,adalat.ai,one_liner,https://www.ycombinator.com/companies/adalat-ai
+startup,adalat.ai,description,https://www.ycombinator.com/companies/adalat-ai
+startup,adalat.ai,sector,https://www.ycombinator.com/companies/adalat-ai
+startup,adalat.ai,city,https://www.ycombinator.com/companies/adalat-ai
+startup,adalat.ai,remote_ok,https://www.ycombinator.com/companies/adalat-ai/jobs
+startup,adalat.ai,team_size_band,https://www.ycombinator.com/companies/adalat-ai
+startup,adalat.ai,founded_year,https://www.ycombinator.com/companies/adalat-ai
+startup,adalat.ai,tech_tags.0,https://www.ycombinator.com/companies/adalat-ai/jobs/oFp8wr3-full-stack-engineer
+startup,adalat.ai,tech_tags.1,https://www.ycombinator.com/companies/adalat-ai/jobs/oFp8wr3-full-stack-engineer
+startup,adalat.ai,tech_tags.2,https://www.ycombinator.com/companies/adalat-ai/jobs/oFp8wr3-full-stack-engineer
+startup,adalat.ai,tech_tags.3,https://www.ycombinator.com/companies/adalat-ai/jobs/oFp8wr3-full-stack-engineer
+startup,adalat.ai,tech_tags.4,https://www.ycombinator.com/companies/adalat-ai/jobs/oFp8wr3-full-stack-engineer
+startup,adalat.ai,tech_tags.5,https://www.ycombinator.com/companies/adalat-ai/jobs/oFp8wr3-full-stack-engineer
+startup,adalat.ai,tech_tags.6,https://www.ycombinator.com/companies/adalat-ai/jobs/9hDOHAz-ml-engineer-product
+startup,adalat.ai,tech_tags.7,https://www.ycombinator.com/companies/adalat-ai/jobs/9hDOHAz-ml-engineer-product
+startup,adalat.ai,recent_signal,https://www.ycombinator.com/launches/Yet-adalat-ai-timely-justice-for-all
+startup,adalat.ai,recent_signal_url,https://www.ycombinator.com/launches/Yet-adalat-ai-timely-justice-for-all
+startup,adalat.ai,recent_signal_date,https://www.ycombinator.com/launches/Yet-adalat-ai-timely-justice-for-all
+startup,adalat.ai,careers_url,https://www.ycombinator.com/companies/adalat-ai/jobs
+startup,infinityapp.in,name,https://www.ycombinator.com/companies/infinity
+startup,infinityapp.in,website,https://www.ycombinator.com/companies/infinity
+startup,infinityapp.in,one_liner,https://www.ycombinator.com/companies/infinity
+startup,infinityapp.in,description,https://www.ycombinator.com/companies/infinity
+startup,infinityapp.in,sector,https://www.ycombinator.com/companies/infinity
+startup,infinityapp.in,city,https://www.ycombinator.com/companies/infinity
+startup,infinityapp.in,team_size_band,https://www.ycombinator.com/companies/infinity
+startup,infinityapp.in,founded_year,https://www.ycombinator.com/companies/infinity
+startup,infinityapp.in,tech_tags.0,https://www.ycombinator.com/companies/infinity/jobs/OFwxm4z-software-engineer-backend
+startup,infinityapp.in,tech_tags.1,https://www.ycombinator.com/companies/infinity/jobs/OFwxm4z-software-engineer-backend
+startup,infinityapp.in,tech_tags.2,https://www.ycombinator.com/companies/infinity/jobs/OFwxm4z-software-engineer-backend
+startup,infinityapp.in,tech_tags.3,https://www.ycombinator.com/companies/infinity/jobs/OFwxm4z-software-engineer-backend
+startup,infinityapp.in,tech_tags.4,https://www.ycombinator.com/companies/infinity/jobs/OFwxm4z-software-engineer-backend
+startup,infinityapp.in,tech_tags.5,https://www.ycombinator.com/companies/infinity/jobs/OFwxm4z-software-engineer-backend
+startup,infinityapp.in,careers_url,https://www.ycombinator.com/companies/infinity/jobs
+startup,superkalam.com,name,https://www.ycombinator.com/companies/superkalam
+startup,superkalam.com,website,https://www.ycombinator.com/companies/superkalam
+startup,superkalam.com,one_liner,https://www.ycombinator.com/companies/superkalam
+startup,superkalam.com,description,https://www.ycombinator.com/companies/superkalam
+startup,superkalam.com,sector,https://www.ycombinator.com/companies/superkalam
+startup,superkalam.com,city,https://www.ycombinator.com/companies/superkalam
+startup,superkalam.com,team_size_band,https://www.ycombinator.com/companies/superkalam
+startup,superkalam.com,founded_year,https://www.ycombinator.com/companies/superkalam
+startup,superkalam.com,tech_tags.0,https://www.ycombinator.com/companies/superkalam/jobs/2gkQmXq-mobile-engineer-react-native-fullstack
+startup,superkalam.com,tech_tags.1,https://www.ycombinator.com/companies/superkalam/jobs/2gkQmXq-mobile-engineer-react-native-fullstack
+startup,superkalam.com,tech_tags.2,https://www.ycombinator.com/companies/superkalam/jobs/2gkQmXq-mobile-engineer-react-native-fullstack
+startup,superkalam.com,tech_tags.3,https://www.ycombinator.com/companies/superkalam/jobs/2gkQmXq-mobile-engineer-react-native-fullstack
+startup,superkalam.com,careers_url,https://www.ycombinator.com/companies/superkalam/jobs
+startup,primevault.com,name,https://www.ycombinator.com/companies/primevault
+startup,primevault.com,website,https://www.ycombinator.com/companies/primevault
+startup,primevault.com,one_liner,https://www.ycombinator.com/companies/primevault
+startup,primevault.com,description,https://www.ycombinator.com/companies/primevault
+startup,primevault.com,sector,https://www.ycombinator.com/companies/primevault
+startup,primevault.com,city,https://www.ycombinator.com/companies/primevault
+startup,primevault.com,remote_ok,https://www.ycombinator.com/companies/primevault/jobs
+startup,primevault.com,team_size_band,https://www.ycombinator.com/companies/primevault
+startup,primevault.com,founded_year,https://www.ycombinator.com/companies/primevault
+startup,primevault.com,tech_tags.0,https://www.ycombinator.com/companies/primevault/jobs/zH4amoV-full-time-backend-engineer
+startup,primevault.com,tech_tags.1,https://www.ycombinator.com/companies/primevault/jobs/zH4amoV-full-time-backend-engineer
+startup,primevault.com,careers_url,https://www.ycombinator.com/companies/primevault/jobs
+startup,gosats.io,name,https://www.ycombinator.com/companies/gosats
+startup,gosats.io,website,https://www.ycombinator.com/companies/gosats
+startup,gosats.io,one_liner,https://www.ycombinator.com/companies/gosats
+startup,gosats.io,description,https://www.ycombinator.com/companies/gosats
+startup,gosats.io,sector,https://www.ycombinator.com/companies/gosats
+startup,gosats.io,city,https://www.ycombinator.com/companies/gosats
+startup,gosats.io,team_size_band,https://www.ycombinator.com/companies/gosats
+startup,gosats.io,founded_year,https://www.ycombinator.com/companies/gosats
+startup,gosats.io,stage,https://yourstory.com/2026/04/funding-gosats-5m-series-a-round-konvoy
+startup,gosats.io,tech_tags.0,https://www.ycombinator.com/companies/gosats/jobs/aXAUAOB-senior-software-engineer-full-stack
+startup,gosats.io,tech_tags.1,https://www.ycombinator.com/companies/gosats/jobs/aXAUAOB-senior-software-engineer-full-stack
+startup,gosats.io,tech_tags.2,https://www.ycombinator.com/companies/gosats/jobs/aXAUAOB-senior-software-engineer-full-stack
+startup,gosats.io,tech_tags.3,https://www.ycombinator.com/companies/gosats/jobs/aXAUAOB-senior-software-engineer-full-stack
+startup,gosats.io,tech_tags.4,https://www.ycombinator.com/companies/gosats/jobs/E7MCpgX-backend-engineer-sde-2
+startup,gosats.io,recent_signal,https://yourstory.com/2026/04/funding-gosats-5m-series-a-round-konvoy
+startup,gosats.io,recent_signal_url,https://yourstory.com/2026/04/funding-gosats-5m-series-a-round-konvoy
+startup,gosats.io,recent_signal_date,https://yourstory.com/2026/04/funding-gosats-5m-series-a-round-konvoy
+startup,gosats.io,careers_url,https://www.ycombinator.com/companies/gosats/jobs
+startup,coulomb.ai,name,https://www.ycombinator.com/companies/coulomb-ai
+startup,coulomb.ai,website,https://www.ycombinator.com/companies/coulomb-ai
+startup,coulomb.ai,one_liner,https://www.ycombinator.com/companies/coulomb-ai
+startup,coulomb.ai,description,https://www.ycombinator.com/companies/coulomb-ai
+startup,coulomb.ai,sector,https://www.ycombinator.com/companies/coulomb-ai
+startup,coulomb.ai,city,https://www.ycombinator.com/companies/coulomb-ai
+startup,coulomb.ai,team_size_band,https://www.ycombinator.com/companies/coulomb-ai
+startup,coulomb.ai,founded_year,https://www.ycombinator.com/companies/coulomb-ai
+startup,coulomb.ai,tech_tags.0,https://www.ycombinator.com/companies/coulomb-ai/jobs/exGBsfr-senior-frontend-developer
+startup,coulomb.ai,tech_tags.1,https://www.ycombinator.com/companies/coulomb-ai/jobs/exGBsfr-senior-frontend-developer
+startup,coulomb.ai,tech_tags.2,https://www.ycombinator.com/companies/coulomb-ai/jobs/exGBsfr-senior-frontend-developer
+startup,coulomb.ai,tech_tags.3,https://www.ycombinator.com/companies/coulomb-ai/jobs/uIDNDlU-senior-backend-engineer
+startup,coulomb.ai,tech_tags.4,https://www.ycombinator.com/companies/coulomb-ai/jobs/uIDNDlU-senior-backend-engineer
+startup,coulomb.ai,tech_tags.5,https://www.ycombinator.com/companies/coulomb-ai/jobs/uIDNDlU-senior-backend-engineer
+startup,coulomb.ai,tech_tags.6,https://www.ycombinator.com/companies/coulomb-ai/jobs/uIDNDlU-senior-backend-engineer
+startup,coulomb.ai,careers_url,https://www.ycombinator.com/companies/coulomb-ai/jobs
+startup,frekil.com,name,https://www.ycombinator.com/companies/frekil
+startup,frekil.com,website,https://www.ycombinator.com/companies/frekil
+startup,frekil.com,one_liner,https://www.ycombinator.com/companies/frekil
+startup,frekil.com,description,https://www.ycombinator.com/companies/frekil
+startup,frekil.com,sector,https://www.ycombinator.com/companies/frekil
+startup,frekil.com,city,https://www.ycombinator.com/companies/frekil
+startup,frekil.com,team_size_band,https://www.ycombinator.com/companies/frekil
+startup,frekil.com,founded_year,https://www.ycombinator.com/companies/frekil
+startup,reclaimprotocol.org,name,https://www.ycombinator.com/companies/reclaim-protocol
+startup,reclaimprotocol.org,website,https://www.ycombinator.com/companies/reclaim-protocol
+startup,reclaimprotocol.org,one_liner,https://www.ycombinator.com/companies/reclaim-protocol
+startup,reclaimprotocol.org,description,https://www.ycombinator.com/companies/reclaim-protocol
+startup,reclaimprotocol.org,sector,https://www.ycombinator.com/companies/reclaim-protocol
+startup,reclaimprotocol.org,city,https://www.ycombinator.com/companies/reclaim-protocol
+startup,reclaimprotocol.org,team_size_band,https://www.ycombinator.com/companies/reclaim-protocol
+startup,reclaimprotocol.org,founded_year,https://www.ycombinator.com/companies/reclaim-protocol
+startup,reclaimprotocol.org,tech_tags.0,https://github.com/reclaimprotocol
+startup,reclaimprotocol.org,tech_tags.1,https://github.com/reclaimprotocol
+startup,reclaimprotocol.org,tech_tags.2,https://github.com/reclaimprotocol
+startup,reclaimprotocol.org,tech_tags.3,https://github.com/reclaimprotocol
+startup,reclaimprotocol.org,tech_tags.4,https://github.com/reclaimprotocol
+startup,reclaimprotocol.org,github_org,https://github.com/reclaimprotocol
+startup,waybill.to,name,https://www.ycombinator.com/companies/waybill
+startup,waybill.to,website,https://www.ycombinator.com/companies/waybill
+startup,waybill.to,one_liner,https://www.ycombinator.com/companies/waybill
+startup,waybill.to,description,https://www.ycombinator.com/companies/waybill
+startup,waybill.to,sector,https://www.ycombinator.com/companies/waybill
+startup,waybill.to,city,https://www.ycombinator.com/companies/waybill
+startup,waybill.to,team_size_band,https://www.ycombinator.com/companies/waybill
+startup,waybill.to,founded_year,https://www.ycombinator.com/companies/waybill
+startup,waybill.to,recent_signal,https://www.ycombinator.com/launches/Sxe-waybill-procurement-autopilot-for-hardware-teams
+startup,waybill.to,recent_signal_url,https://www.ycombinator.com/launches/Sxe-waybill-procurement-autopilot-for-hardware-teams
+startup,waybill.to,recent_signal_date,https://www.ycombinator.com/launches/Sxe-waybill-procurement-autopilot-for-hardware-teams
+startup,optifye.ai,name,https://www.ycombinator.com/companies/optifye-ai
+startup,optifye.ai,website,https://www.ycombinator.com/companies/optifye-ai
+startup,optifye.ai,one_liner,https://www.ycombinator.com/companies/optifye-ai
+startup,optifye.ai,description,https://www.ycombinator.com/companies/optifye-ai
+startup,optifye.ai,sector,https://www.ycombinator.com/companies/optifye-ai
+startup,optifye.ai,city,https://www.ycombinator.com/companies/optifye-ai
+startup,optifye.ai,team_size_band,https://www.ycombinator.com/companies/optifye-ai
+startup,optifye.ai,founded_year,https://www.ycombinator.com/companies/optifye-ai
+startup,optifye.ai,tech_tags.0,https://www.ycombinator.com/companies/optifye-ai/jobs/sDfGXkK-founding-engineer
+startup,optifye.ai,careers_url,https://www.ycombinator.com/companies/optifye-ai/jobs
+startup,surebright.com,name,https://www.ycombinator.com/companies/surebright
+startup,surebright.com,website,https://www.ycombinator.com/companies/surebright
+startup,surebright.com,one_liner,https://www.ycombinator.com/companies/surebright
+startup,surebright.com,description,https://www.ycombinator.com/companies/surebright
+startup,surebright.com,sector,https://www.ycombinator.com/companies/surebright
+startup,surebright.com,city,https://www.ycombinator.com/companies/surebright
+startup,surebright.com,team_size_band,https://www.ycombinator.com/companies/surebright
+startup,surebright.com,founded_year,https://www.ycombinator.com/companies/surebright
+startup,surebright.com,careers_url,https://www.ycombinator.com/companies/surebright/jobs
+startup,infer.so,name,https://www.ycombinator.com/companies/infer
+startup,infer.so,website,https://www.ycombinator.com/companies/infer
+startup,infer.so,one_liner,https://www.ycombinator.com/companies/infer
+startup,infer.so,description,https://www.ycombinator.com/companies/infer
+startup,infer.so,sector,https://www.ycombinator.com/companies/infer
+startup,infer.so,city,https://www.ycombinator.com/companies/infer
+startup,infer.so,team_size_band,https://www.ycombinator.com/companies/infer
+startup,infer.so,founded_year,https://www.ycombinator.com/companies/infer
+startup,infer.so,tech_tags.0,https://www.ycombinator.com/companies/infer/jobs/lqHNyyH-senior-backend-engineer
+startup,infer.so,tech_tags.1,https://www.ycombinator.com/companies/infer/jobs/lqHNyyH-senior-backend-engineer
+startup,infer.so,tech_tags.2,https://www.ycombinator.com/companies/infer/jobs/lqHNyyH-senior-backend-engineer
+startup,infer.so,careers_url,https://www.ycombinator.com/companies/infer/jobs
+startup,inferedge.com,name,https://www.ycombinator.com/companies/inferedge
+startup,inferedge.com,website,https://www.ycombinator.com/companies/inferedge
+startup,inferedge.com,one_liner,https://www.ycombinator.com/companies/inferedge
+startup,inferedge.com,description,https://www.ycombinator.com/companies/inferedge
+startup,inferedge.com,sector,https://www.ycombinator.com/companies/inferedge
+startup,inferedge.com,team_size_band,https://www.ycombinator.com/companies/inferedge
+startup,inferedge.com,founded_year,https://www.ycombinator.com/companies/inferedge
+startup,inferedge.com,tech_tags.0,https://www.ycombinator.com/companies/inferedge/jobs/cnf3ckF-software-engineer-ai-platform
+startup,inferedge.com,tech_tags.1,https://www.ycombinator.com/companies/inferedge/jobs/cnf3ckF-software-engineer-ai-platform
+startup,inferedge.com,tech_tags.2,https://www.ycombinator.com/companies/inferedge/jobs/cnf3ckF-software-engineer-ai-platform
+startup,inferedge.com,tech_tags.3,https://www.ycombinator.com/companies/inferedge/jobs/cnf3ckF-software-engineer-ai-platform
+startup,inferedge.com,tech_tags.4,https://www.ycombinator.com/companies/inferedge/jobs/cnf3ckF-software-engineer-ai-platform
+startup,inferedge.com,careers_url,https://www.ycombinator.com/companies/inferedge/jobs
+startup,inferedge.com,github_org,https://github.com/inferedge-ai
+startup,fieldproxy.ai,name,https://www.ycombinator.com/companies/fieldproxy
+startup,fieldproxy.ai,website,https://www.ycombinator.com/companies/fieldproxy
+startup,fieldproxy.ai,one_liner,https://www.ycombinator.com/companies/fieldproxy
+startup,fieldproxy.ai,description,https://www.ycombinator.com/companies/fieldproxy
+startup,fieldproxy.ai,sector,https://www.ycombinator.com/companies/fieldproxy
+startup,fieldproxy.ai,city,https://www.ycombinator.com/companies/fieldproxy
+startup,fieldproxy.ai,team_size_band,https://www.ycombinator.com/companies/fieldproxy
+startup,fieldproxy.ai,founded_year,https://www.ycombinator.com/companies/fieldproxy
+startup,fieldproxy.ai,tech_tags.0,https://github.com/Fieldproxy
+startup,fieldproxy.ai,github_org,https://github.com/Fieldproxy
+startup,getcore.me,name,https://www.ycombinator.com/companies/heysol
+startup,getcore.me,website,https://www.ycombinator.com/companies/heysol
+startup,getcore.me,one_liner,https://www.ycombinator.com/companies/heysol
+startup,getcore.me,description,https://www.ycombinator.com/companies/heysol
+startup,getcore.me,sector,https://www.ycombinator.com/companies/heysol
+startup,getcore.me,city,https://www.ycombinator.com/companies/heysol
+startup,getcore.me,team_size_band,https://www.ycombinator.com/companies/heysol
+startup,getcore.me,founded_year,https://www.ycombinator.com/companies/heysol
+startup,getcore.me,tech_tags.0,https://github.com/RedPlanetHQ
+startup,getcore.me,tech_tags.1,https://github.com/RedPlanetHQ/core/blob/HEAD/apps/webapp/package.json
+startup,getcore.me,oss_dependencies.0,https://github.com/RedPlanetHQ/core/blob/HEAD/apps/webapp/package.json
+startup,getcore.me,oss_dependencies.1,https://github.com/RedPlanetHQ/core/blob/HEAD/apps/webapp/package.json
+startup,getcore.me,oss_dependencies.2,https://github.com/RedPlanetHQ/core/blob/HEAD/apps/webapp/package.json
+startup,getcore.me,oss_dependencies.3,https://github.com/RedPlanetHQ/core/blob/HEAD/apps/webapp/package.json
+startup,getcore.me,oss_dependencies.4,https://github.com/RedPlanetHQ/core/blob/HEAD/apps/webapp/package.json
+startup,getcore.me,oss_dependencies.5,https://github.com/RedPlanetHQ/core/blob/HEAD/apps/webapp/package.json
+startup,getcore.me,oss_dependencies.6,https://github.com/RedPlanetHQ/core/blob/HEAD/apps/webapp/package.json
+startup,getcore.me,oss_dependencies.7,https://github.com/RedPlanetHQ/core/blob/HEAD/apps/webapp/package.json
+startup,getcore.me,github_org,https://github.com/RedPlanetHQ
+startup,landeed.com,name,https://www.ycombinator.com/companies/landeed
+startup,landeed.com,website,https://www.ycombinator.com/companies/landeed
+startup,landeed.com,one_liner,https://www.ycombinator.com/companies/landeed
+startup,landeed.com,description,https://www.ycombinator.com/companies/landeed
+startup,landeed.com,sector,https://www.ycombinator.com/companies/landeed
+startup,landeed.com,city,https://www.ycombinator.com/companies/landeed
+startup,landeed.com,team_size_band,https://www.ycombinator.com/companies/landeed
+startup,landeed.com,founded_year,https://www.ycombinator.com/companies/landeed
+startup,landeed.com,recent_signal,https://www.ycombinator.com/launches/Q4L-terra-turning-indian-property-from-a-who-you-know-market-into-a-what-you-know-market
+startup,landeed.com,recent_signal_url,https://www.ycombinator.com/launches/Q4L-terra-turning-indian-property-from-a-who-you-know-market-into-a-what-you-know-market
+startup,landeed.com,recent_signal_date,https://www.ycombinator.com/launches/Q4L-terra-turning-indian-property-from-a-who-you-know-market-into-a-what-you-know-market
+startup,landeed.com,careers_url,https://www.ycombinator.com/companies/landeed/jobs
+startup,clueso.io,name,https://www.ycombinator.com/companies/clueso
+startup,clueso.io,website,https://www.ycombinator.com/companies/clueso
+startup,clueso.io,one_liner,https://www.ycombinator.com/companies/clueso
+startup,clueso.io,description,https://www.ycombinator.com/companies/clueso
+startup,clueso.io,sector,https://www.ycombinator.com/companies/clueso
+startup,clueso.io,city,https://www.ycombinator.com/companies/clueso
+startup,clueso.io,team_size_band,https://www.ycombinator.com/companies/clueso
+startup,clueso.io,founded_year,https://www.ycombinator.com/companies/clueso
+startup,clueso.io,stage,https://siliconangle.com/2026/10/13/business-video-automation-startup-clueso-raises-10m-to-kill-off-manual-production-processes/
+startup,clueso.io,recent_signal,https://siliconangle.com/2026/10/13/business-video-automation-startup-clueso-raises-10m-to-kill-off-manual-production-processes/
+startup,clueso.io,recent_signal_url,https://siliconangle.com/2026/10/13/business-video-automation-startup-clueso-raises-10m-to-kill-off-manual-production-processes/
+startup,clueso.io,recent_signal_date,https://siliconangle.com/2026/10/13/business-video-automation-startup-clueso-raises-10m-to-kill-off-manual-production-processes/
+startup,fluxauto.ai,name,https://www.ycombinator.com/companies/flux-auto
+startup,fluxauto.ai,website,https://www.ycombinator.com/companies/flux-auto
+startup,fluxauto.ai,one_liner,https://www.ycombinator.com/companies/flux-auto
+startup,fluxauto.ai,description,https://www.ycombinator.com/companies/flux-auto
+startup,fluxauto.ai,sector,https://www.ycombinator.com/companies/flux-auto
+startup,fluxauto.ai,city,https://www.ycombinator.com/companies/flux-auto
+startup,fluxauto.ai,team_size_band,https://www.ycombinator.com/companies/flux-auto
+startup,fluxauto.ai,founded_year,https://www.ycombinator.com/companies/flux-auto
+startup,algotest.in,name,https://www.ycombinator.com/companies/algotest
+startup,algotest.in,website,https://www.ycombinator.com/companies/algotest
+startup,algotest.in,one_liner,https://www.ycombinator.com/companies/algotest
+startup,algotest.in,description,https://www.ycombinator.com/companies/algotest
+startup,algotest.in,sector,https://www.ycombinator.com/companies/algotest
+startup,algotest.in,city,https://www.ycombinator.com/companies/algotest
+startup,algotest.in,team_size_band,https://www.ycombinator.com/companies/algotest
+startup,algotest.in,founded_year,https://www.ycombinator.com/companies/algotest
+startup,coupl.money,name,https://www.ycombinator.com/companies/coupl
+startup,coupl.money,website,https://www.ycombinator.com/companies/coupl
+startup,coupl.money,one_liner,https://www.ycombinator.com/companies/coupl
+startup,coupl.money,description,https://www.ycombinator.com/companies/coupl
+startup,coupl.money,sector,https://www.ycombinator.com/companies/coupl
+startup,coupl.money,city,https://www.ycombinator.com/companies/coupl
+startup,coupl.money,team_size_band,https://www.ycombinator.com/companies/coupl
+startup,coupl.money,founded_year,https://www.ycombinator.com/companies/coupl
+startup,h2loop.ai,name,https://h2loop.ai
+startup,h2loop.ai,website,https://h2loop.ai
+startup,h2loop.ai,one_liner,https://h2loop.ai
+startup,h2loop.ai,description,https://h2loop.ai
+startup,h2loop.ai,sector,https://h2loop.ai
+startup,h2loop.ai,city,https://www.businesstoday.in/technology/story/ai-startup-h2loop-raises-2-million-funding-led-by-speciale-invest-3one4-capital-524375-2026-04-07
+startup,h2loop.ai,stage,https://www.businesstoday.in/technology/story/ai-startup-h2loop-raises-2-million-funding-led-by-speciale-invest-3one4-capital-524375-2026-04-07
+startup,h2loop.ai,recent_signal,https://www.businesstoday.in/technology/story/ai-startup-h2loop-raises-2-million-funding-led-by-speciale-invest-3one4-capital-524375-2026-04-07
+startup,h2loop.ai,recent_signal_url,https://www.businesstoday.in/technology/story/ai-startup-h2loop-raises-2-million-funding-led-by-speciale-invest-3one4-capital-524375-2026-04-07
+startup,h2loop.ai,recent_signal_date,https://www.businesstoday.in/technology/story/ai-startup-h2loop-raises-2-million-funding-led-by-speciale-invest-3one4-capital-524375-2026-04-07
+startup,h2loop.ai,careers_url,https://h2loop.ai/careers
+startup,reo.dev,name,https://www.reo.dev
+startup,reo.dev,website,https://www.reo.dev
+startup,reo.dev,one_liner,https://www.reo.dev
+startup,reo.dev,description,https://www.reo.dev
+startup,reo.dev,sector,https://www.reo.dev
+startup,reo.dev,city,https://yourstory.com/2026/07/reodev-raises-113-million-series-a-elevation-capital
+startup,reo.dev,stage,https://yourstory.com/2026/07/reodev-raises-113-million-series-a-elevation-capital
+startup,reo.dev,recent_signal,https://yourstory.com/2026/07/reodev-raises-113-million-series-a-elevation-capital
+startup,reo.dev,recent_signal_url,https://yourstory.com/2026/07/reodev-raises-113-million-series-a-elevation-capital
+startup,reo.dev,recent_signal_date,https://yourstory.com/2026/07/reodev-raises-113-million-series-a-elevation-capital
+startup,reo.dev,careers_url,https://www.reo.dev/careers
+startup,getcone.io,name,https://www.ycombinator.com/companies/cone
+startup,getcone.io,website,https://www.ycombinator.com/companies/cone
+startup,getcone.io,one_liner,https://www.ycombinator.com/companies/cone
+startup,getcone.io,description,https://www.ycombinator.com/companies/cone
+startup,getcone.io,sector,https://www.ycombinator.com/companies/cone
+startup,getcone.io,city,https://www.ycombinator.com/companies/cone
+startup,getcone.io,team_size_band,https://www.ycombinator.com/companies/cone
+startup,getcone.io,founded_year,https://www.ycombinator.com/companies/cone
+startup,paasa.com,name,https://www.ycombinator.com/companies/paasa
+startup,paasa.com,website,https://www.ycombinator.com/companies/paasa
+startup,paasa.com,one_liner,https://www.ycombinator.com/companies/paasa
+startup,paasa.com,description,https://www.ycombinator.com/companies/paasa
+startup,paasa.com,sector,https://www.ycombinator.com/companies/paasa
+startup,paasa.com,city,https://www.ycombinator.com/companies/paasa
+startup,paasa.com,team_size_band,https://www.ycombinator.com/companies/paasa
+startup,paasa.com,founded_year,https://www.ycombinator.com/companies/paasa
+startup,soket.ai,name,https://soket.ai
+startup,soket.ai,website,https://soket.ai
+startup,soket.ai,one_liner,https://soket.ai
+startup,soket.ai,description,https://soket.ai
+startup,soket.ai,sector,https://soket.ai
+startup,soket.ai,city,https://soket.ai
+startup,soket.ai,stage,https://yourstory.com/2026/12/soketai-raises-27-million-seed-round-govt-india-ai-mission
+startup,soket.ai,tech_tags.0,https://github.com/soketlabs
+startup,soket.ai,tech_tags.1,https://github.com/soketlabs
+startup,soket.ai,tech_tags.2,https://github.com/soketlabs
+startup,soket.ai,recent_signal,https://yourstory.com/2026/12/soketai-raises-27-million-seed-round-govt-india-ai-mission
+startup,soket.ai,recent_signal_url,https://yourstory.com/2026/12/soketai-raises-27-million-seed-round-govt-india-ai-mission
+startup,soket.ai,recent_signal_date,https://yourstory.com/2026/12/soketai-raises-27-million-seed-round-govt-india-ai-mission
+startup,soket.ai,careers_url,https://soket.ai/careers/jobs
+startup,soket.ai,github_org,https://github.com/soketlabs
+founder,soket.ai#Abhishek Upperwal,full_name,https://cypher.analyticsindiamag.com/speakers/abhishek-upperwal
+founder,soket.ai#Abhishek Upperwal,role,https://cypher.analyticsindiamag.com/speakers/abhishek-upperwal
+founder,soket.ai#Abhishek Upperwal,education.0,https://cypher.analyticsindiamag.com/speakers/abhishek-upperwal
+founder,soket.ai#Mayank Singh,full_name,https://yourstory.com/2026/12/soketai-raises-27-million-seed-round-govt-india-ai-mission
+founder,soket.ai#Mayank Singh,role,https://yourstory.com/2026/12/soketai-raises-27-million-seed-round-govt-india-ai-mission
+startup,latentforce.ai,name,https://www.latentforce.ai
+startup,latentforce.ai,website,https://www.latentforce.ai
+startup,latentforce.ai,description,https://www.latentforce.ai
+startup,latentforce.ai,sector,https://www.latentforce.ai
+startup,latentforce.ai,city,https://builtin.com/articles/latentforce-raises-1m-seed-round-20251219
+startup,latentforce.ai,tech_tags.0,https://github.com/LatentForce-ai
+startup,latentforce.ai,careers_url,https://www.latentforce.ai/careers
+startup,latentforce.ai,github_org,https://github.com/LatentForce-ai
+founder,latentforce.ai#Aravind Jayendran,full_name,https://builtin.com/articles/latentforce-raises-1m-seed-round-20251219
+founder,latentforce.ai#Aravind Jayendran,role,https://builtin.com/articles/latentforce-raises-1m-seed-round-20251219
+startup,runable.com,name,https://runable.com
+startup,runable.com,website,https://runable.com
+startup,runable.com,one_liner,https://runable.com
+startup,runable.com,description,https://runable.com
+startup,runable.com,sector,https://runable.com
+startup,runable.com,city,https://yourstory.com/2026/08/ai-agent-startup-runable-raises-21-million-in-series-a
+startup,runable.com,founded_year,https://yourstory.com/2026/08/ai-agent-startup-runable-raises-21-million-in-series-a
+startup,runable.com,stage,https://yourstory.com/2026/08/ai-agent-startup-runable-raises-21-million-in-series-a
+startup,runable.com,recent_signal,https://yourstory.com/2026/08/ai-agent-startup-runable-raises-21-million-in-series-a
+startup,runable.com,recent_signal_url,https://yourstory.com/2026/08/ai-agent-startup-runable-raises-21-million-in-series-a
+startup,runable.com,recent_signal_date,https://yourstory.com/2026/08/ai-agent-startup-runable-raises-21-million-in-series-a
+founder,runable.com#Umesh Kumar,full_name,https://yourstory.com/2026/08/ai-agent-startup-runable-raises-21-million-in-series-a
+founder,runable.com#Umesh Kumar,role,https://yourstory.com/2026/08/ai-agent-startup-runable-raises-21-million-in-series-a
+founder,runable.com#Saksham Sarda,full_name,https://yourstory.com/2026/08/ai-agent-startup-runable-raises-21-million-in-series-a
+founder,runable.com#Saksham Sarda,role,https://yourstory.com/2026/08/ai-agent-startup-runable-raises-21-million-in-series-a
+startup,justswish.in,name,https://justswish.in
+startup,justswish.in,website,https://justswish.in
+startup,justswish.in,one_liner,https://justswish.in
+startup,justswish.in,description,https://justswish.in
+startup,justswish.in,sector,https://justswish.in
+startup,justswish.in,city,https://techcrunch.com/2026/03/23/bengaluru-food-startup-swish-raises-38m-in-its-third-round-in-18-months/
+startup,justswish.in,founded_year,https://justswish.in
+startup,justswish.in,stage,https://techcrunch.com/2026/03/23/bengaluru-food-startup-swish-raises-38m-in-its-third-round-in-18-months/
+startup,justswish.in,recent_signal,https://inc42.com/buzz/swish-raises-24-mn-to-expand-quick-food-delivery-network/
+startup,justswish.in,recent_signal_url,https://inc42.com/buzz/swish-raises-24-mn-to-expand-quick-food-delivery-network/
+startup,justswish.in,recent_signal_date,https://inc42.com/buzz/swish-raises-24-mn-to-expand-quick-food-delivery-network/
+founder,justswish.in#Aniket Shah,full_name,https://techcrunch.com/2026/03/23/bengaluru-food-startup-swish-raises-38m-in-its-third-round-in-18-months/
+founder,justswish.in#Aniket Shah,role,https://techcrunch.com/2026/03/23/bengaluru-food-startup-swish-raises-38m-in-its-third-round-in-18-months/
+founder,justswish.in#Ujjwal Sukheja,full_name,https://inc42.com/buzz/swish-raises-24-mn-to-expand-quick-food-delivery-network/
+founder,justswish.in#Ujjwal Sukheja,role,https://inc42.com/buzz/swish-raises-24-mn-to-expand-quick-food-delivery-network/
+startup,appsmith.com,name,https://www.appsmith.com
+startup,appsmith.com,website,https://www.appsmith.com
+startup,appsmith.com,one_liner,https://www.appsmith.com
+startup,appsmith.com,description,https://www.appsmith.com
+startup,appsmith.com,sector,https://www.appsmith.com
+startup,appsmith.com,remote_ok,https://www.appsmith.com/team
+startup,appsmith.com,tech_tags.0,https://github.com/appsmithorg
+startup,appsmith.com,tech_tags.1,https://github.com/appsmithorg
+startup,appsmith.com,tech_tags.2,https://github.com/appsmithorg
+startup,appsmith.com,careers_url,https://www.appsmith.com/careers
+startup,appsmith.com,github_org,https://github.com/appsmithorg
+founder,appsmith.com#Abhishek Nayak,full_name,https://www.appsmith.com/team
+founder,appsmith.com#Abhishek Nayak,role,https://www.appsmith.com/team
+founder,appsmith.com#Arpit Mohan,full_name,https://www.appsmith.com/team
+founder,appsmith.com#Arpit Mohan,role,https://www.appsmith.com/team
+startup,sarvam.ai,name,https://www.sarvam.ai
+startup,sarvam.ai,website,https://www.sarvam.ai
+startup,sarvam.ai,one_liner,https://www.sarvam.ai
+startup,sarvam.ai,description,https://www.sarvam.ai
+startup,sarvam.ai,sector,https://www.sarvam.ai
+startup,sarvam.ai,city,https://www.sarvam.ai/about-us
+startup,sarvam.ai,founded_year,https://www.sarvam.ai/about-us
+startup,sarvam.ai,tech_tags.0,https://github.com/sarvamai
+startup,sarvam.ai,tech_tags.1,https://github.com/sarvamai
+startup,sarvam.ai,careers_url,https://www.sarvam.ai/careers
+startup,sarvam.ai,github_org,https://github.com/sarvamai
+founder,sarvam.ai#Vivek Raghavan,full_name,https://www.sarvam.ai/about-us
+founder,sarvam.ai#Vivek Raghavan,role,https://www.sarvam.ai/about-us
+founder,sarvam.ai#Pratyush Kumar,full_name,https://www.sarvam.ai/about-us
+founder,sarvam.ai#Pratyush Kumar,role,https://www.sarvam.ai/about-us
+founder,bolna.ai#Maitreya Wagh,full_name,https://www.ycombinator.com/companies/bolna-ai
+founder,bolna.ai#Maitreya Wagh,role,https://www.ycombinator.com/companies/bolna-ai
+founder,bolna.ai#Maitreya Wagh,linkedin_url,https://www.ycombinator.com/companies/bolna-ai
+founder,bolna.ai#Maitreya Wagh,x_handle,https://www.ycombinator.com/companies/bolna-ai
+founder,bolna.ai#Maitreya Wagh,communities.0,https://www.ycombinator.com/companies/bolna-ai
+founder,bolna.ai#Prateek Sachan,full_name,https://www.ycombinator.com/companies/bolna-ai
+founder,bolna.ai#Prateek Sachan,role,https://www.ycombinator.com/companies/bolna-ai
+founder,bolna.ai#Prateek Sachan,linkedin_url,https://www.ycombinator.com/companies/bolna-ai
+founder,bolna.ai#Prateek Sachan,x_handle,https://www.ycombinator.com/companies/bolna-ai
+founder,bolna.ai#Prateek Sachan,prior_companies.0,https://www.ycombinator.com/companies/bolna-ai
+founder,bolna.ai#Prateek Sachan,prior_companies.1,https://www.ycombinator.com/companies/bolna-ai
+founder,bolna.ai#Prateek Sachan,prior_companies.2,https://www.ycombinator.com/companies/bolna-ai
+founder,bolna.ai#Prateek Sachan,prior_companies.3,https://www.ycombinator.com/companies/bolna-ai
+founder,bolna.ai#Prateek Sachan,communities.0,https://www.ycombinator.com/companies/bolna-ai
+founder,lab0.ai#Onkar Borade,full_name,https://www.ycombinator.com/companies/lab0
+founder,lab0.ai#Onkar Borade,role,https://www.ycombinator.com/companies/lab0
+founder,lab0.ai#Onkar Borade,linkedin_url,https://www.ycombinator.com/companies/lab0
+founder,lab0.ai#Onkar Borade,x_handle,https://www.ycombinator.com/companies/lab0
+founder,lab0.ai#Onkar Borade,education.0,https://www.ycombinator.com/companies/lab0
+founder,lab0.ai#Onkar Borade,communities.0,https://www.ycombinator.com/companies/lab0
+founder,lab0.ai#Lakshya Gupta,full_name,https://www.ycombinator.com/companies/lab0
+founder,lab0.ai#Lakshya Gupta,role,https://www.ycombinator.com/companies/lab0
+founder,lab0.ai#Lakshya Gupta,linkedin_url,https://www.ycombinator.com/companies/lab0
+founder,lab0.ai#Lakshya Gupta,x_handle,https://www.ycombinator.com/companies/lab0
+founder,lab0.ai#Lakshya Gupta,education.0,https://www.ycombinator.com/companies/lab0
+founder,lab0.ai#Lakshya Gupta,prior_companies.0,https://www.ycombinator.com/companies/lab0
+founder,lab0.ai#Lakshya Gupta,communities.0,https://www.ycombinator.com/companies/lab0
+founder,ramain.ai#Shourya Vir Jain,full_name,https://www.ycombinator.com/companies/ramain
+founder,ramain.ai#Shourya Vir Jain,role,https://www.ycombinator.com/companies/ramain
+founder,ramain.ai#Shourya Vir Jain,linkedin_url,https://www.ycombinator.com/companies/ramain
+founder,ramain.ai#Shourya Vir Jain,x_handle,https://www.ycombinator.com/companies/ramain
+founder,ramain.ai#Shourya Vir Jain,education.0,https://www.ycombinator.com/companies/ramain
+founder,ramain.ai#Shourya Vir Jain,prior_companies.0,https://www.ycombinator.com/companies/ramain
+founder,ramain.ai#Shourya Vir Jain,communities.0,https://www.ycombinator.com/companies/ramain
+founder,ramain.ai#Vansh Ramani,full_name,https://www.ycombinator.com/companies/ramain
+founder,ramain.ai#Vansh Ramani,role,https://www.ycombinator.com/companies/ramain
+founder,ramain.ai#Vansh Ramani,linkedin_url,https://www.ycombinator.com/companies/ramain
+founder,ramain.ai#Vansh Ramani,x_handle,https://www.ycombinator.com/companies/ramain
+founder,ramain.ai#Vansh Ramani,education.0,https://www.ycombinator.com/companies/ramain
+founder,ramain.ai#Vansh Ramani,communities.0,https://www.ycombinator.com/companies/ramain
+founder,ressl.ai#Arushi Gandhi,full_name,https://www.ycombinator.com/companies/ressl-ai
+founder,ressl.ai#Arushi Gandhi,role,https://www.ycombinator.com/companies/ressl-ai
+founder,ressl.ai#Arushi Gandhi,linkedin_url,https://www.ycombinator.com/companies/ressl-ai
+founder,ressl.ai#Arushi Gandhi,x_handle,https://www.ycombinator.com/companies/ressl-ai
+founder,ressl.ai#Arushi Gandhi,prior_companies.0,https://www.ycombinator.com/companies/ressl-ai
+founder,ressl.ai#Arushi Gandhi,communities.0,https://www.ycombinator.com/companies/ressl-ai
+founder,ressl.ai#Abhishek E,full_name,https://www.ycombinator.com/companies/ressl-ai
+founder,ressl.ai#Abhishek E,role,https://www.ycombinator.com/companies/ressl-ai
+founder,ressl.ai#Abhishek E,linkedin_url,https://www.ycombinator.com/companies/ressl-ai
+founder,ressl.ai#Abhishek E,x_handle,https://www.ycombinator.com/companies/ressl-ai
+founder,ressl.ai#Abhishek E,education.0,https://www.ycombinator.com/companies/ressl-ai
+founder,ressl.ai#Abhishek E,communities.0,https://www.ycombinator.com/companies/ressl-ai
+founder,drdroid.io#Siddarth Jain,full_name,https://www.ycombinator.com/companies/drdroid
+founder,drdroid.io#Siddarth Jain,role,https://www.ycombinator.com/companies/drdroid
+founder,drdroid.io#Siddarth Jain,linkedin_url,https://www.ycombinator.com/companies/drdroid
+founder,drdroid.io#Siddarth Jain,x_handle,https://www.ycombinator.com/companies/drdroid
+founder,drdroid.io#Siddarth Jain,education.0,https://www.ycombinator.com/companies/drdroid
+founder,drdroid.io#Siddarth Jain,prior_companies.0,https://www.ycombinator.com/companies/drdroid
+founder,drdroid.io#Siddarth Jain,prior_companies.1,https://www.ycombinator.com/companies/drdroid
+founder,drdroid.io#Siddarth Jain,communities.0,https://www.ycombinator.com/companies/drdroid
+founder,drdroid.io#Dipesh Mittal,full_name,https://www.ycombinator.com/companies/drdroid
+founder,drdroid.io#Dipesh Mittal,role,https://www.ycombinator.com/companies/drdroid
+founder,drdroid.io#Dipesh Mittal,linkedin_url,https://www.ycombinator.com/companies/drdroid
+founder,drdroid.io#Dipesh Mittal,x_handle,https://www.ycombinator.com/companies/drdroid
+founder,drdroid.io#Dipesh Mittal,prior_companies.0,https://www.ycombinator.com/companies/drdroid
+founder,drdroid.io#Dipesh Mittal,prior_companies.1,https://www.ycombinator.com/companies/drdroid
+founder,drdroid.io#Dipesh Mittal,prior_companies.2,https://www.ycombinator.com/companies/drdroid
+founder,drdroid.io#Dipesh Mittal,communities.0,https://www.ycombinator.com/companies/drdroid
+founder,rowboatlabs.com#Arjun Maheswaran,full_name,https://www.ycombinator.com/companies/rowboat-labs
+founder,rowboatlabs.com#Arjun Maheswaran,role,https://www.ycombinator.com/companies/rowboat-labs
+founder,rowboatlabs.com#Arjun Maheswaran,linkedin_url,https://www.ycombinator.com/companies/rowboat-labs
+founder,rowboatlabs.com#Arjun Maheswaran,x_handle,https://www.ycombinator.com/companies/rowboat-labs
+founder,rowboatlabs.com#Arjun Maheswaran,prior_companies.0,https://www.ycombinator.com/companies/rowboat-labs
+founder,rowboatlabs.com#Arjun Maheswaran,prior_companies.1,https://www.ycombinator.com/companies/rowboat-labs
+founder,rowboatlabs.com#Arjun Maheswaran,communities.0,https://www.ycombinator.com/companies/rowboat-labs
+founder,rowboatlabs.com#Ramnique Singh,full_name,https://www.ycombinator.com/companies/rowboat-labs
+founder,rowboatlabs.com#Ramnique Singh,role,https://www.ycombinator.com/companies/rowboat-labs
+founder,rowboatlabs.com#Ramnique Singh,linkedin_url,https://www.ycombinator.com/companies/rowboat-labs
+founder,rowboatlabs.com#Ramnique Singh,communities.0,https://www.ycombinator.com/companies/rowboat-labs
+founder,cardboard.ai#Saksham Aggarwal,full_name,https://www.ycombinator.com/companies/cardboard
+founder,cardboard.ai#Saksham Aggarwal,role,https://www.ycombinator.com/companies/cardboard
+founder,cardboard.ai#Saksham Aggarwal,linkedin_url,https://www.ycombinator.com/companies/cardboard
+founder,cardboard.ai#Saksham Aggarwal,x_handle,https://www.ycombinator.com/companies/cardboard
+founder,cardboard.ai#Saksham Aggarwal,education.0,https://www.ycombinator.com/companies/cardboard
+founder,cardboard.ai#Saksham Aggarwal,prior_companies.0,https://www.ycombinator.com/companies/cardboard
+founder,cardboard.ai#Saksham Aggarwal,prior_companies.1,https://www.ycombinator.com/companies/cardboard
+founder,cardboard.ai#Saksham Aggarwal,prior_companies.2,https://www.ycombinator.com/companies/cardboard
+founder,cardboard.ai#Saksham Aggarwal,communities.0,https://www.ycombinator.com/companies/cardboard
+founder,cardboard.ai#Ishan Sharma,full_name,https://www.ycombinator.com/companies/cardboard
+founder,cardboard.ai#Ishan Sharma,role,https://www.ycombinator.com/companies/cardboard
+founder,cardboard.ai#Ishan Sharma,linkedin_url,https://www.ycombinator.com/companies/cardboard
+founder,cardboard.ai#Ishan Sharma,x_handle,https://www.ycombinator.com/companies/cardboard
+founder,cardboard.ai#Ishan Sharma,prior_companies.0,https://www.ycombinator.com/companies/cardboard
+founder,cardboard.ai#Ishan Sharma,communities.0,https://www.ycombinator.com/companies/cardboard
+founder,adalat.ai#Utkarsh Saxena,full_name,https://www.ycombinator.com/companies/adalat-ai
+founder,adalat.ai#Utkarsh Saxena,role,https://www.ycombinator.com/companies/adalat-ai
+founder,adalat.ai#Utkarsh Saxena,linkedin_url,https://www.ycombinator.com/companies/adalat-ai
+founder,adalat.ai#Utkarsh Saxena,x_handle,https://www.ycombinator.com/companies/adalat-ai
+founder,adalat.ai#Utkarsh Saxena,prior_companies.0,https://www.ycombinator.com/companies/adalat-ai
+founder,adalat.ai#Utkarsh Saxena,communities.0,https://www.ycombinator.com/companies/adalat-ai
+founder,adalat.ai#Arghya Bhattacharya,full_name,https://www.ycombinator.com/companies/adalat-ai
+founder,adalat.ai#Arghya Bhattacharya,role,https://www.ycombinator.com/companies/adalat-ai
+founder,adalat.ai#Arghya Bhattacharya,linkedin_url,https://www.ycombinator.com/companies/adalat-ai
+founder,adalat.ai#Arghya Bhattacharya,x_handle,https://www.ycombinator.com/companies/adalat-ai
+founder,adalat.ai#Arghya Bhattacharya,prior_companies.0,https://www.ycombinator.com/companies/adalat-ai
+founder,adalat.ai#Arghya Bhattacharya,prior_companies.1,https://www.ycombinator.com/companies/adalat-ai
+founder,adalat.ai#Arghya Bhattacharya,communities.0,https://www.ycombinator.com/companies/adalat-ai
+founder,infinityapp.in#Sourav Choraria,full_name,https://www.ycombinator.com/companies/infinity
+founder,infinityapp.in#Sourav Choraria,role,https://www.ycombinator.com/companies/infinity
+founder,infinityapp.in#Sourav Choraria,linkedin_url,https://www.ycombinator.com/companies/infinity
+founder,infinityapp.in#Sourav Choraria,prior_companies.0,https://www.ycombinator.com/companies/infinity
+founder,infinityapp.in#Sourav Choraria,prior_companies.1,https://www.ycombinator.com/companies/infinity
+founder,infinityapp.in#Sourav Choraria,communities.0,https://www.ycombinator.com/companies/infinity
+founder,infinityapp.in#Sidharth Choraria,full_name,https://www.ycombinator.com/companies/infinity
+founder,infinityapp.in#Sidharth Choraria,role,https://www.ycombinator.com/companies/infinity
+founder,infinityapp.in#Sidharth Choraria,linkedin_url,https://www.ycombinator.com/companies/infinity
+founder,infinityapp.in#Sidharth Choraria,x_handle,https://www.ycombinator.com/companies/infinity
+founder,infinityapp.in#Sidharth Choraria,prior_companies.0,https://www.ycombinator.com/companies/infinity
+founder,infinityapp.in#Sidharth Choraria,communities.0,https://www.ycombinator.com/companies/infinity
+founder,superkalam.com#Vimal Singh Rathore,full_name,https://www.ycombinator.com/companies/superkalam
+founder,superkalam.com#Vimal Singh Rathore,role,https://www.ycombinator.com/companies/superkalam
+founder,superkalam.com#Vimal Singh Rathore,linkedin_url,https://www.ycombinator.com/companies/superkalam
+founder,superkalam.com#Vimal Singh Rathore,x_handle,https://www.ycombinator.com/companies/superkalam
+founder,superkalam.com#Vimal Singh Rathore,prior_companies.0,https://www.ycombinator.com/companies/superkalam
+founder,superkalam.com#Vimal Singh Rathore,prior_companies.1,https://www.ycombinator.com/companies/superkalam
+founder,superkalam.com#Vimal Singh Rathore,communities.0,https://www.ycombinator.com/companies/superkalam
+founder,superkalam.com#Aseem Gupta,full_name,https://www.ycombinator.com/companies/superkalam
+founder,superkalam.com#Aseem Gupta,role,https://www.ycombinator.com/companies/superkalam
+founder,superkalam.com#Aseem Gupta,linkedin_url,https://www.ycombinator.com/companies/superkalam
+founder,superkalam.com#Aseem Gupta,x_handle,https://www.ycombinator.com/companies/superkalam
+founder,superkalam.com#Aseem Gupta,prior_companies.0,https://www.ycombinator.com/companies/superkalam
+founder,superkalam.com#Aseem Gupta,communities.0,https://www.ycombinator.com/companies/superkalam
+founder,primevault.com#Prashant Upadhyay,full_name,https://www.ycombinator.com/companies/primevault
+founder,primevault.com#Prashant Upadhyay,role,https://www.ycombinator.com/companies/primevault
+founder,primevault.com#Prashant Upadhyay,linkedin_url,https://www.ycombinator.com/companies/primevault
+founder,primevault.com#Prashant Upadhyay,x_handle,https://www.ycombinator.com/companies/primevault
+founder,primevault.com#Prashant Upadhyay,prior_companies.0,https://www.ycombinator.com/companies/primevault
+founder,primevault.com#Prashant Upadhyay,communities.0,https://www.ycombinator.com/companies/primevault
+founder,primevault.com#Vivek Kumar,full_name,https://www.ycombinator.com/companies/primevault
+founder,primevault.com#Vivek Kumar,role,https://www.ycombinator.com/companies/primevault
+founder,primevault.com#Vivek Kumar,linkedin_url,https://www.ycombinator.com/companies/primevault
+founder,primevault.com#Vivek Kumar,x_handle,https://www.ycombinator.com/companies/primevault
+founder,primevault.com#Vivek Kumar,prior_companies.0,https://www.ycombinator.com/companies/primevault
+founder,primevault.com#Vivek Kumar,communities.0,https://www.ycombinator.com/companies/primevault
+founder,gosats.io#Mohammed Roshan,full_name,https://www.ycombinator.com/companies/gosats
+founder,gosats.io#Mohammed Roshan,role,https://www.ycombinator.com/companies/gosats
+founder,gosats.io#Mohammed Roshan,linkedin_url,https://www.ycombinator.com/companies/gosats
+founder,gosats.io#Mohammed Roshan,x_handle,https://www.ycombinator.com/companies/gosats
+founder,gosats.io#Mohammed Roshan,communities.0,https://www.ycombinator.com/companies/gosats
+founder,gosats.io#Roshni Aslam,full_name,https://www.ycombinator.com/companies/gosats
+founder,gosats.io#Roshni Aslam,role,https://www.ycombinator.com/companies/gosats
+founder,gosats.io#Roshni Aslam,linkedin_url,https://www.ycombinator.com/companies/gosats
+founder,gosats.io#Roshni Aslam,x_handle,https://www.ycombinator.com/companies/gosats
+founder,gosats.io#Roshni Aslam,communities.0,https://www.ycombinator.com/companies/gosats
+founder,coulomb.ai#Khushboo Shrivastava,full_name,https://www.ycombinator.com/companies/coulomb-ai
+founder,coulomb.ai#Khushboo Shrivastava,role,https://www.ycombinator.com/companies/coulomb-ai
+founder,coulomb.ai#Khushboo Shrivastava,linkedin_url,https://www.ycombinator.com/companies/coulomb-ai
+founder,coulomb.ai#Khushboo Shrivastava,x_handle,https://www.ycombinator.com/companies/coulomb-ai
+founder,coulomb.ai#Khushboo Shrivastava,communities.0,https://www.ycombinator.com/companies/coulomb-ai
+founder,coulomb.ai#Santanu Mondal,full_name,https://www.ycombinator.com/companies/coulomb-ai
+founder,coulomb.ai#Santanu Mondal,role,https://www.ycombinator.com/companies/coulomb-ai
+founder,coulomb.ai#Santanu Mondal,linkedin_url,https://www.ycombinator.com/companies/coulomb-ai
+founder,coulomb.ai#Santanu Mondal,education.0,https://www.ycombinator.com/companies/coulomb-ai
+founder,coulomb.ai#Santanu Mondal,prior_companies.0,https://www.ycombinator.com/companies/coulomb-ai
+founder,coulomb.ai#Santanu Mondal,communities.0,https://www.ycombinator.com/companies/coulomb-ai
+founder,frekil.com#Nikhil Tiwari,full_name,https://www.ycombinator.com/companies/frekil
+founder,frekil.com#Nikhil Tiwari,role,https://www.ycombinator.com/companies/frekil
+founder,frekil.com#Nikhil Tiwari,linkedin_url,https://www.ycombinator.com/companies/frekil
+founder,frekil.com#Nikhil Tiwari,education.0,https://www.ycombinator.com/companies/frekil
+founder,frekil.com#Nikhil Tiwari,prior_companies.0,https://www.ycombinator.com/companies/frekil
+founder,frekil.com#Nikhil Tiwari,prior_companies.1,https://www.ycombinator.com/companies/frekil
+founder,frekil.com#Nikhil Tiwari,prior_companies.2,https://www.ycombinator.com/companies/frekil
+founder,frekil.com#Nikhil Tiwari,communities.0,https://www.ycombinator.com/companies/frekil
+founder,frekil.com#Shivesh Gupta,full_name,https://www.ycombinator.com/companies/frekil
+founder,frekil.com#Shivesh Gupta,role,https://www.ycombinator.com/companies/frekil
+founder,frekil.com#Shivesh Gupta,linkedin_url,https://www.ycombinator.com/companies/frekil
+founder,frekil.com#Shivesh Gupta,education.0,https://www.ycombinator.com/companies/frekil
+founder,frekil.com#Shivesh Gupta,prior_companies.0,https://www.ycombinator.com/companies/frekil
+founder,frekil.com#Shivesh Gupta,communities.0,https://www.ycombinator.com/companies/frekil
+founder,reclaimprotocol.org#Madhavan Malolan,full_name,https://www.ycombinator.com/companies/reclaim-protocol
+founder,reclaimprotocol.org#Madhavan Malolan,role,https://www.ycombinator.com/companies/reclaim-protocol
+founder,reclaimprotocol.org#Madhavan Malolan,linkedin_url,https://www.ycombinator.com/companies/reclaim-protocol
+founder,reclaimprotocol.org#Madhavan Malolan,x_handle,https://www.ycombinator.com/companies/reclaim-protocol
+founder,reclaimprotocol.org#Madhavan Malolan,communities.0,https://www.ycombinator.com/companies/reclaim-protocol
+founder,reclaimprotocol.org#Sriharsha Karamchati,full_name,https://www.ycombinator.com/companies/reclaim-protocol
+founder,reclaimprotocol.org#Sriharsha Karamchati,role,https://www.ycombinator.com/companies/reclaim-protocol
+founder,reclaimprotocol.org#Sriharsha Karamchati,linkedin_url,https://www.ycombinator.com/companies/reclaim-protocol
+founder,reclaimprotocol.org#Sriharsha Karamchati,x_handle,https://www.ycombinator.com/companies/reclaim-protocol
+founder,reclaimprotocol.org#Sriharsha Karamchati,communities.0,https://www.ycombinator.com/companies/reclaim-protocol
+founder,waybill.to#Rishi Laddha,full_name,https://www.ycombinator.com/companies/waybill
+founder,waybill.to#Rishi Laddha,role,https://www.ycombinator.com/companies/waybill
+founder,waybill.to#Rishi Laddha,linkedin_url,https://www.ycombinator.com/companies/waybill
+founder,waybill.to#Rishi Laddha,education.0,https://www.ycombinator.com/companies/waybill
+founder,waybill.to#Rishi Laddha,prior_companies.0,https://www.ycombinator.com/companies/waybill
+founder,waybill.to#Rishi Laddha,prior_companies.1,https://www.ycombinator.com/companies/waybill
+founder,waybill.to#Rishi Laddha,communities.0,https://www.ycombinator.com/companies/waybill
+founder,waybill.to#Tushar Goyal,full_name,https://www.ycombinator.com/companies/waybill
+founder,waybill.to#Tushar Goyal,role,https://www.ycombinator.com/companies/waybill
+founder,waybill.to#Tushar Goyal,linkedin_url,https://www.ycombinator.com/companies/waybill
+founder,waybill.to#Tushar Goyal,x_handle,https://www.ycombinator.com/companies/waybill
+founder,waybill.to#Tushar Goyal,education.0,https://www.ycombinator.com/companies/waybill
+founder,waybill.to#Tushar Goyal,prior_companies.0,https://www.ycombinator.com/companies/waybill
+founder,waybill.to#Tushar Goyal,communities.0,https://www.ycombinator.com/companies/waybill
+founder,optifye.ai#Vivaan Baid,full_name,https://www.ycombinator.com/companies/optifye-ai
+founder,optifye.ai#Vivaan Baid,role,https://www.ycombinator.com/companies/optifye-ai
+founder,optifye.ai#Vivaan Baid,linkedin_url,https://www.ycombinator.com/companies/optifye-ai
+founder,optifye.ai#Vivaan Baid,education.0,https://www.ycombinator.com/companies/optifye-ai
+founder,optifye.ai#Vivaan Baid,communities.0,https://www.ycombinator.com/companies/optifye-ai
+founder,optifye.ai#Kushal Mohta,full_name,https://www.ycombinator.com/companies/optifye-ai
+founder,optifye.ai#Kushal Mohta,role,https://www.ycombinator.com/companies/optifye-ai
+founder,optifye.ai#Kushal Mohta,linkedin_url,https://www.ycombinator.com/companies/optifye-ai
+founder,optifye.ai#Kushal Mohta,education.0,https://www.ycombinator.com/companies/optifye-ai
+founder,optifye.ai#Kushal Mohta,communities.0,https://www.ycombinator.com/companies/optifye-ai
+founder,surebright.com#Manish Chauhan,full_name,https://www.ycombinator.com/companies/surebright
+founder,surebright.com#Manish Chauhan,role,https://www.ycombinator.com/companies/surebright
+founder,surebright.com#Manish Chauhan,linkedin_url,https://www.ycombinator.com/companies/surebright
+founder,surebright.com#Manish Chauhan,education.0,https://www.ycombinator.com/companies/surebright
+founder,surebright.com#Manish Chauhan,education.1,https://www.ycombinator.com/companies/surebright
+founder,surebright.com#Manish Chauhan,prior_companies.0,https://www.ycombinator.com/companies/surebright
+founder,surebright.com#Manish Chauhan,prior_companies.1,https://www.ycombinator.com/companies/surebright
+founder,surebright.com#Manish Chauhan,communities.0,https://www.ycombinator.com/companies/surebright
+founder,surebright.com#Sanket Munjal,full_name,https://www.ycombinator.com/companies/surebright
+founder,surebright.com#Sanket Munjal,role,https://www.ycombinator.com/companies/surebright
+founder,surebright.com#Sanket Munjal,linkedin_url,https://www.ycombinator.com/companies/surebright
+founder,surebright.com#Sanket Munjal,prior_companies.0,https://www.ycombinator.com/companies/surebright
+founder,surebright.com#Sanket Munjal,prior_companies.1,https://www.ycombinator.com/companies/surebright
+founder,surebright.com#Sanket Munjal,prior_companies.2,https://www.ycombinator.com/companies/surebright
+founder,surebright.com#Sanket Munjal,communities.0,https://www.ycombinator.com/companies/surebright
+founder,infer.so#Urvin Soneta,full_name,https://www.ycombinator.com/companies/infer
+founder,infer.so#Urvin Soneta,role,https://www.ycombinator.com/companies/infer
+founder,infer.so#Urvin Soneta,linkedin_url,https://www.ycombinator.com/companies/infer
+founder,infer.so#Urvin Soneta,x_handle,https://www.ycombinator.com/companies/infer
+founder,infer.so#Urvin Soneta,communities.0,https://www.ycombinator.com/companies/infer
+founder,infer.so#Suneel Matham,full_name,https://www.ycombinator.com/companies/infer
+founder,infer.so#Suneel Matham,role,https://www.ycombinator.com/companies/infer
+founder,infer.so#Suneel Matham,linkedin_url,https://www.ycombinator.com/companies/infer
+founder,infer.so#Suneel Matham,x_handle,https://www.ycombinator.com/companies/infer
+founder,infer.so#Suneel Matham,education.0,https://www.ycombinator.com/companies/infer
+founder,infer.so#Suneel Matham,communities.0,https://www.ycombinator.com/companies/infer
+founder,inferedge.com#Aditya Mehta,full_name,https://www.ycombinator.com/companies/inferedge
+founder,inferedge.com#Aditya Mehta,role,https://www.ycombinator.com/companies/inferedge
+founder,inferedge.com#Aditya Mehta,linkedin_url,https://www.ycombinator.com/companies/inferedge
+founder,inferedge.com#Aditya Mehta,x_handle,https://www.ycombinator.com/companies/inferedge
+founder,inferedge.com#Aditya Mehta,education.0,https://www.ycombinator.com/companies/inferedge
+founder,inferedge.com#Aditya Mehta,prior_companies.0,https://www.ycombinator.com/companies/inferedge
+founder,inferedge.com#Aditya Mehta,prior_companies.1,https://www.ycombinator.com/companies/inferedge
+founder,inferedge.com#Aditya Mehta,communities.0,https://www.ycombinator.com/companies/inferedge
+founder,inferedge.com#Amal Dani,full_name,https://www.ycombinator.com/companies/inferedge
+founder,inferedge.com#Amal Dani,role,https://www.ycombinator.com/companies/inferedge
+founder,inferedge.com#Amal Dani,linkedin_url,https://www.ycombinator.com/companies/inferedge
+founder,inferedge.com#Amal Dani,education.0,https://www.ycombinator.com/companies/inferedge
+founder,inferedge.com#Amal Dani,prior_companies.0,https://www.ycombinator.com/companies/inferedge
+founder,inferedge.com#Amal Dani,communities.0,https://www.ycombinator.com/companies/inferedge
+founder,fieldproxy.ai#Swaroop Vijayakumar,full_name,https://www.ycombinator.com/companies/fieldproxy
+founder,fieldproxy.ai#Swaroop Vijayakumar,role,https://www.ycombinator.com/companies/fieldproxy
+founder,fieldproxy.ai#Swaroop Vijayakumar,linkedin_url,https://www.ycombinator.com/companies/fieldproxy
+founder,fieldproxy.ai#Swaroop Vijayakumar,x_handle,https://www.ycombinator.com/companies/fieldproxy
+founder,fieldproxy.ai#Swaroop Vijayakumar,education.0,https://www.ycombinator.com/companies/fieldproxy
+founder,fieldproxy.ai#Swaroop Vijayakumar,communities.0,https://www.ycombinator.com/companies/fieldproxy
+founder,fieldproxy.ai#Balakrishna Balasubramanian,full_name,https://www.ycombinator.com/companies/fieldproxy
+founder,fieldproxy.ai#Balakrishna Balasubramanian,role,https://www.ycombinator.com/companies/fieldproxy
+founder,fieldproxy.ai#Balakrishna Balasubramanian,linkedin_url,https://www.ycombinator.com/companies/fieldproxy
+founder,fieldproxy.ai#Balakrishna Balasubramanian,communities.0,https://www.ycombinator.com/companies/fieldproxy
+founder,getcore.me#Manik Aggarwal,full_name,https://www.ycombinator.com/companies/heysol
+founder,getcore.me#Manik Aggarwal,role,https://www.ycombinator.com/companies/heysol
+founder,getcore.me#Manik Aggarwal,linkedin_url,https://www.ycombinator.com/companies/heysol
+founder,getcore.me#Manik Aggarwal,prior_companies.0,https://www.ycombinator.com/companies/heysol
+founder,getcore.me#Manik Aggarwal,prior_companies.1,https://www.ycombinator.com/companies/heysol
+founder,getcore.me#Manik Aggarwal,communities.0,https://www.ycombinator.com/companies/heysol
+founder,getcore.me#Manoj Koncha,full_name,https://www.ycombinator.com/companies/heysol
+founder,getcore.me#Manoj Koncha,role,https://www.ycombinator.com/companies/heysol
+founder,getcore.me#Manoj Koncha,linkedin_url,https://www.ycombinator.com/companies/heysol
+founder,getcore.me#Manoj Koncha,prior_companies.0,https://www.ycombinator.com/companies/heysol
+founder,getcore.me#Manoj Koncha,prior_companies.1,https://www.ycombinator.com/companies/heysol
+founder,getcore.me#Manoj Koncha,communities.0,https://www.ycombinator.com/companies/heysol
+founder,landeed.com#Sanjay Mandava,full_name,https://www.ycombinator.com/companies/landeed
+founder,landeed.com#Sanjay Mandava,role,https://www.ycombinator.com/companies/landeed
+founder,landeed.com#Sanjay Mandava,linkedin_url,https://www.ycombinator.com/companies/landeed
+founder,landeed.com#Sanjay Mandava,x_handle,https://www.ycombinator.com/companies/landeed
+founder,landeed.com#Sanjay Mandava,prior_companies.0,https://www.ycombinator.com/companies/landeed
+founder,landeed.com#Sanjay Mandava,prior_companies.1,https://www.ycombinator.com/companies/landeed
+founder,landeed.com#Sanjay Mandava,communities.0,https://www.ycombinator.com/companies/landeed
+founder,clueso.io#Akash Anand,full_name,https://www.ycombinator.com/companies/clueso
+founder,clueso.io#Akash Anand,role,https://www.ycombinator.com/companies/clueso
+founder,clueso.io#Akash Anand,linkedin_url,https://www.ycombinator.com/companies/clueso
+founder,clueso.io#Akash Anand,x_handle,https://www.ycombinator.com/companies/clueso
+founder,clueso.io#Akash Anand,communities.0,https://www.ycombinator.com/companies/clueso
+founder,clueso.io#Prajwal Prakash,full_name,https://www.ycombinator.com/companies/clueso
+founder,clueso.io#Prajwal Prakash,role,https://www.ycombinator.com/companies/clueso
+founder,clueso.io#Prajwal Prakash,linkedin_url,https://www.ycombinator.com/companies/clueso
+founder,clueso.io#Prajwal Prakash,education.0,https://www.ycombinator.com/companies/clueso
+founder,clueso.io#Prajwal Prakash,communities.0,https://www.ycombinator.com/companies/clueso
+founder,fluxauto.ai#Pranav Manpuria,full_name,https://www.ycombinator.com/companies/flux-auto
+founder,fluxauto.ai#Pranav Manpuria,role,https://www.ycombinator.com/companies/flux-auto
+founder,fluxauto.ai#Pranav Manpuria,linkedin_url,https://www.ycombinator.com/companies/flux-auto
+founder,fluxauto.ai#Pranav Manpuria,education.0,https://www.ycombinator.com/companies/flux-auto
+founder,fluxauto.ai#Pranav Manpuria,communities.0,https://www.ycombinator.com/companies/flux-auto
+founder,fluxauto.ai#Abhishek Gupta,full_name,https://www.ycombinator.com/companies/flux-auto
+founder,fluxauto.ai#Abhishek Gupta,role,https://www.ycombinator.com/companies/flux-auto
+founder,fluxauto.ai#Abhishek Gupta,linkedin_url,https://www.ycombinator.com/companies/flux-auto
+founder,fluxauto.ai#Abhishek Gupta,communities.0,https://www.ycombinator.com/companies/flux-auto
+founder,algotest.in#Raghav Malik,full_name,https://www.ycombinator.com/companies/algotest
+founder,algotest.in#Raghav Malik,role,https://www.ycombinator.com/companies/algotest
+founder,algotest.in#Raghav Malik,linkedin_url,https://www.ycombinator.com/companies/algotest
+founder,algotest.in#Raghav Malik,x_handle,https://www.ycombinator.com/companies/algotest
+founder,algotest.in#Raghav Malik,education.0,https://www.ycombinator.com/companies/algotest
+founder,algotest.in#Raghav Malik,education.1,https://www.ycombinator.com/companies/algotest
+founder,algotest.in#Raghav Malik,communities.0,https://www.ycombinator.com/companies/algotest
+founder,coupl.money#Kushagra Manglik,full_name,https://www.ycombinator.com/companies/coupl
+founder,coupl.money#Kushagra Manglik,role,https://www.ycombinator.com/companies/coupl
+founder,coupl.money#Kushagra Manglik,linkedin_url,https://www.ycombinator.com/companies/coupl
+founder,coupl.money#Kushagra Manglik,education.0,https://www.ycombinator.com/companies/coupl
+founder,coupl.money#Kushagra Manglik,prior_companies.0,https://www.ycombinator.com/companies/coupl
+founder,coupl.money#Kushagra Manglik,communities.0,https://www.ycombinator.com/companies/coupl
+founder,h2loop.ai#Sairanjan Mishra,full_name,https://yourstory.com/2026/07/h2loop-ai-embedded-software-coding
+founder,h2loop.ai#Sairanjan Mishra,role,https://yourstory.com/2026/07/h2loop-ai-embedded-software-coding
+founder,h2loop.ai#Sairanjan Mishra,prior_companies.0,https://yourstory.com/2026/07/h2loop-ai-embedded-software-coding
+founder,h2loop.ai#Sairanjan Mishra,prior_companies.1,https://yourstory.com/2026/07/h2loop-ai-embedded-software-coding
+founder,h2loop.ai#Sairanjan Mishra,prior_companies.2,https://yourstory.com/2026/07/h2loop-ai-embedded-software-coding
+founder,h2loop.ai#Sairanjan Mishra,prior_companies.3,https://yourstory.com/2026/07/h2loop-ai-embedded-software-coding
+founder,h2loop.ai#Pulkit Agrawal,full_name,https://yourstory.com/2026/07/h2loop-ai-embedded-software-coding
+founder,h2loop.ai#Pulkit Agrawal,role,https://yourstory.com/2026/07/h2loop-ai-embedded-software-coding
+founder,h2loop.ai#Pulkit Agrawal,prior_companies.0,https://yourstory.com/2026/07/h2loop-ai-embedded-software-coding
+founder,reo.dev#Achintya Gupta,full_name,https://yourstory.com/2026/07/reodev-raises-113-million-series-a-elevation-capital
+founder,reo.dev#Achintya Gupta,role,https://yourstory.com/2026/07/reodev-raises-113-million-series-a-elevation-capital
+founder,getcone.io#Jahangir Mohammed,full_name,https://www.ycombinator.com/companies/cone
+founder,getcone.io#Jahangir Mohammed,role,https://www.ycombinator.com/companies/cone
+founder,getcone.io#Jahangir Mohammed,linkedin_url,https://www.ycombinator.com/companies/cone
+founder,getcone.io#Jahangir Mohammed,prior_companies.0,https://www.ycombinator.com/companies/cone
+founder,getcone.io#Jahangir Mohammed,communities.0,https://www.ycombinator.com/companies/cone
+founder,getcone.io#Bharath Kumar Reddy,full_name,https://www.ycombinator.com/companies/cone
+founder,getcone.io#Bharath Kumar Reddy,role,https://www.ycombinator.com/companies/cone
+founder,getcone.io#Bharath Kumar Reddy,linkedin_url,https://www.ycombinator.com/companies/cone
+founder,getcone.io#Bharath Kumar Reddy,x_handle,https://www.ycombinator.com/companies/cone
+founder,getcone.io#Bharath Kumar Reddy,prior_companies.0,https://www.ycombinator.com/companies/cone
+founder,getcone.io#Bharath Kumar Reddy,prior_companies.1,https://www.ycombinator.com/companies/cone
+founder,getcone.io#Bharath Kumar Reddy,communities.0,https://www.ycombinator.com/companies/cone
+founder,paasa.com#Nitish Sahni,full_name,https://www.ycombinator.com/companies/paasa
+founder,paasa.com#Nitish Sahni,role,https://www.ycombinator.com/companies/paasa
+founder,paasa.com#Nitish Sahni,linkedin_url,https://www.ycombinator.com/companies/paasa
+founder,paasa.com#Nitish Sahni,x_handle,https://www.ycombinator.com/companies/paasa
+founder,paasa.com#Nitish Sahni,education.0,https://www.ycombinator.com/companies/paasa
+founder,paasa.com#Nitish Sahni,prior_companies.0,https://www.ycombinator.com/companies/paasa
+founder,paasa.com#Nitish Sahni,communities.0,https://www.ycombinator.com/companies/paasa
