@@ -5,6 +5,7 @@ import { getEnv } from "@/lib/env";
 import { basicsOf, listFacts, listProof } from "@/lib/intake/service";
 import { toFactDto, toProofDto } from "@/lib/intake/schemas";
 import { Goals } from "@/lib/contracts";
+import { SAMPLE_LABEL } from "@/lib/sample";
 import { getCandidate } from "@/lib/session";
 import { Onboarding } from "./onboarding";
 
@@ -29,6 +30,7 @@ export default async function OnboardingPage() {
       <Onboarding
         key={candidate.id}
         isSample={candidate.isSample}
+        sampleLabel={SAMPLE_LABEL}
         sendsToGroq={getEnv().LLM_PROVIDER === "groq"}
         initialFacts={facts.map(toFactDto)}
         initialProof={proof.map((p) => toProofDto(p, p.verified ? null : "This link did not open when it was checked."))}

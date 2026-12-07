@@ -5,6 +5,7 @@ import { Notice } from "@/components/ui";
 import { buttonStyles } from "@/components/ui/button-styles";
 import { PROOF_KIND_LABEL } from "@/lib/labels";
 import { getLivePage, loadProofPage } from "@/lib/tracking/page-data";
+import { SAMPLE_LABEL } from "@/lib/sample";
 import { signRenderToken } from "@/lib/tracking/token";
 import { logHit, visitorFrom } from "@/lib/tracking/views";
 import { ProofLink, ViewTimer } from "./tracker";
@@ -44,7 +45,7 @@ export default async function ProofPage({ params, searchParams }: Props) {
       {(preview || candidate.isSample) && (
         <div className="mb-6 grid gap-2 print:hidden">
           {preview && <Notice tone="caution" className="py-2">Preview, not counted. Nothing you do here is logged.</Notice>}
-          {candidate.isSample && <Notice className="py-2">Sample profile. This is made-up example data.</Notice>}
+          {candidate.isSample && <Notice className="py-2">{SAMPLE_LABEL}</Notice>}
         </div>
       )}
 
