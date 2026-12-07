@@ -24,6 +24,8 @@ export interface MailMessage {
   subject: string;
   text: string;
   messageId: string;
+  inReplyTo?: string;
+  references?: string[];
 }
 export interface Transport {
   sendMail(message: MailMessage): Promise<unknown>;
@@ -60,6 +62,8 @@ export interface DeliverInput {
   subject: string;
   text: string;
   candidate: { name: string; email?: string | null };
+  /** Message-IDs of earlier emails in the conversation, oldest first. */
+  thread?: string[];
 }
 export interface Delivery {
   via: "gmail" | "simulated";
@@ -94,7 +98,7 @@ function gmailTransport(): Transport {
     disableFileAccess: true,
     disableUrlAccess: true,
   });
-  return { sendMail: (m) => t.sendMail({ from: m.from, to: m.to, replyTo: m.replyTo, subject: m.subject, text: m.text, messageId: m.messageId }) };
+  return { sendMail: (m) => t.sendMail({ from: m.from, to: m.to, replyTo: m.replyTo, subject: m.subject, text: m.text, messageId: m.messageId, inReplyTo: m.inReplyTo, references: m.references }) };
 }
 
 /** Builds the final message and sends it, or returns it unsent when the transport is simulated. */
@@ -125,6 +129,8 @@ export async function deliver(input: DeliverInput, opts: { transport?: Transport
   const replyTo = isValidAddress(input.candidate.email) ? input.candidate.email : undefined;
   const messageId = `<${randomUUID()}@${senderAddress.split("@")[1]}>`;
   const message: MailMessage = { from: oneLine(from), to, replyTo, subject, text, messageId };
+  const thread = (input.thread ?? []).filter((id) => /^<[^\s<>]+@[^\s<>]+>$/.test(id));
+  if (thread.length > 0) Object.assign(message, { inReplyTo: thread.at(-1), references: thread });
   const stored: SentMessage = { from: message.from, to, intendedTo: intendedLabel, subject, text };
 
   // The last thing before any transport is called.

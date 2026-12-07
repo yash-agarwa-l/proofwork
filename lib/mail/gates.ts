@@ -83,7 +83,12 @@ export async function checkGates(db: Db, input: GateInput): Promise<GateResult> 
   // Simulated sends reach nobody, so they neither count nor are limited.
   const today = or(and(eq(schema.outreach.sentVia, "gmail"), gte(schema.outreach.sentAt, start), lt(schema.outreach.sentAt, end)), eq(schema.outreach.status, "sending"));
   const [total] = await db.select({ n: sql<number>`count(*)::int` }).from(schema.outreach).where(and(today, ne(schema.outreach.id, input.row.id)));
-  if (env.MAIL_TRANSPORT === "gmail" && (total?.n ?? 0) >= env.DAILY_SEND_CAP) {
+  // Follow-ups are emails too.
+  const f = schema.followUp;
+  const followUps = or(and(eq(f.sentVia, "gmail"), gte(f.sentAt, start), lt(f.sentAt, end)), eq(f.status, "sending"));
+  const [follow] = await db.select({ all: sql<number>`count(*)::int`, own: sql<number>`(count(*) filter (where ${schema.outreach.candidateId} = ${input.candidateId}))::int` })
+    .from(f).innerJoin(schema.outreach, eq(schema.outreach.id, f.outreachId)).where(followUps);
+  if (env.MAIL_TRANSPORT === "gmail" && (total?.n ?? 0) + (follow?.all ?? 0) >= env.DAILY_SEND_CAP) {
     throw new GateError(429, `The daily limit of ${env.DAILY_SEND_CAP} emails is used up. Try again tomorrow (India time).`, "cap_reached");
   }
 
@@ -93,7 +98,7 @@ export async function checkGates(db: Db, input: GateInput): Promise<GateResult> 
     const mine = or(and(eq(schema.outreach.sentVia, "gmail"), gte(schema.outreach.sentAt, start), lt(schema.outreach.sentAt, end)), eq(schema.outreach.status, "sending"));
     const [own] = await db.select({ n: sql<number>`count(*)::int` }).from(schema.outreach)
       .where(and(eq(schema.outreach.candidateId, input.candidateId), mine, ne(schema.outreach.id, input.row.id)));
-    if ((own?.n ?? 0) >= DEMO_GMAIL_PER_VISITOR) {
+    if ((own?.n ?? 0) + (follow?.own ?? 0) >= DEMO_GMAIL_PER_VISITOR) {
       forceSimulated = true;
       downgradeNote = `You have used your ${DEMO_GMAIL_PER_VISITOR} demo emails for today, so this one was simulated. Nothing was delivered.`;
     }
