@@ -14,6 +14,7 @@ export function ProofSection({ initial }: { initial: ProofDto[] }) {
   const [form, setForm] = useState(BLANK);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [gh, setGh] = useState<{ name?: string; busy?: boolean; error?: string; message?: string }>({});
   const set = (k: keyof typeof BLANK) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setForm({ ...form, [k]: e.target.value });
 
   async function add(e: React.FormEvent) {
@@ -35,8 +36,28 @@ export function ProofSection({ initial }: { initial: ProofDto[] }) {
     try { const n = await api<ProofDto>(`/api/profile/proof/${id}`, { method: "PATCH", body: { recheck: true } }); setItems((all) => all.map((p) => (p.id === id ? n : p))); } catch (err) { setError((err as Error).message); }
   }
 
+  async function importGithub(e: React.FormEvent) {
+    e.preventDefault();
+    setGh({ busy: true }); setError(null);
+    try {
+      const r = await api<{ items: ProofDto[]; created: number; updated: number; partial: string | null }>("/api/profile/github", { method: "POST", body: { username: gh.name ?? "" } });
+      setItems(r.items);
+      setGh({ name: gh.name, message: `Added ${r.created}, updated ${r.updated}. Delete anything you do not want.${r.partial ? ` ${r.partial}` : ""}` });
+    } catch (err) { setGh({ name: gh.name, error: (err as Error).message }); }
+  }
+
   return (
     <div className="grid gap-6">
+      <form onSubmit={importGithub} className="grid gap-3 rounded-lg border bg-surface p-4 sm:max-w-xl">
+        <Field id="gh-user" label="Import from GitHub" help="The quickest way to add proof. Your own repositories and merged pull requests to other projects.">
+          <div className="flex gap-2">
+            <Input id="gh-user" value={gh.name ?? ""} onChange={(e) => setGh({ name: e.target.value })} placeholder="GitHub username" maxLength={39} autoCapitalize="none" spellCheck={false} />
+            <Button type="submit" disabled={gh.busy || !(gh.name ?? "").trim()}>{gh.busy ? "Importing" : "Import"}</Button>
+          </div>
+        </Field>
+        {gh.error && <Notice tone="flag">{gh.error}</Notice>}
+        {gh.message && <Notice tone="proof">{gh.message}</Notice>}
+      </form>
       {error && <Notice tone="flag">{error}</Notice>}
       {items.length === 0 ? <Empty title="No proof yet">Add a link to something you built or shipped. You can finish without it, but emails are stronger with it.</Empty> : (
         <ul className="grid gap-3">

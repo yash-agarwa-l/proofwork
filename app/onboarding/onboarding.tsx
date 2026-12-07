@@ -11,6 +11,7 @@ import { BasicsForm } from "./basics-form";
 import { CvUpload } from "./cv-upload";
 import { FactsSection } from "./facts-section";
 import { GoalsForm } from "./goals-form";
+import { OptionalSection } from "./optional-section";
 import { ProofSection } from "./proof-section";
 
 export function Section({ id, title, children, hint }: { id: string; title: string; hint?: string; children: React.ReactNode }) {
@@ -26,7 +27,7 @@ export function Section({ id, title, children, hint }: { id: string; title: stri
 }
 
 export function Onboarding(props: {
-  isSample: boolean; sendsToGroq: boolean; initialFacts: FactDto[]; initialProof: ProofDto[]; initialBasics: BasicsDto; initialGoals: Goals;
+  isSample: boolean; sendsToGroq: boolean; initialFacts: FactDto[]; initialProof: ProofDto[]; initialBasics: BasicsDto; initialGoals: Goals; storyLine: string; voiceSample: string;
 }) {
   const [facts, setFacts] = useState(props.initialFacts);
   const [basics, setBasics] = useState(props.initialBasics);
@@ -63,6 +64,8 @@ export function Onboarding(props: {
       <Section id="goals" title="5. What you want">
         <GoalsForm initial={props.initialGoals} />
       </Section>
+
+      <OptionalSection storyLine={props.storyLine} voiceSample={props.voiceSample} />
 
       <div className="flex flex-wrap items-center gap-3 border-t pt-8">
         <Link href="/matches" className={cn(buttonStyles({ size: "lg" }))}>See my matches</Link>

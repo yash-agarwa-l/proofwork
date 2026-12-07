@@ -22,6 +22,8 @@ export default async function OnboardingPage() {
         initialFacts={facts.map(toFactDto)}
         initialProof={proof.map((p) => toProofDto(p, p.verified ? null : "This link did not open when it was checked."))}
         initialBasics={basicsOf(candidate)}
+        storyLine={candidate.storyLine ?? ""}
+        voiceSample={candidate.voiceSample ?? ""}
         initialGoals={Goals.parse(candidate.goals ?? {})}
       />
     </>
