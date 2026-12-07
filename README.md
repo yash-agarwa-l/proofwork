@@ -2,7 +2,7 @@
 
 Proofwork helps students and early-career engineers write cold emails to Indian startup founders, where **every claim is tied to a fact you can check**. A sentence that needs a source and does not have one cannot be sent.
 
-**Live demo:** https://proofwork-brown.vercel.app. Choose "Try the sample profile". It never emails real founders.
+**Live demo:** https://proofwork-brown.vercel.app. Choose "Try with sample CV". It never emails real founders.
 
 ## What it does
 
