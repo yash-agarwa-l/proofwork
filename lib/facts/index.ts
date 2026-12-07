@@ -1,4 +1,4 @@
-import type { CandidateFact, Founder, ProofItem, Startup } from "@/db/schema";
+import type { CandidateFact, Founder, FounderNote, ProofItem, Startup } from "@/db/schema";
 import type { FactRef, Sector } from "@/lib/contracts";
 import { SECTOR_LABEL, STAGE_LABEL } from "@/lib/labels";
 
@@ -72,4 +72,10 @@ export function startupFactRefs(s: Startup): FactRef[] {
   s.ossDependencies.forEach((v, i) => add("oss_dependencies", `${s.name} depends on ${v}`, i));
   if (s.recentSignal) add("recent_signal", `${s.recentSignal}${s.recentSignalDate ? ` (${s.recentSignalDate})` : ""}`, undefined, s.recentSignalUrl);
   return out;
+}
+
+/** The founder's own public words, as pasted by the candidate. */
+export const noteFactId = (id: string) => `note:${id}`;
+export function noteFactRefs(notes: FounderNote[], f: Pick<Founder, "fullName">): FactRef[] {
+  return notes.map((n) => ({ id: noteFactId(n.id), owner: "founder", text: `${f.fullName} wrote: ${n.text}`, sourceUrl: n.url }));
 }
