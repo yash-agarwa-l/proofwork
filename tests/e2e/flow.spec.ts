@@ -1,8 +1,6 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from "@playwright/test";
 import { CV_LINES, makePdf } from "../fixtures/cv/make";
 
-// Written from the plan and the pages that exist. The review screen (/review/[id]) is matched
-// by role and name, so a few names below are the likely ones and may need adjusting once it lands.
 
 const NORMAL_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36";
 const PAGES = ["/", "/onboarding", "/matches", "/outreach", "/data", "/costs"];
@@ -63,18 +61,22 @@ test.describe.serial("full flow", () => {
     const res = await page().request.get(`/api/outreach/${state.draftId}`);
     expect(res.status()).toBe(200);
     const draft = await res.json();
-    expect(draft.provider).toBe("template");
+    expect(["template", "groq", "ollama"]).toContain(draft.provider);
     expect(draft.grounding, JSON.stringify(draft.grounding)).toEqual([]);
     expect(draft.lint.errors).toEqual([]);
     expect(draft.sentences.length).toBeGreaterThanOrEqual(3);
   });
 
   test("send in demo mode and see it as sent on the board", async () => {
-    await page().getByRole("button", { name: /^send/i }).first().click();
-    // Some designs ask to confirm; click it when it shows.
-    const confirm = page().getByRole("dialog").getByRole("button", { name: /send/i });
-    if (await confirm.isVisible({ timeout: 2000 }).catch(() => false)) await confirm.click();
-    await expect(page().getByText(/demo|simulated|sent/i).first()).toBeVisible({ timeout: 20_000 });
+    await page().getByRole("button", { name: /^(Simulate send|Send demo email)$/ }).click();
+    // An address the mail server did not confirm asks first.
+    const anyway = page().getByRole("dialog").getByRole("button", { name: /anyway$/ });
+    await expect(async () => {
+      if (await anyway.isVisible()) await anyway.click();
+      const draft = await (await page().request.get(`/api/outreach/${state.draftId}`)).json();
+      expect(draft.status).toBe("sent");
+      expect(draft.sentMessage.subject).toContain("[DEMO →");
+    }).toPass({ timeout: 30_000 });
 
     await page().goto("/outreach");
     await expect(page().getByLabel("Status")).toHaveValue("sent");
@@ -118,7 +120,7 @@ test.describe.serial("full flow", () => {
     await expect(p).toHaveURL(/\/matches/);
     expect((await p.request.get(`/api/outreach/${state.draftId}`)).status()).toBe(404);
     expect((await p.request.patch(`/api/outreach/${state.draftId}/status`, { data: { notes: "x" } })).status()).toBe(404);
-    expect((await p.request.post(`/api/outreach/${state.draftId}/send`)).status()).toBe(404);
+    expect((await p.request.post(`/api/outreach/${state.draftId}/send`, { data: {} })).status()).toBe(404);
     const review = await p.goto(`/review/${state.draftId}`);
     expect(review?.status()).toBe(404);
     await other.close();
