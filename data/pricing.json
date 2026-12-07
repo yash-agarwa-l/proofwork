@@ -1,0 +1,95 @@
+{
+  "checkedOn": "2026-12-07",
+  "usdInr": {
+    "rate": 92.98,
+    "asOf": "2026-12-04",
+    "sourceUrl": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR"
+  },
+  "emailTools": [
+    {
+      "name": "Hunter",
+      "plan": "Free",
+      "priceUsdPerMonth": 0,
+      "creditsPerMonth": 50,
+      "usdPer1000": null,
+      "what": "Free plan, 50 credits a month",
+      "sourceUrl": "https://hunter.io/pricing"
+    },
+    {
+      "name": "Hunter",
+      "plan": "Starter (monthly billing)",
+      "priceUsdPerMonth": 49,
+      "creditsPerMonth": 2000,
+      "usdPer1000": 24.5,
+      "what": "2,000 credits a month, 3 connected email accounts",
+      "sourceUrl": "https://hunter.io/pricing"
+    },
+    {
+      "name": "Hunter",
+      "plan": "Starter (yearly billing, $34/month)",
+      "priceUsdPerMonth": 34,
+      "creditsPerMonth": 2000,
+      "usdPer1000": 17.0,
+      "what": "2,000 credits a month, billed yearly at $408",
+      "sourceUrl": "https://hunter.io/pricing"
+    },
+    {
+      "name": "Apollo",
+      "plan": "Basic",
+      "priceUsdPerMonth": null,
+      "creditsPerMonth": null,
+      "usdPer1000": null,
+      "what": "Per-user price not readable on official page",
+      "sourceUrl": "https://www.apollo.io/pricing"
+    },
+    {
+      "name": "ZeroBounce",
+      "plan": "Pay as you go, 2,000 credits",
+      "priceUsdPerMonth": null,
+      "creditsPerMonth": null,
+      "usdPer1000": 19.5,
+      "what": "One-off 2,000-credit pack at $39 (minimum purchase)",
+      "sourceUrl": "https://www.zerobounce.net/pricing"
+    },
+    {
+      "name": "ZeroBounce",
+      "plan": "ZeroBounce ONE (monthly)",
+      "priceUsdPerMonth": 99,
+      "creditsPerMonth": 10000,
+      "usdPer1000": 9.9,
+      "what": "Monthly subscription, minimum 10,000 credits",
+      "sourceUrl": "https://www.zerobounce.net/pricing"
+    },
+    {
+      "name": "NeverBounce",
+      "plan": "Pay as you go, 1,000 credits",
+      "priceUsdPerMonth": null,
+      "creditsPerMonth": null,
+      "usdPer1000": 8,
+      "what": "Pay-as-you-go credits, $8 per 1,000",
+      "sourceUrl": "https://www.neverbounce.com/pricing"
+    }
+  ],
+  "llm": [
+    {
+      "provider": "Groq",
+      "model": "openai/gpt-oss-120b",
+      "inputUsdPerMTok": 0.33,
+      "outputUsdPerMTok": 0.71,
+      "freeTier": null,
+      "sourceUrl": "https://console.groq.com/docs/models"
+    }
+  ],
+  "vps": [
+    {
+      "name": "DigitalOcean Basic Droplet (512 MiB, 1 vCPU, 10 GiB SSD)",
+      "priceUsdPerMonth": 4,
+      "sourceUrl": "https://www.digitalocean.com/pricing/droplets"
+    }
+  ],
+  "notFound": [
+    "Apollo: per-user monthly and annual prices and credit allowances (official page lists none)",
+    "Groq openai/gpt-oss-120b free tier: not stated on the fetched page",
+    "ZeroBounce: API page quotes $0.0138 per credit, pricing page implies $0.0195 per credit; pricing page figure used"
+  ]
+}
