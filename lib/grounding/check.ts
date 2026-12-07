@@ -71,7 +71,9 @@ export function checkGrounding({ sentences, facts, knownEntities, context }: Gro
   const nameKeys = (...names: (string | undefined)[]) => names.flatMap((n) => (n ? [key(n), ...key(n).split(" ")] : [])).filter(Boolean);
 
   const report: GroundingReport = [];
-  sentences.forEach((s, sentenceIndex) => {
+  // Models often write "15‑minute" with a special hyphen, or use special spaces.
+  const plain = (t: string) => t.replace(/[\u2010-\u2012]/g, "-").replace(/[\u00a0\u202f\u2009]/g, " ");
+  sentences.map((s) => ({ ...s, text: plain(s.text) })).forEach((s, sentenceIndex) => {
     const cited = s.factIds.map((id) => byId.get(id));
     const missing = cited.some((f) => f === undefined);
     const valid = s.factIds.filter((id) => byId.has(id));

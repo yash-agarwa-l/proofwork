@@ -16,6 +16,11 @@ it("does not let a sum of money support a count, or a count support a sum", () =
   expect(flagged("You raised ₹4 crore.", "body", ["b"])).toEqual([]);
 });
 
+it("reads numbers written with special hyphens and spaces", () => {
+  expect(flagged("Could we have a 15\u2011minute call?", "ask", [])).toEqual([]);
+  expect(flagged("You deliver 60\u202f000 meals.")).not.toEqual([]);
+});
+
 it("lets an ask count its own questions, and nothing else", () => {
   expect(flagged("Could I ask three questions about your first kitchen?", "ask", [])).toEqual([]);
   expect(flagged("Could we talk about your three kitchens?", "ask", [])).toEqual(["three"]);
