@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Badge, Button, Card } from "@/components/ui";
+import { buttonStyles } from "@/components/ui/button-styles";
+import { Badge, Button, EmptyState } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
-export type QueueRow = { id: string; founder: string; startup: string; status: string };
+export type QueueRow = { id: string; founder: string; startup: string; status: string; /** Null when it could not be checked. */ problems: number | null };
 
 const typing = (el: EventTarget | null) => el instanceof HTMLElement && (el.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName));
 
@@ -33,23 +34,29 @@ export function Queue({ rows }: { rows: QueueRow[] }) {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  if (shown.length === 0) return <Card><p>You skipped every draft. <Link href="/outreach" className="underline">Go to Outreach</Link> or reload this page to see them again.</p></Card>;
+  if (shown.length === 0) return <EmptyState title="You skipped every draft" action={<Link href="/outreach" className={buttonStyles({ variant: "secondary" })}>Go to Outreach</Link>}>Reload this page to see them again.</EmptyState>;
   return (
     <div className="grid gap-4">
       <div className="flex flex-wrap gap-2" role="toolbar" aria-label="Review queue">
-        <Button variant="secondary" size="sm" onClick={prev} disabled={at === 0}>Previous (K)</Button>
-        <Button variant="secondary" size="sm" onClick={next} disabled={at >= shown.length - 1}>Next (J)</Button>
-        <Button size="sm" onClick={edit}>Edit (E)</Button>
-        <Button variant="secondary" size="sm" onClick={skip}>Skip (X)</Button>
+        <Button variant="secondary" onClick={prev} disabled={at === 0}>Previous (K)</Button>
+        <Button variant="secondary" onClick={next} disabled={at >= shown.length - 1}>Next (J)</Button>
+        <Button onClick={edit}>Edit (E)</Button>
+        <Button variant="secondary" onClick={skip}>Skip (X)</Button>
       </div>
       <p className="text-sm text-muted">Shortcuts: J next, K previous, E edit, X skip. Nothing here sends an email.</p>
-      <ul className="grid gap-3" aria-label="Drafts">
+      <ul className="divide-y border-y" aria-label="Drafts">
         {shown.map((r) => (
-          <li key={r.id}>
-            <Card aria-current={r === current ? "true" : undefined} className={cn("flex items-center justify-between gap-4", r === current && "border-verified ring-2 ring-verified/30")}>
-              <span><span className="font-medium">{r.founder}</span> <span className="text-muted">at {r.startup}</span>{r.status === "scheduled" && <Badge className="ml-2">Scheduled</Badge>}</span>
-              <Link href={`/review/${r.id}`} className="underline">Review</Link>
-            </Card>
+          <li key={r.id} aria-current={r === current ? "true" : undefined} className={cn("flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-l-2 border-l-transparent py-4 pl-4", r === current && "border-l-ink bg-highlight-soft")}>
+            <div className="min-w-0">
+              <p><span className="font-medium">{r.founder}</span> <span className="text-muted">at {r.startup}</span></p>
+              <p className="mt-1 flex flex-wrap items-center gap-2 text-sm">
+                {r.problems === null ? <span className="text-muted">Not checked</span>
+                  : r.problems === 0 ? <Badge tone="verified">Ready to send</Badge>
+                  : <Badge tone="danger">{r.problems} {r.problems === 1 ? "problem" : "problems"} to fix</Badge>}
+                {r.status === "scheduled" && <Badge>Scheduled</Badge>}
+              </p>
+            </div>
+            <Link href={`/review/${r.id}`} aria-label={`Review the email to ${r.founder}`} className={buttonStyles({ variant: "secondary" })}>Review</Link>
           </li>
         ))}
       </ul>
