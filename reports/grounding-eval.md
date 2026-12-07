@@ -35,4 +35,9 @@ None.
 
 ## Live model run
 
-Not run: not requested (run with --live). No model numbers are reported.
+Model openai/gpt-oss-120b, 20 fixtures, 93 sentences in the first drafts. Drafts come from the product's own prompt and structure rules, with the facts of each fixture. "After" is one regeneration with the flags listed. Sentences still flagged are shown in red and block sending. Rates are per sentence, and come from the checker, so they share its known misses.
+
+| | Unsourced body sentences | Sentences with unknown entities | Any flag |
+|---|---|---|---|
+| Before the check | 0% | 0% | 15% |
+| After one regeneration | 0% | 1% | 3% |
