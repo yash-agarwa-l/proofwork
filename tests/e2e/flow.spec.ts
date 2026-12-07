@@ -26,6 +26,7 @@ test.describe.serial("full flow", () => {
     await page().goto("/");
     await page().getByRole("button", { name: "Start with my CV" }).click();
     await expect(page()).toHaveURL(/\/onboarding/);
+    await page().waitForLoadState("networkidle");
     await page().getByLabel("CV file").setInputFiles({ name: "riya-verma-cv.pdf", mimeType: "application/pdf", buffer: makePdf(CV_LINES) });
     await expect(page().getByText(/Found \d+ new facts?/)).toBeVisible({ timeout: 30_000 });
   });
@@ -41,6 +42,7 @@ test.describe.serial("full flow", () => {
     await page().getByRole("link", { name: "See my matches" }).click();
     await expect(page()).toHaveURL(/\/matches/);
     const cards = page().locator("main ol > li");
+    await expect(cards.first().getByRole("heading", { level: 2 })).toBeVisible(); // the skeleton shows first
     expect(await cards.count(), "needs at least 5 startups in the database").toBeGreaterThanOrEqual(5);
     for (const i of [0, 1, 2, 3, 4]) {
       await expect(cards.nth(i).getByRole("heading", { level: 2 })).toBeVisible();
@@ -121,8 +123,12 @@ test.describe.serial("full flow", () => {
     expect((await p.request.get(`/api/outreach/${state.draftId}`)).status()).toBe(404);
     expect((await p.request.patch(`/api/outreach/${state.draftId}/status`, { data: { notes: "x" } })).status()).toBe(404);
     expect((await p.request.post(`/api/outreach/${state.draftId}/send`, { data: {} })).status()).toBe(404);
+    // The page streams a skeleton first, so its status is 200. What counts is that nothing of the draft is sent.
     const review = await p.goto(`/review/${state.draftId}`);
-    expect(review?.status()).toBe(404);
+    await expect(p.getByText("This page does not exist")).toBeVisible();
+    const html = (await review!.text()) + (await p.content());
+    const draft = await (await page().request.get(`/api/outreach/${state.draftId}`)).json();
+    for (const secret of [draft.subject, draft.founderName, draft.proofSlug, draft.sentences[1].text]) expect(html).not.toContain(secret);
     await other.close();
   });
 });
