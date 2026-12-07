@@ -225,6 +225,41 @@ export const contact = pgTable("contact", {
   community: text("community"),
 });
 
+/** Something the founder wrote in public, pasted by the candidate with its link. It can be cited like any other fact. */
+export const founderNote = pgTable("founder_note", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  candidateId: candidateId(),
+  founderId: founderId(),
+  text: text("text").notNull(),
+  url: text("url").notNull(),
+  createdAt: createdAt(),
+});
+
+/** A follow-up is a draft until the candidate sends it. At most two per outreach. */
+export const followUp = pgTable("follow_up", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  outreachId: uuid("outreach_id").notNull().references(() => outreach.id, { onDelete: "cascade" }),
+  number: integer("number").notNull(),
+  /** What is new since the last email, such as a proof item or recent news. */
+  reason: text("reason").notNull(),
+  sentences: jsonb("sentences").$type<Sentence[]>().notNull().default([]),
+  body: text("body").notNull(),
+  /** "draft", "sending" or "sent" */
+  status: text("status").notNull().default("draft"),
+  sentAt: ts("sent_at"),
+  messageId: text("message_id"),
+  sentVia: text("sent_via"),
+  sentMessage: jsonb("sent_message").$type<SentMessage>(),
+  createdAt: createdAt(),
+}, (t) => [unique("follow_up_outreach_number").on(t.outreachId, t.number)]);
+
+/** Small pieces of state for scheduled work, such as the time of the last mailbox check. */
+export const appState = pgTable("app_state", {
+  key: text("key").primaryKey(),
+  value: jsonb("value").notNull(),
+  updatedAt: ts("updated_at").notNull().defaultNow(),
+});
+
 export const llmUsage = pgTable("llm_usage", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
   ts: ts("ts").notNull().defaultNow(),
@@ -263,3 +298,6 @@ export type EmailCandidate = typeof emailCandidate.$inferSelect;
 export type DomainProfile = typeof domainProfile.$inferSelect;
 export type Outreach = typeof outreach.$inferSelect;
 export type ProofPage = typeof proofPage.$inferSelect;
+export type FounderNote = typeof founderNote.$inferSelect;
+export type FollowUp = typeof followUp.$inferSelect;
+export type Contact = typeof contact.$inferSelect;
