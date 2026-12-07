@@ -1,0 +1,48 @@
+Yash Agarwal
+LinkedIn | GitHub | Portfolio
+Education
+Thapar Institute of Engineering and Technology, Punjab, India Aug 2023 - Jun 2027
+Bachelor of Technology in Computer Science and Engineering CGPA: 8.57
+Experience
+Salesforce | Software Engineering Intern (AMTS) May 2026 - Jul 2026
+• Instrumented a core metadata extraction data pipeline feeding Data Cloud and Agentforce for rate, errors,
+duration, saturation, and availability per stage, plus blocked processes and the dead-letter queue.
+• Enabled production incident triage ahead of GA by designing 60+ Grafana panels, using Splunk for root-cause
+analysis, and building debugging tooling for on-call, with every change through code review.
+Nivvesh | Software Development Intern Link Mar 2026 - Apr 2026
+• Delivered a fintech backend solo: Python (FastAPI) REST APIs on PostgreSQL, schema design, and query indexing.
+Sentinal Innovations | Software Development Intern Jul 2024 - Nov 2024
+• Shipped 45+ PRs solo on two ERP business systems for 3,000+ hospitals and 100+ distributors, translating
+stakeholder ordering and booking requirements into features.
+Open Source
+Google Summer of Code 2026 | Contributor, Apache Software Foundation Link Feb 2026 - Aug 2026
+• Shipped Swift and Dart gRPC code generators in Apache Fory 1.7.0 (8 merged PRs), swapping Protobuf for Fory
+serialization (2.6x-12x Protobuf’s throughput in Fory’s Dart benchmarks), with integration tests in CI.
+• Restored cross-language interop between Swift and Java by tracing a reference-tracking bug to wire-format flags.
+Zulip | Open Source Developer Link Nov 2025 - Apr 2026
+• Merged 12 PRs into an open-source chat client through strict maintainer code review.
+• Shipped @-mention autocomplete for custom profile fields, RTL UI fixes, and an Android build fix, with automated tests.
+Projects
+Salongraphy | Node.js, TypeScript, PostgreSQL, Redis, Docker App Site Aug 2026
+• Launched a live job platform used by 50+ users by building its REST API with third-party integrations (Razorpay,
+Play Billing, Firebase) and CI/CD deploys via GitHub Actions and Docker.
+• Implemented paywall and coupon trial business logic, and moved notifications to an asynchronous Redis job queue.
+Solstice | Java 17, Maven, JUnit, Apache Flink, Kubernetes Link Jan 2026 - Present
+• Cut job suspensions 92 to 14 with zero wasted, keeping 92% of avoided carbon in 14-day simulated grid replays, by
+developing a Java controller that pauses stateful data pipelines with exactly-once savepoints.
+• Orchestrated Flink jobs on Kubernetes through a custom CRD and reconciliation loop, packaged as a Helm chart.
+Vajra, Next-Generation Firewall | C++, DPDK, Python, FastAPI, Linux Link Nov 2025
+• Engineered a high-throughput packet pipeline in C++ over DPDK kernel bypass with Suricata inspection, streaming
+live detections over WebSocket into a cross-platform Flutter operator console.
+Technical Skills
+Languages: Java, Python, C++, TypeScript, JavaScript, SQL, Dart
+Backend & Data: REST APIs, gRPC, Node.js, FastAPI, PostgreSQL, Redis, Data Pipelines
+Cloud & DevOps: Docker, Kubernetes, Helm, AWS, GCP, GitHub Actions CI/CD, Linux, Grafana, Splunk
+Mobile & Web: Flutter, Android, React/Next.js, Play Store release
+Fundamentals: Data Structures, Algorithms, OOP, DBMS, Operating Systems, Computer Networks
+Leadership & Achievements
+• Tech Lead, Google Developer Groups on Campus, Thapar (Jun 2025 - Jul 2026): led a 50-member team, ran 6+
+workshops on Git, backend, app development, and open source, and managed the club’s VMs on GCP.
+• Founder, Ergane Foundation (Oct 2026 - Present): student OSS org; 58 PRs from 11 contributors across 5 projects
+in month one.
+• National Winner, Smart India Hackathon 2025 (Vajra, next-gen firewall); judge, Thapar SIH 2026 internal round.

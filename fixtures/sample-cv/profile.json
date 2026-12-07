@@ -1,0 +1,228 @@
+{
+  "label": "Sample: Yash Agarwal (the builder of this tool)",
+  "fullName": "Yash Agarwal",
+  "headline": "Computer science student at Thapar, GSoC 2026 contributor to the Apache Software Foundation",
+  "storyLine": null,
+  "goals": {
+    "roles": [
+      "Full-stack engineering intern"
+    ],
+    "stages": [],
+    "cities": [],
+    "remoteOk": true,
+    "domains": [
+      "devtools",
+      "ai",
+      "fintech"
+    ],
+    "wantToLearn": ""
+  },
+  "facts": [
+    {
+      "kind": "education",
+      "value": "Thapar Institute of Engineering and Technology",
+      "sourceSpan": "Thapar Institute of Engineering and Technology, Punjab, India Aug 2023 - Jun 2027"
+    },
+    {
+      "kind": "company",
+      "value": "Salesforce",
+      "sourceSpan": "Salesforce | Software Engineering Intern (AMTS) May 2026 - Jul 2026"
+    },
+    {
+      "kind": "company",
+      "value": "Nivvesh",
+      "sourceSpan": "Nivvesh | Software Development Intern"
+    },
+    {
+      "kind": "company",
+      "value": "Sentinal Innovations",
+      "sourceSpan": "Sentinal Innovations | Software Development Intern Jul 2024 - Nov 2024"
+    },
+    {
+      "kind": "community",
+      "value": "Google Summer of Code",
+      "sourceSpan": "Google Summer of Code 2026 | Contributor, Apache Software Foundation"
+    },
+    {
+      "kind": "community",
+      "value": "Apache Software Foundation",
+      "sourceSpan": "Google Summer of Code 2026 | Contributor, Apache Software Foundation"
+    },
+    {
+      "kind": "community",
+      "value": "Google Developer Groups",
+      "sourceSpan": "Tech Lead, Google Developer Groups on Campus, Thapar (Jun 2025 - Jul 2026)"
+    },
+    {
+      "kind": "community",
+      "value": "Smart India Hackathon",
+      "sourceSpan": "National Winner, Smart India Hackathon 2025 (Vajra, next-gen firewall)"
+    },
+    {
+      "kind": "skill",
+      "value": "Java",
+      "sourceSpan": "Languages: Java, Python, C++, TypeScript, JavaScript, SQL, Dart"
+    },
+    {
+      "kind": "skill",
+      "value": "Python",
+      "sourceSpan": "Languages: Java, Python, C++, TypeScript, JavaScript, SQL, Dart"
+    },
+    {
+      "kind": "skill",
+      "value": "C++",
+      "sourceSpan": "Languages: Java, Python, C++, TypeScript, JavaScript, SQL, Dart"
+    },
+    {
+      "kind": "skill",
+      "value": "TypeScript",
+      "sourceSpan": "Languages: Java, Python, C++, TypeScript, JavaScript, SQL, Dart"
+    },
+    {
+      "kind": "skill",
+      "value": "JavaScript",
+      "sourceSpan": "Languages: Java, Python, C++, TypeScript, JavaScript, SQL, Dart"
+    },
+    {
+      "kind": "skill",
+      "value": "Dart",
+      "sourceSpan": "Languages: Java, Python, C++, TypeScript, JavaScript, SQL, Dart"
+    },
+    {
+      "kind": "skill",
+      "value": "gRPC",
+      "sourceSpan": "Backend & Data: REST APIs, gRPC, Node.js, FastAPI, PostgreSQL, Redis, Data Pipelines"
+    },
+    {
+      "kind": "skill",
+      "value": "Node.js",
+      "sourceSpan": "Backend & Data: REST APIs, gRPC, Node.js, FastAPI, PostgreSQL, Redis, Data Pipelines"
+    },
+    {
+      "kind": "skill",
+      "value": "FastAPI",
+      "sourceSpan": "Backend & Data: REST APIs, gRPC, Node.js, FastAPI, PostgreSQL, Redis, Data Pipelines"
+    },
+    {
+      "kind": "skill",
+      "value": "PostgreSQL",
+      "sourceSpan": "Backend & Data: REST APIs, gRPC, Node.js, FastAPI, PostgreSQL, Redis, Data Pipelines"
+    },
+    {
+      "kind": "skill",
+      "value": "Redis",
+      "sourceSpan": "Backend & Data: REST APIs, gRPC, Node.js, FastAPI, PostgreSQL, Redis, Data Pipelines"
+    },
+    {
+      "kind": "skill",
+      "value": "Docker",
+      "sourceSpan": "Cloud & DevOps: Docker, Kubernetes, Helm, AWS, GCP, GitHub Actions CI/CD, Linux, Grafana, Splunk"
+    },
+    {
+      "kind": "skill",
+      "value": "Kubernetes",
+      "sourceSpan": "Cloud & DevOps: Docker, Kubernetes, Helm, AWS, GCP, GitHub Actions CI/CD, Linux, Grafana, Splunk"
+    },
+    {
+      "kind": "skill",
+      "value": "AWS",
+      "sourceSpan": "Cloud & DevOps: Docker, Kubernetes, Helm, AWS, GCP, GitHub Actions CI/CD, Linux, Grafana, Splunk"
+    },
+    {
+      "kind": "skill",
+      "value": "GCP",
+      "sourceSpan": "Cloud & DevOps: Docker, Kubernetes, Helm, AWS, GCP, GitHub Actions CI/CD, Linux, Grafana, Splunk"
+    },
+    {
+      "kind": "skill",
+      "value": "Grafana",
+      "sourceSpan": "Cloud & DevOps: Docker, Kubernetes, Helm, AWS, GCP, GitHub Actions CI/CD, Linux, Grafana, Splunk"
+    },
+    {
+      "kind": "skill",
+      "value": "Flutter",
+      "sourceSpan": "Mobile & Web: Flutter, Android, React/Next.js, Play Store release"
+    },
+    {
+      "kind": "skill",
+      "value": "React",
+      "sourceSpan": "Mobile & Web: Flutter, Android, React/Next.js, Play Store release"
+    },
+    {
+      "kind": "skill",
+      "value": "Next.js",
+      "sourceSpan": "Mobile & Web: Flutter, Android, React/Next.js, Play Store release"
+    },
+    {
+      "kind": "achievement",
+      "value": "National Winner, Smart India Hackathon 2025",
+      "sourceSpan": "National Winner, Smart India Hackathon 2025 (Vajra, next-gen firewall)"
+    }
+  ],
+  "proof": [
+    {
+      "kind": "pr",
+      "title": "Swift and Dart gRPC code generators in Apache Fory 1.7.0",
+      "url": "https://gist.github.com/yash-agarwa-l/372a26d7c0bca4027716d1147aecee22",
+      "summary": "They replace Protobuf with Fory serialization, with integration tests in CI",
+      "skills": [
+        "Dart",
+        "gRPC"
+      ],
+      "metric": "8 merged PRs",
+      "targetRepo": "apache/fory"
+    },
+    {
+      "kind": "launch",
+      "title": "Salongraphy",
+      "url": "https://salongraphy.in/",
+      "summary": "A live job platform with its own REST API, payments and automated deploys",
+      "skills": [
+        "Node.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Redis",
+        "Docker"
+      ],
+      "metric": "Used by 50+ users"
+    },
+    {
+      "kind": "repo",
+      "title": "Solstice",
+      "url": "https://github.com/Ergane-Foundation/solstice",
+      "summary": "A Java controller that pauses stateful data pipelines with exactly-once savepoints",
+      "skills": [
+        "Java",
+        "Apache Flink",
+        "Kubernetes",
+        "Helm"
+      ],
+      "metric": "Cut job suspensions from 92 to 14 in simulated 14-day replays"
+    },
+    {
+      "kind": "award",
+      "title": "Vajra, a next-generation firewall",
+      "url": "https://github.com/Ergane-Foundation/vajra",
+      "summary": "National Winner, Smart India Hackathon 2025",
+      "skills": [
+        "C++",
+        "Python",
+        "FastAPI",
+        "Linux",
+        "Flutter"
+      ]
+    },
+    {
+      "kind": "pr",
+      "title": "@-mention autocomplete for custom profile fields",
+      "url": "https://github.com/zulip/zulip-flutter/pulls?q=is%3Apr+author%3Ayash-agarwa-l+is%3Aclosed",
+      "summary": "",
+      "skills": [
+        "Flutter",
+        "Dart"
+      ],
+      "metric": "12 merged PRs",
+      "targetRepo": "zulip/zulip-flutter"
+    }
+  ]
+}
