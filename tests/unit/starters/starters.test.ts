@@ -1,6 +1,6 @@
 import "../../helpers/session";
 import { afterEach, expect, it, vi } from "vitest";
-import { getStarters } from "@/lib/starters";
+import { getStarters, unsupportedPraise } from "@/lib/starters";
 import { seedBasic } from "../../fixtures";
 import { setupTestDb } from "../../helpers/db";
 
@@ -23,4 +23,9 @@ it("uses only confirmed overlap, and drops a starter the model invents", async (
   const ai = await getStarters(d.candidate, d.founder.id);
   expect(JSON.stringify(ai)).not.toContain("Series B");
   expect(ai.starters.length).toBeGreaterThan(0);
+});
+
+it("refuses praise that no fact supports", () => {
+  expect(unsupportedPraise("Your launch highlights rapid growth.", ["Launched on YC"])).toEqual(["rapid", "growth"]);
+  expect(unsupportedPraise("How did you handle the growth?", ["Revenue growth was 40%"])).toEqual([]);
 });
