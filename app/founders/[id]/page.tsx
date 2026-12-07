@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Badge, Card } from "@/components/ui";
-import { Breakdown, EmailBadge, ReasonList, SourceLink } from "@/app/matches/parts";
+import { ScoreBar } from "@/components/ui/score-bar";
+import { Breakdown, EmailBadge, ReasonList } from "@/app/matches/parts";
 import type { FactRef } from "@/lib/contracts";
 import { HttpError } from "@/lib/http";
 import { STAGE_LABEL } from "@/lib/labels";
@@ -19,15 +19,28 @@ import { WriteEmail } from "./write-email";
 export const metadata: Metadata = { title: "Founder" };
 export const dynamic = "force-dynamic";
 
-function FactList({ facts, shared }: { facts: FactRef[]; shared: Set<string> }) {
+function host(url?: string) {
+  const href = safeUrl(url);
+  if (!href) return null;
+  return { href, label: new URL(href).hostname.replace(/^www\./, "") };
+}
+
+/** A ruled list in mono. A fact you share is marked with the highlighter and the words "In common". */
+function FactList({ facts, shared, own }: { facts: FactRef[]; shared: Set<string>; own?: boolean }) {
   return (
-    <ul className="grid gap-2">
-      {facts.map((f) => (
-        <li key={f.id} className={shared.has(f.id) ? "rounded-md bg-verified-soft px-3 py-2" : "px-3 py-2"}>
-          {shared.has(f.id) && <Badge tone="proof" className="mr-2">In common</Badge>}
-          {f.text} <SourceLink url={f.sourceUrl} />
-        </li>
-      ))}
+    <ul className="divide-y border-y font-mono text-[13px] leading-relaxed">
+      {facts.map((f) => {
+        const src = host(f.sourceUrl);
+        const common = own || shared.has(f.id);
+        return (
+          <li key={f.id} className="grid gap-x-4 gap-y-1 py-3 sm:grid-cols-[minmax(0,1fr)_11rem]">
+            <span className="min-w-0 break-words"><span className={common ? "sourced" : ""}>{f.text}</span>{common && <span className="ml-2 font-sans text-sm font-medium">In common</span>}</span>
+            <span className="min-w-0 sm:text-right">
+              {src ? <a href={src.href} target="_blank" rel="noopener noreferrer" className="break-all text-verified underline underline-offset-2">{src.label}</a> : <span className="text-muted">{f.owner === "candidate" ? "From your profile" : "No source"}</span>}
+            </span>
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -44,54 +57,57 @@ export default async function FounderPage({ params }: { params: Promise<{ id: st
   ].filter((l): l is [string, string] => Boolean(l[1]));
   const careers = safeUrl(p.startup.careersUrl);
   return (
-    <div className="grid gap-8">
-      <div>
-        <Link href="/matches" className="text-sm text-muted underline underline-offset-2">Back to matches</Link>
-        <h1 className="mt-2 text-3xl font-semibold">{p.founder.fullName}</h1>
-        <p className="mt-1 text-muted">{[p.founder.role, p.startup.name].filter(Boolean).join(" at ")}</p>
-        <div className="mt-3 flex flex-wrap items-center gap-2">
+    <div className="grid gap-12">
+      <header className="grid gap-3">
+        <Link href="/matches" className="inline-flex min-h-10 items-center text-sm text-muted underline underline-offset-2">Back to matches</Link>
+        <h1 className="text-4xl sm:text-5xl">{p.founder.fullName}</h1>
+        <p className="text-lg text-muted">{[p.founder.role, p.startup.name].filter(Boolean).join(" at ")}</p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <EmailBadge cls={p.email?.class ?? null} confidence={p.email?.confidence ?? null} />
-          {links.map(([label, href]) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="text-sm text-verified underline underline-offset-2">{label}</a>)}
+          {links.map(([label, href]) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center text-sm text-verified underline underline-offset-2">{label}</a>)}
         </div>
-      </div>
+      </header>
 
-      <Card className="grid gap-3">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="font-semibold">How you match</h2>
-          <p className="text-2xl font-semibold tabular-nums">{Math.round(p.match.score)}<span className="text-sm font-normal text-muted"> / 100</span></p>
-        </div>
-        {p.match.reasons.length > 0 && <ReasonList reasons={p.match.reasons} refs={p.refs} />}
+      <section aria-labelledby="match-h" className="grid gap-4">
+        <h2 id="match-h" className="text-xl font-semibold">How you match</h2>
+        <ScoreBar score={p.match.score} parts={p.match.breakdown} className="max-w-xl" />
+        {p.match.reasons.length > 0 && (
+          <div className="grid gap-2">
+            <p className="text-sm text-muted">What you have in common. Open one to see the facts and their sources.</p>
+            <ReasonList reasons={p.match.reasons} refs={p.refs} />
+          </div>
+        )}
         {p.match.note && <p className="text-sm text-muted">{p.match.note}</p>}
-        <Breakdown rows={p.match.breakdown} excludedBy={p.match.excludedBy} />
-      </Card>
+        <div><Breakdown rows={p.match.breakdown} excludedBy={p.match.excludedBy} /></div>
+      </section>
 
-      {path && <IntroRequest path={path} candidateName={candidate.fullName} founderName={p.founder.fullName} startupName={p.startup.name} />}
-      <WriteEmail founderId={p.founder.id} name={p.founder.fullName} />
+      <section aria-labelledby="act-h" className="grid gap-4">
+        <h2 id="act-h" className="text-xl font-semibold">Reach out</h2>
+        {path && <IntroRequest path={path} candidateName={candidate.fullName} founderName={p.founder.fullName} startupName={p.startup.name} />}
+        <WriteEmail founderId={p.founder.id} name={p.founder.fullName} />
+      </section>
 
       <Starters founderId={p.founder.id} />
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section aria-labelledby="f-h" className="grid content-start gap-3">
-          <h2 id="f-h" className="font-semibold">{p.founder.fullName}</h2>
-          <FactList facts={p.founderFacts} shared={shared} />
-        </section>
-        <section aria-labelledby="s-h" className="grid content-start gap-3">
-          <h2 id="s-h" className="font-semibold">{p.startup.name}</h2>
-          <p className="flex flex-wrap gap-2 px-3 text-sm">
-            {p.startup.stage && <Badge>{STAGE_LABEL[p.startup.stage as keyof typeof STAGE_LABEL] ?? p.startup.stage}</Badge>}
-            {p.startup.city && <Badge>{p.startup.city}</Badge>}
-            {careers && <a href={careers} target="_blank" rel="noopener noreferrer" className="text-verified underline underline-offset-2">Careers{p.startup.careersLive === false ? " (page may be dead)" : ""}</a>}
-          </p>
-          <FactList facts={p.startupFacts} shared={shared} />
-        </section>
-      </div>
+      <section aria-labelledby="f-h" className="grid content-start gap-3">
+        <h2 id="f-h" className="text-xl font-semibold">Facts about {p.founder.fullName}</h2>
+        {p.founderFacts.length > 0 ? <FactList facts={p.founderFacts} shared={shared} /> : <p className="text-muted">No sourced facts yet.</p>}
+      </section>
+
+      <section aria-labelledby="s-h" className="grid content-start gap-3">
+        <h2 id="s-h" className="text-xl font-semibold">Facts about {p.startup.name}</h2>
+        <p className="flex flex-wrap items-center gap-x-4 text-sm text-muted">
+          {p.startup.stage && <span>{STAGE_LABEL[p.startup.stage as keyof typeof STAGE_LABEL] ?? p.startup.stage}</span>}
+          {p.startup.city && <span>{p.startup.city}</span>}
+          {careers && <a href={careers} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center text-verified underline underline-offset-2">Careers{p.startup.careersLive === false ? " (page may be dead)" : ""}</a>}
+        </p>
+        {p.startupFacts.length > 0 ? <FactList facts={p.startupFacts} shared={shared} /> : <p className="text-muted">No sourced facts yet.</p>}
+      </section>
 
       {p.yourFacts.length > 0 && (
         <section aria-labelledby="y-h" className="grid gap-3">
-          <h2 id="y-h" className="font-semibold">What you bring that overlaps</h2>
-          <ul className="grid gap-2">
-            {p.yourFacts.map((f) => <li key={f.id} className="rounded-md bg-verified-soft px-3 py-2">{f.text} <SourceLink url={f.sourceUrl} /></li>)}
-          </ul>
+          <h2 id="y-h" className="text-xl font-semibold">What you bring that overlaps</h2>
+          <FactList facts={p.yourFacts} shared={shared} own />
         </section>
       )}
     </div>

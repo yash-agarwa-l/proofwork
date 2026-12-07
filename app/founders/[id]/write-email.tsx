@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Button, Card, Notice } from "@/components/ui";
+import { Button, Notice } from "@/components/ui";
 import { api } from "@/lib/api";
 
 const MODES = [
@@ -29,19 +29,21 @@ export function WriteEmail({ founderId, name }: { founderId: string; name: strin
   }
 
   return (
-    <Card className="grid gap-4">
+    <div className="grid gap-4 rounded-lg border border-ink/25 bg-card p-4 sm:p-6">
       <fieldset className="grid gap-2">
-        <legend className="font-semibold">Write an email to {name}</legend>
+        <legend className="mb-2 font-display text-2xl">Write an email to {name}</legend>
         {MODES.map((m) => (
-          <label key={m.value} className="flex items-start gap-3 rounded-md border p-3 has-[:checked]:border-verified has-[:checked]:bg-verified-soft">
-            <input type="radio" name="mode" value={m.value} checked={mode === m.value} onChange={() => setMode(m.value)} className="mt-1" />
+          <label key={m.value} className="flex min-h-12 items-start gap-3 rounded-md border p-3 has-[:checked]:border-ink has-[:checked]:bg-highlight-soft">
+            <input type="radio" name="mode" value={m.value} checked={mode === m.value} onChange={() => setMode(m.value)} className="mt-1 size-4 accent-ink" />
             <span><span className="block font-medium">{m.title}</span><span className="block text-sm text-muted">{m.text}</span></span>
           </label>
         ))}
       </fieldset>
       {error && <Notice tone="flag">{error}</Notice>}
-      <div><Button onClick={go} disabled={busy}>{busy ? "Writing a draft…" : "Write an email"}</Button></div>
-      <p className="text-sm text-muted">You review and edit the draft before anything is sent.</p>
-    </Card>
+      <div className="flex flex-wrap items-center gap-4">
+        <Button size="lg" onClick={go} disabled={busy}>{busy ? "Writing a draft…" : "Write an email"}</Button>
+        <p className="text-sm text-muted">You review and edit the draft before anything is sent.</p>
+      </div>
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Card, Notice } from "@/components/ui";
+import { Button, Notice } from "@/components/ui";
 import { api } from "@/lib/api";
 import type { StartersResponse } from "@/lib/starters";
 
@@ -19,10 +19,10 @@ export function Starters({ founderId }: { founderId: string }) {
   }
 
   return (
-    <Card className="grid gap-4">
+    <section aria-labelledby="st-h" className="grid gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-semibold">Conversation starters</h2>
+          <h2 id="st-h" className="text-xl font-semibold">Conversation starters</h2>
           <p className="text-sm text-muted">Openers for a call or a meetup, using only what you have in common.</p>
         </div>
         <Button variant="secondary" disabled={busy} onClick={load}>{busy ? "Writing…" : data ? "Suggest again" : "Suggest starters"}</Button>
@@ -30,13 +30,13 @@ export function Starters({ founderId }: { founderId: string }) {
       {error && <Notice tone="flag">{error}</Notice>}
       {data && data.starters.length === 0 && <p className="text-sm text-muted">There is nothing confirmed in common to start from yet. Confirm more facts in your profile.</p>}
       {data && data.starters.length > 0 && (
-        <ul className="grid gap-3" aria-live="polite">
+        <ul className="divide-y border-y" aria-live="polite">
           {data.starters.map((s) => (
-            <li key={s.text} className="border-t pt-3">
+            <li key={s.text} className="py-3">
               <p>{s.text}</p>
               <details className="mt-1 text-sm text-muted">
-                <summary>Where this comes from</summary>
-                <ul className="mt-2 grid gap-1">
+                <summary className="inline-flex min-h-10 items-center underline underline-offset-2">Where this comes from</summary>
+                <ul className="mt-2 grid gap-1 font-mono text-[13px]">
                   {s.sources.map((f) => <li key={f.id}>{f.text}{isWeb(f.sourceUrl) && <> <a className="text-verified underline underline-offset-2" href={f.sourceUrl} target="_blank" rel="noopener noreferrer">Source</a></>}</li>)}
                 </ul>
               </details>
@@ -44,6 +44,6 @@ export function Starters({ founderId }: { founderId: string }) {
           ))}
         </ul>
       )}
-    </Card>
+    </section>
   );
 }
