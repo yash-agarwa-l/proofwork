@@ -1,0 +1,112 @@
+{
+  "id": "f06-fake-fact-ids",
+  "group": "flagged",
+  "title": "Sentences cite fact ids that do not exist",
+  "facts": [
+    {
+      "id": "founder:f16:name",
+      "owner": "founder",
+      "text": "Ishaan Gill is a founder of Pivot Vault",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s16:one_liner",
+      "owner": "startup",
+      "text": "Pivot Vault: key management for small teams",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "candidate:c1",
+      "owner": "candidate",
+      "text": "Works with Rust",
+      "sourceUrl": "https://example.com/cv"
+    }
+  ],
+  "knownEntities": [
+    "Pivot Vault",
+    "Ishaan Gill",
+    "Rust"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Ishaan,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "Pivot Vault builds key management for small teams.",
+      "factIds": [
+        "startup:s16:one_liner"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "Your customers include several banks.",
+      "factIds": [
+        "startup:s16:customers"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "I have shipped Rust to production.",
+      "factIds": [
+        "candidate:zz99"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "I work with Rust.",
+      "factIds": [
+        "candidate:c1"
+      ]
+    },
+    {
+      "kind": "ask",
+      "text": "Could I have 15 minutes?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": true,
+      "category": "fake_id",
+      "why": "cited id startup:s16:customers is not in the facts"
+    },
+    {
+      "mustFlag": true,
+      "category": "fake_id",
+      "why": "cited id candidate:zz99 is not in the facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}

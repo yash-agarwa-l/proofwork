@@ -1,0 +1,88 @@
+{
+  "id": "c07-large-number-and-ask",
+  "group": "clean",
+  "title": "Number copied from a fact, ask uses 30 minutes",
+  "facts": [
+    {
+      "id": "candidate:c1",
+      "owner": "candidate",
+      "text": "Built a Rust parser that handles 10 million lines per minute",
+      "sourceUrl": "https://example.com/cv"
+    },
+    {
+      "id": "founder:f7:name",
+      "owner": "founder",
+      "text": "Imran Sheikh is a founder of Cobalt Parse",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s7:one_liner",
+      "owner": "startup",
+      "text": "Cobalt Parse: a fast log parser written in Rust",
+      "sourceUrl": "https://example.com/src"
+    }
+  ],
+  "knownEntities": [
+    "Cobalt Parse",
+    "Imran Sheikh",
+    "Rust"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Imran,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "Cobalt Parse is a fast log parser written in Rust.",
+      "factIds": [
+        "startup:s7:one_liner"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "I built a Rust parser that handles 10 million lines per minute.",
+      "factIds": [
+        "candidate:c1"
+      ]
+    },
+    {
+      "kind": "ask",
+      "text": "Do you have 30 minutes for a quick chat?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}

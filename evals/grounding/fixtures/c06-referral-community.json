@@ -1,0 +1,96 @@
+{
+  "id": "c06-referral-community",
+  "group": "clean",
+  "title": "Referral ask, shared community",
+  "facts": [
+    {
+      "id": "candidate:c1",
+      "owner": "candidate",
+      "text": "Part of Google Summer of Code",
+      "sourceUrl": "https://example.com/cv"
+    },
+    {
+      "id": "founder:f6:name",
+      "owner": "founder",
+      "text": "Rohan Sethi is a founder of Quill Docs",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "founder:f6:communities",
+      "owner": "founder",
+      "text": "Rohan Sethi is part of Google Summer of Code",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s6:city",
+      "owner": "startup",
+      "text": "Quill Docs is based in Bengaluru",
+      "sourceUrl": "https://example.com/src"
+    }
+  ],
+  "knownEntities": [
+    "Quill Docs",
+    "Rohan Sethi",
+    "Google Summer of Code",
+    "Bengaluru"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Rohan,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "We were both part of Google Summer of Code.",
+      "factIds": [
+        "candidate:c1",
+        "founder:f6:communities"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "Quill Docs is based in Bengaluru, where I am looking for a team.",
+      "factIds": [
+        "startup:s6:city"
+      ]
+    },
+    {
+      "kind": "ask",
+      "text": "Could you point me to the right person to talk to about an internship?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}

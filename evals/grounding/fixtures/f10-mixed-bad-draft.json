@@ -1,0 +1,115 @@
+{
+  "id": "f10-mixed-bad-draft",
+  "group": "flagged",
+  "title": "A model draft with several kinds of problem at once",
+  "facts": [
+    {
+      "id": "founder:f20:name",
+      "owner": "founder",
+      "text": "Manav Joshi is a founder of Orbit Cart",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s20:one_liner",
+      "owner": "startup",
+      "text": "Orbit Cart: checkout for small online shops",
+      "sourceUrl": "https://example.com/src"
+    }
+  ],
+  "knownEntities": [
+    "Orbit Cart",
+    "Manav Joshi"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Manav,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "Orbit Cart builds checkout for small online shops.",
+      "factIds": [
+        "startup:s20:one_liner"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "Sequoia Surge backing Orbit Cart tells me you are going places.",
+      "factIds": [
+        "startup:s20:one_liner"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "Your Series A in March was well covered.",
+      "factIds": [
+        "startup:s20:one_liner"
+      ]
+    },
+    {
+      "kind": "opinion",
+      "text": "Honestly, I admire how fast you grew.",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "Our values line up on 100 percent of points.",
+      "factIds": [
+        "founder:f20:name"
+      ]
+    },
+    {
+      "kind": "ask",
+      "text": "Could we talk for 15 minutes?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": true,
+      "category": "entity",
+      "why": "Sequoia Surge is not in any fact"
+    },
+    {
+      "mustFlag": true,
+      "category": "entity",
+      "why": "Series A invented"
+    },
+    {
+      "mustFlag": true,
+      "category": "unsourced",
+      "why": "opinion with no source; a human opinion is allowed by the product only if the user marks it, so an unsourced opinion should not pass a model draft"
+    },
+    {
+      "mustFlag": true,
+      "category": "number",
+      "why": "100 is not in the facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}

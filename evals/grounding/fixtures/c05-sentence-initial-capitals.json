@@ -1,0 +1,107 @@
+{
+  "id": "c05-sentence-initial-capitals",
+  "group": "clean",
+  "title": "Sentence-initial words are capitalised but are not entities",
+  "facts": [
+    {
+      "id": "candidate:c1",
+      "owner": "candidate",
+      "text": "Interested in distributed systems",
+      "sourceUrl": "https://example.com/cv"
+    },
+    {
+      "id": "candidate:c2",
+      "owner": "candidate",
+      "text": "Works with Kubernetes",
+      "sourceUrl": "https://example.com/cv"
+    },
+    {
+      "id": "founder:f5:name",
+      "owner": "founder",
+      "text": "Nisha Rao is a founder of Harbor Metrics",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s5:one_liner",
+      "owner": "startup",
+      "text": "Harbor Metrics: cost dashboards for Kubernetes clusters",
+      "sourceUrl": "https://example.com/src"
+    }
+  ],
+  "knownEntities": [
+    "Harbor Metrics",
+    "Nisha Rao",
+    "Kubernetes"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Nisha,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "Recently I have been reading about cost dashboards for Kubernetes clusters.",
+      "factIds": [
+        "startup:s5:one_liner",
+        "candidate:c2"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "Building tools in this space is what I find most interesting about distributed systems.",
+      "factIds": [
+        "candidate:c1"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "Many teams struggle here, so Harbor Metrics caught my eye.",
+      "factIds": [
+        "startup:s5:one_liner"
+      ]
+    },
+    {
+      "kind": "ask",
+      "text": "Could I ask you two questions over 10 minutes?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}

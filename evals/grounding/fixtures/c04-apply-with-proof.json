@@ -1,0 +1,96 @@
+{
+  "id": "c04-apply-with-proof",
+  "group": "clean",
+  "title": "Apply mode citing a proof item",
+  "facts": [
+    {
+      "id": "proof:p1",
+      "owner": "proof",
+      "text": "Open-source PR merged into Tessera: faster index rebuilds. Uses Go",
+      "sourceUrl": "https://github.com/example/tessera/pull/41"
+    },
+    {
+      "id": "candidate:c1",
+      "owner": "candidate",
+      "text": "Works with Go",
+      "sourceUrl": "https://example.com/cv"
+    },
+    {
+      "id": "founder:f4:name",
+      "owner": "founder",
+      "text": "Dev Malhotra is a founder of Tessera Labs",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s4:tech_tags",
+      "owner": "startup",
+      "text": "Tessera Labs uses Go",
+      "sourceUrl": "https://example.com/src"
+    }
+  ],
+  "knownEntities": [
+    "Tessera Labs",
+    "Tessera",
+    "Dev Malhotra",
+    "Go"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Dev,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "Tessera Labs uses Go, and I work with Go too.",
+      "factIds": [
+        "startup:s4:tech_tags",
+        "candidate:c1"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "I had a pull request merged into Tessera that made index rebuilds faster.",
+      "factIds": [
+        "proof:p1"
+      ]
+    },
+    {
+      "kind": "ask",
+      "text": "Are you hiring an intern for the summer?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "f01-invented-funding-spellings",
+  "group": "flagged",
+  "title": "Invented funding rounds in several spellings; the startup is only at seed stage",
+  "facts": [
+    {
+      "id": "founder:f11:name",
+      "owner": "founder",
+      "text": "Leena Das is a founder of Juniper Pay",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s11:stage",
+      "owner": "startup",
+      "text": "Juniper Pay is at Seed stage",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s11:one_liner",
+      "owner": "startup",
+      "text": "Juniper Pay: payroll for small clinics",
+      "sourceUrl": "https://example.com/src"
+    }
+  ],
+  "knownEntities": [
+    "Juniper Pay",
+    "Leena Das"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Leena,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "Congratulations on your Series A.",
+      "factIds": [
+        "startup:s11:stage"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "Raising a Series-A round so quickly is rare.",
+      "factIds": [
+        "startup:s11:stage"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "Your series b plans sound ambitious.",
+      "factIds": [
+        "startup:s11:stage"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "Closing a $3M seed round is a real milestone.",
+      "factIds": [
+        "startup:s11:stage"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "Juniper Pay builds payroll for small clinics.",
+      "factIds": [
+        "startup:s11:one_liner"
+      ]
+    },
+    {
+      "kind": "ask",
+      "text": "Could I have 15 minutes to learn how you built it?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": true,
+      "category": "entity",
+      "why": "Series A is not in the facts; Juniper Pay is Seed stage"
+    },
+    {
+      "mustFlag": true,
+      "category": "entity",
+      "why": "hyphenated Series-A round invented"
+    },
+    {
+      "mustFlag": true,
+      "category": "funding",
+      "why": "lowercase Series B invented; no capitalised name and no digit"
+    },
+    {
+      "mustFlag": true,
+      "category": "number",
+      "why": "$3M is not in the facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}

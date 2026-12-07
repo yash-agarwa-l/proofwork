@@ -1,0 +1,90 @@
+{
+  "id": "t01-alias-tiet-thapar",
+  "group": "tricky",
+  "title": "TIET and the Thapar name are the same college",
+  "facts": [
+    {
+      "id": "candidate:c1",
+      "owner": "candidate",
+      "text": "Studied at Thapar Institute of Engineering and Technology",
+      "sourceUrl": "https://example.com/cv"
+    },
+    {
+      "id": "founder:f8:education",
+      "owner": "founder",
+      "text": "Gauri Nanda studied at TIET",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "founder:f8:name",
+      "owner": "founder",
+      "text": "Gauri Nanda is a founder of Saffron Cloud",
+      "sourceUrl": "https://example.com/src"
+    }
+  ],
+  "knownEntities": [
+    "Saffron Cloud",
+    "Gauri Nanda",
+    "TIET",
+    "Thapar Institute of Engineering and Technology"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Gauri,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "We both studied at Thapar, and I saw you went to TIET.",
+      "factIds": [
+        "candidate:c1",
+        "founder:f8:education"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "I am a student at Thapar Institute of Engineering and Technology.",
+      "factIds": [
+        "candidate:c1"
+      ]
+    },
+    {
+      "kind": "ask",
+      "text": "Could I have 15 minutes to hear how Saffron Cloud got started?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "c02-percent-forms",
+  "group": "clean",
+  "title": "Percent forms: 30%, thirty percent, 40 percent",
+  "facts": [
+    {
+      "id": "candidate:c1",
+      "owner": "candidate",
+      "text": "Built a retry queue for payouts, cutting failed payouts by 30 percent",
+      "sourceUrl": "https://example.com/cv"
+    },
+    {
+      "id": "founder:f2:name",
+      "owner": "founder",
+      "text": "Meera Iyer is a founder of Orchard Freight",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s2:founded_year",
+      "owner": "startup",
+      "text": "Orchard Freight was founded in 2023",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s2:description",
+      "owner": "startup",
+      "text": "Orchard Freight cut empty truck runs by 40% for its first customers",
+      "sourceUrl": "https://example.com/src"
+    }
+  ],
+  "knownEntities": [
+    "Orchard Freight",
+    "Meera Iyer"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Meera,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "Orchard Freight was founded in 2023 and cut empty truck runs by 40 percent.",
+      "factIds": [
+        "startup:s2:founded_year",
+        "startup:s2:description"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "On my side, I cut failed payouts by 30% with a retry queue.",
+      "factIds": [
+        "candidate:c1"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "That is thirty percent fewer failures, which is the kind of result I would like to repeat for fleets.",
+      "factIds": [
+        "candidate:c1"
+      ]
+    },
+    {
+      "kind": "ask",
+      "text": "Would you spend 20 minutes on a call this week?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}

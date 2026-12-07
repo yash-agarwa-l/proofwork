@@ -1,0 +1,100 @@
+{
+  "id": "t02-paraphrase-no-new-facts",
+  "group": "tricky",
+  "title": "Correct paraphrases and number words that match the facts",
+  "facts": [
+    {
+      "id": "candidate:c1",
+      "owner": "candidate",
+      "text": "Cut failed payouts by 30 percent with a retry queue",
+      "sourceUrl": "https://example.com/cv"
+    },
+    {
+      "id": "startup:s9:description",
+      "owner": "startup",
+      "text": "Basil Health books lab tests for 2 lakh patients",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "founder:f9:name",
+      "owner": "founder",
+      "text": "Tanvi Kapoor is a founder of Basil Health",
+      "sourceUrl": "https://example.com/src"
+    }
+  ],
+  "knownEntities": [
+    "Basil Health",
+    "Tanvi Kapoor"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Tanvi,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "Basil Health books lab tests for two lakh patients.",
+      "factIds": [
+        "startup:s9:description"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "In an earlier project, thirty percent of failed payouts went away after I added a retry queue.",
+      "factIds": [
+        "candidate:c1"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "That makes reliability work feel close to what a health booking product needs.",
+      "factIds": [
+        "candidate:c1",
+        "startup:s9:description"
+      ]
+    },
+    {
+      "kind": "ask",
+      "text": "Might you have 20 minutes next week?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}

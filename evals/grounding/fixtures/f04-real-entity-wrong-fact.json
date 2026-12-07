@@ -1,0 +1,108 @@
+{
+  "id": "f04-real-entity-wrong-fact",
+  "group": "flagged",
+  "title": "Real entities cited from the wrong fact",
+  "facts": [
+    {
+      "id": "founder:f14:name",
+      "owner": "founder",
+      "text": "Vikram Chauhan is a founder of Delta Grid",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "founder:f14:prior",
+      "owner": "founder",
+      "text": "Vikram Chauhan worked at Zepto",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s14:one_liner",
+      "owner": "startup",
+      "text": "Delta Grid: forecasting for power utilities",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "candidate:c1",
+      "owner": "candidate",
+      "text": "Worked at Swiggy",
+      "sourceUrl": "https://example.com/cv"
+    }
+  ],
+  "knownEntities": [
+    "Delta Grid",
+    "Vikram Chauhan",
+    "Zepto",
+    "Swiggy"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Vikram,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "You worked at Zepto before Delta Grid.",
+      "factIds": [
+        "founder:f14:prior",
+        "startup:s14:one_liner"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "You worked at Swiggy before starting Delta Grid.",
+      "factIds": [
+        "founder:f14:prior"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "I worked at Zepto and learned a lot there.",
+      "factIds": [
+        "candidate:c1"
+      ]
+    },
+    {
+      "kind": "ask",
+      "text": "Could I have 15 minutes on forecasting?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": true,
+      "category": "entity",
+      "why": "Swiggy is a known entity but belongs to the candidate's fact, not the cited founder fact"
+    },
+    {
+      "mustFlag": true,
+      "category": "entity",
+      "why": "Zepto is a founder fact; the candidate worked at Swiggy"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}

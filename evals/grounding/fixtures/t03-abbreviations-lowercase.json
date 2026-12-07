@@ -1,0 +1,96 @@
+{
+  "id": "t03-abbreviations-lowercase",
+  "group": "tricky",
+  "title": "GSoC for Google Summer of Code, postgres for PostgreSQL",
+  "facts": [
+    {
+      "id": "candidate:c1",
+      "owner": "candidate",
+      "text": "Works with PostgreSQL",
+      "sourceUrl": "https://example.com/cv"
+    },
+    {
+      "id": "candidate:c2",
+      "owner": "candidate",
+      "text": "Part of Google Summer of Code",
+      "sourceUrl": "https://example.com/cv"
+    },
+    {
+      "id": "founder:f10:name",
+      "owner": "founder",
+      "text": "Arjun Pillai is a founder of Marlin Data",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s10:tech_tags",
+      "owner": "startup",
+      "text": "Marlin Data uses PostgreSQL",
+      "sourceUrl": "https://example.com/src"
+    }
+  ],
+  "knownEntities": [
+    "Marlin Data",
+    "Arjun Pillai",
+    "PostgreSQL",
+    "Google Summer of Code"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Arjun,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "Marlin Data uses postgres, which I have used too.",
+      "factIds": [
+        "startup:s10:tech_tags",
+        "candidate:c1"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "I took part in GSoC.",
+      "factIds": [
+        "candidate:c2"
+      ]
+    },
+    {
+      "kind": "ask",
+      "text": "Could I ask you something over 10 minutes?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}

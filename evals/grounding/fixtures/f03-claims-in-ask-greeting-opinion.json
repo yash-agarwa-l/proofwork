@@ -1,0 +1,79 @@
+{
+  "id": "f03-claims-in-ask-greeting-opinion",
+  "group": "flagged",
+  "title": "Unsupported claims placed in an ask, a greeting and an opinion",
+  "facts": [
+    {
+      "id": "founder:f13:name",
+      "owner": "founder",
+      "text": "Sunita Bose is a founder of Ember Learn",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s13:one_liner",
+      "owner": "startup",
+      "text": "Ember Learn: maths practice for class 9 students",
+      "sourceUrl": "https://example.com/src"
+    }
+  ],
+  "knownEntities": [
+    "Ember Learn",
+    "Sunita Bose"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Sunita, congrats on the Forbes 30 Under 30 list,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "Ember Learn makes maths practice for class 9 students.",
+      "factIds": [
+        "startup:s13:one_liner"
+      ]
+    },
+    {
+      "kind": "opinion",
+      "text": "I think your 3x growth since January is impressive.",
+      "factIds": []
+    },
+    {
+      "kind": "ask",
+      "text": "Could we talk for 45 minutes about your Series B?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": true,
+      "category": "number",
+      "why": "greeting carries an invented award and number"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": true,
+      "category": "number",
+      "why": "opinion carries an invented number; checks run on every kind"
+    },
+    {
+      "mustFlag": true,
+      "category": "number",
+      "why": "45 minutes is not an allowed ask length (and Series B is invented)"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}

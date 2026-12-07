@@ -1,0 +1,112 @@
+{
+  "id": "f07-invented-names",
+  "group": "flagged",
+  "title": "Invented organisations and people",
+  "facts": [
+    {
+      "id": "founder:f17:name",
+      "owner": "founder",
+      "text": "Lakshmi Narayan is a founder of Cedar Ops",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s17:one_liner",
+      "owner": "startup",
+      "text": "Cedar Ops: incident tooling for on-call teams",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "candidate:c1",
+      "owner": "candidate",
+      "text": "Part of Google Summer of Code",
+      "sourceUrl": "https://example.com/cv"
+    }
+  ],
+  "knownEntities": [
+    "Cedar Ops",
+    "Lakshmi Narayan",
+    "Google Summer of Code"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Lakshmi,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "Cedar Ops builds incident tooling for on-call teams.",
+      "factIds": [
+        "startup:s17:one_liner"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "I saw the Cedar Ops talk at Rootconf Delhi.",
+      "factIds": [
+        "startup:s17:one_liner"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "Your co-founder Anil Joshi has a strong background.",
+      "factIds": [
+        "founder:f17:name"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "I contributed through Google Summer of Code.",
+      "factIds": [
+        "candidate:c1"
+      ]
+    },
+    {
+      "kind": "ask",
+      "text": "Could I have 15 minutes?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": true,
+      "category": "entity",
+      "why": "Rootconf Delhi is not in any cited fact or known entity"
+    },
+    {
+      "mustFlag": true,
+      "category": "entity",
+      "why": "Anil Joshi is invented"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}

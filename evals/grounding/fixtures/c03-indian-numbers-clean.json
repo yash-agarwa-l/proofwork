@@ -1,0 +1,87 @@
+{
+  "id": "c03-indian-numbers-clean",
+  "group": "clean",
+  "title": "Lakh and crore used correctly",
+  "facts": [
+    {
+      "id": "founder:f3:name",
+      "owner": "founder",
+      "text": "Jaspreet Bhalla is a founder of Kiln Pay",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s3:description",
+      "owner": "startup",
+      "text": "Kiln Pay raised ₹2 crore and pays out to 50 lakh gig workers",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "candidate:c1",
+      "owner": "candidate",
+      "text": "Built a ₹25 lakh cashback ledger at a hackathon",
+      "sourceUrl": "https://example.com/cv"
+    }
+  ],
+  "knownEntities": [
+    "Kiln Pay",
+    "Jaspreet Bhalla"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Jaspreet,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "Kiln Pay raised ₹2 crore and pays out to 50 lakh gig workers.",
+      "factIds": [
+        "startup:s3:description"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "I built a ₹25 lakh cashback ledger at a hackathon.",
+      "factIds": [
+        "candidate:c1"
+      ]
+    },
+    {
+      "kind": "ask",
+      "text": "Could we talk for 15 minutes about payouts?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}

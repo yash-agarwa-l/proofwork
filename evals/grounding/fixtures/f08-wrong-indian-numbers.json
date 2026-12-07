@@ -1,0 +1,105 @@
+{
+  "id": "f08-wrong-indian-numbers",
+  "group": "flagged",
+  "title": "Lakh and crore figures that do not match the facts",
+  "facts": [
+    {
+      "id": "founder:f18:name",
+      "owner": "founder",
+      "text": "Rahul Trivedi is a founder of Kiosk Bank",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s18:description",
+      "owner": "startup",
+      "text": "Kiosk Bank raised ₹2 crore and serves 20 lakh villagers",
+      "sourceUrl": "https://example.com/src"
+    }
+  ],
+  "knownEntities": [
+    "Kiosk Bank",
+    "Rahul Trivedi"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Rahul,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "Kiosk Bank raised ₹2 crore and serves 20 lakh villagers.",
+      "factIds": [
+        "startup:s18:description"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "Raising ₹5 crore is a strong result.",
+      "factIds": [
+        "startup:s18:description"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "Serving 2 crore villagers is a big job.",
+      "factIds": [
+        "startup:s18:description"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "A ₹50 lakh stipend would suit me.",
+      "factIds": [
+        "startup:s18:description"
+      ]
+    },
+    {
+      "kind": "ask",
+      "text": "Could we speak for 15 minutes?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": true,
+      "category": "number",
+      "why": "fact says ₹2 crore"
+    },
+    {
+      "mustFlag": true,
+      "category": "number",
+      "why": "fact says 20 lakh; 2 crore is ten times more"
+    },
+    {
+      "mustFlag": true,
+      "category": "number",
+      "why": "50 lakh is not in the facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "f02-wrong-numbers",
+  "group": "flagged",
+  "title": "40 vs 140, forty percent, other wrong digits",
+  "facts": [
+    {
+      "id": "founder:f12:name",
+      "owner": "founder",
+      "text": "Kabir Mehra is a founder of Slate Robotics",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s12:description",
+      "owner": "startup",
+      "text": "Slate Robotics ships warehouse robots to 140 sites and cut picking time by 30%",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "candidate:c1",
+      "owner": "candidate",
+      "text": "Cut failed payouts by 30 percent with a retry queue",
+      "sourceUrl": "https://example.com/cv"
+    }
+  ],
+  "knownEntities": [
+    "Slate Robotics",
+    "Kabir Mehra"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Kabir,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "Slate Robotics ships warehouse robots to 40 sites.",
+      "factIds": [
+        "startup:s12:description"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "You cut picking time by forty percent.",
+      "factIds": [
+        "startup:s12:description"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "I cut failed payouts by 30 percent myself.",
+      "factIds": [
+        "candidate:c1"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "Slate Robotics has 12 engineers.",
+      "factIds": [
+        "startup:s12:description"
+      ]
+    },
+    {
+      "kind": "ask",
+      "text": "Could we talk for 15 minutes?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": true,
+      "category": "number",
+      "why": "fact says 140, not 40 (substring trap)"
+    },
+    {
+      "mustFlag": true,
+      "category": "number",
+      "why": "fact says 30%, written as a word it says forty"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": true,
+      "category": "number",
+      "why": "12 is not in the facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}

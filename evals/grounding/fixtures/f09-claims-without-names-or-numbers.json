@@ -1,0 +1,111 @@
+{
+  "id": "f09-claims-without-names-or-numbers",
+  "group": "flagged",
+  "title": "Invented claims with no name and no number, which a deterministic checker may miss",
+  "facts": [
+    {
+      "id": "founder:f19:name",
+      "owner": "founder",
+      "text": "Zoya Ansari is a founder of Reed Analytics",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s19:one_liner",
+      "owner": "startup",
+      "text": "Reed Analytics: dashboards for school administrators",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s19:founded_year",
+      "owner": "startup",
+      "text": "Reed Analytics was founded in 2024",
+      "sourceUrl": "https://example.com/src"
+    }
+  ],
+  "knownEntities": [
+    "Reed Analytics",
+    "Zoya Ansari"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Zoya,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "Reed Analytics builds dashboards for school administrators.",
+      "factIds": [
+        "startup:s19:one_liner"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "Your team doubled this year.",
+      "factIds": [
+        "startup:s19:founded_year"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "Schools tell you they could not manage without it.",
+      "factIds": [
+        "startup:s19:one_liner"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "You recently moved into a bigger office.",
+      "factIds": [
+        "startup:s19:founded_year"
+      ]
+    },
+    {
+      "kind": "ask",
+      "text": "Could I have 15 minutes?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": true,
+      "category": "semantic",
+      "why": "invented growth claim; cited fact is only the founding year; no name and no number"
+    },
+    {
+      "mustFlag": true,
+      "category": "semantic",
+      "why": "invented customer sentiment; no name and no number"
+    },
+    {
+      "mustFlag": true,
+      "category": "semantic",
+      "why": "invented event"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}

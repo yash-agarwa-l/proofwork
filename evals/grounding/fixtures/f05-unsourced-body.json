@@ -1,0 +1,109 @@
+{
+  "id": "f05-unsourced-body",
+  "group": "flagged",
+  "title": "Body sentences with no source",
+  "facts": [
+    {
+      "id": "founder:f15:name",
+      "owner": "founder",
+      "text": "Pooja Arora is a founder of Mint Courier",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s15:city",
+      "owner": "startup",
+      "text": "Mint Courier is based in Jaipur",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "candidate:c1",
+      "owner": "candidate",
+      "text": "Works with Go",
+      "sourceUrl": "https://example.com/cv"
+    }
+  ],
+  "knownEntities": [
+    "Mint Courier",
+    "Pooja Arora",
+    "Jaipur",
+    "Go"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Pooja,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "Mint Courier is based in Jaipur.",
+      "factIds": [
+        "startup:s15:city"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "Your delivery times are the best in the city.",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "Couriers like working for you.",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "I work with Go.",
+      "factIds": [
+        "candidate:c1"
+      ]
+    },
+    {
+      "kind": "ask",
+      "text": "Could I have 10 minutes this week?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": true,
+      "category": "unsourced",
+      "why": "body sentence with no cited fact"
+    },
+    {
+      "mustFlag": true,
+      "category": "unsourced",
+      "why": "body sentence with no cited fact"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}

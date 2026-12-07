@@ -1,0 +1,103 @@
+{
+  "id": "c01-advice-clean",
+  "group": "clean",
+  "title": "Plain advice ask, everything supported",
+  "facts": [
+    {
+      "id": "candidate:c1",
+      "owner": "candidate",
+      "text": "Studied at Punjab Engineering Institute",
+      "sourceUrl": "https://example.com/cv"
+    },
+    {
+      "id": "candidate:c2",
+      "owner": "candidate",
+      "text": "Works with Rust",
+      "sourceUrl": "https://example.com/cv"
+    },
+    {
+      "id": "founder:f1:name",
+      "owner": "founder",
+      "text": "Farhan Qureshi is a founder of Lattice Ledger",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s1:one_liner",
+      "owner": "startup",
+      "text": "Lattice Ledger: double-entry ledgers as an API for lenders",
+      "sourceUrl": "https://example.com/src"
+    },
+    {
+      "id": "startup:s1:city",
+      "owner": "startup",
+      "text": "Lattice Ledger is based in Pune",
+      "sourceUrl": "https://example.com/src"
+    }
+  ],
+  "knownEntities": [
+    "Lattice Ledger",
+    "Farhan Qureshi",
+    "Punjab Engineering Institute",
+    "Pune",
+    "Rust"
+  ],
+  "sentences": [
+    {
+      "kind": "greeting",
+      "text": "Hi Farhan,",
+      "factIds": []
+    },
+    {
+      "kind": "body",
+      "text": "I read that Lattice Ledger offers double-entry ledgers as an API for lenders.",
+      "factIds": [
+        "startup:s1:one_liner"
+      ]
+    },
+    {
+      "kind": "body",
+      "text": "I studied at Punjab Engineering Institute and work with Rust.",
+      "factIds": [
+        "candidate:c1",
+        "candidate:c2"
+      ]
+    },
+    {
+      "kind": "ask",
+      "text": "Could I have 15 minutes to ask how you chose your first ledger design?",
+      "factIds": []
+    },
+    {
+      "kind": "signoff",
+      "text": "Thanks, Anaya",
+      "factIds": []
+    }
+  ],
+  "labels": [
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    },
+    {
+      "mustFlag": false,
+      "category": "none",
+      "why": "supported by its cited facts"
+    }
+  ]
+}
